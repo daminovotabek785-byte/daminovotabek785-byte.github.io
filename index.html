@@ -226,6 +226,11 @@ body.hasfab .wrap{padding-bottom:90px}
 .opt.bad{border-color:var(--bad); background:var(--bad-bg)}
 .feedback{min-height:28px; margin-top:14px; font-weight:600}
 .feedback.good{color:var(--good)} .feedback.bad{color:var(--bad)}
+.tfq{font-size:1.35rem; line-height:1.4; min-height:3.5em}
+.tfbtns{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.tfb{justify-content:center; font-weight:700; font-size:1.15rem; padding:20px 12px}
+.tfb.yes .k{background:var(--good); color:#fff} .tfb.no .k{background:var(--bad); color:#fff}
+.tfwhy{margin-top:8px; font-weight:500; color:var(--ink); font-size:.95rem; line-height:1.45; background:var(--sunk); border-radius:10px; padding:10px 12px}
 
 /* Hero, levels, nav, rating */
 .hero{position:relative; overflow:hidden; background:var(--hero); color:var(--hero-ink); border-radius:24px; padding:22px 22px 26px; margin-top:16px}
@@ -723,7 +728,7 @@ const app = document.getElementById('app');
 const TYPES = {
   test:  {name:'Тест',          sym:'Т',  color:'var(--t-test)'},
   quiz:  {name:'Викторина',     sym:'Вк', color:'var(--t-quiz)'},
-  match: {name:'Найди пару',    sym:'Пр', color:'var(--t-match)'},
+  tf:    {name:'Верю — не верю',sym:'ВН', color:'var(--t-match)'},
   build: {name:'Собери формулу',sym:'Фм', color:'var(--t-build)'},
   cross: {name:'Кроссворд',     sym:'Кр', color:'var(--t-cross)'}
 };
@@ -769,7 +774,7 @@ function fmt(s){
     .replace(/([A-Za-z\)])(\d+)/g, '$1<sub>$2</sub>');
 }
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-const TILE_EXTRA = {cards: {name:'Карточки', sym:'Кт', color:'#139E4A'}};
+const TILE_EXTRA = {cards: {name:'Карточки', sym:'Кт', color:'#139E4A'}, match: {name:'Найди пару', sym:'Пр', color:'var(--t-match)'}};
 function tile(type, n){ const t = TYPES[type] || TILE_EXTRA[type] || TYPES.quiz; return `<span class="tile" style="--tc:${t.color}"><i>${n || ''}</i><b>${t.sym}</b><small>${t.name}</small></span>`; }
 function pctClass(p){ return p >= 80 ? 'good' : p >= 50 ? 'warn' : 'bad'; }
 function plural(n, a, b, c){ const m10 = n % 10, m100 = n % 100; return n + ' ' + (m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c); }
@@ -864,6 +869,18 @@ const PARSE = {
     return {items, errors, label: n => plural(n, 'вопрос', 'вопроса', 'вопросов')};
   },
   test(src){ return PARSE.quiz(src); },
+  tf(src){
+    const items = [], errors = [];
+    String(src || '').replace(/\r/g, '').split('\n').forEach((l, i) => {
+      l = l.trim(); if (!l) return;
+      const m = l.match(/^([+\-−–])\s*(.+)$/);
+      if (!m){ errors.push(`Строка ${i + 1}: в начале поставьте + (верно) или - (неверно)`); return; }
+      const parts = m[2].split('||'), text = parts[0].trim(), why = (parts[1] || '').trim();
+      if (!text){ errors.push(`Строка ${i + 1}: пустое суждение`); return; }
+      items.push({text, ok: m[1] === '+', why});
+    });
+    return {items, errors, label: n => plural(n, 'суждение', 'суждения', 'суждений')};
+  },
   match(src){
     const items = [], errors = [];
     String(src || '').replace(/\r/g, '').split('\n').forEach((l, i) => {
@@ -904,6 +921,8 @@ const PARSE = {
   }
 };
 const EXAMPLES = {
+  tf: {hint:'Одно суждение на строку. В начале + (верно) или - (неверно). После || можно написать пояснение — ученик увидит его после ответа.',
+    ex:'+ Аллотропия — существование элемента в виде нескольких простых веществ || Например, O2 и O3\n- Все металлы при обычных условиях твёрдые || Ртуть — жидкость'},
   test: {hint:'Как в викторине: вопрос, ниже варианты, правильный со звёздочкой *, между вопросами пустая строка. Ученик видит все вопросы сразу, может менять ответы, а правильные ответы узнаёт только после сдачи. Вопросы и варианты перемешиваются для каждого ученика.',
     ex:'Какой из оксидов является кислотным?\n*SO3\nNa2O\nCaO\nMgO\n\nЧему равна молярная масса H2O (г/моль)?\n*18\n16\n20\n10'},
   quiz: {hint:'Вопрос на первой строке, ниже — варианты. Правильный отмечайте звёздочкой *. Между вопросами — пустая строка.',
@@ -1067,6 +1086,37 @@ const GAMES = {
       for (let j = locked ? i + 1 : i; j < qs.length; j++){ wrongN.push(j + 1); review.push({q: qs[j].q, given: '— не успели', right: right(qs[j])}); }
       done();
     }};
+  },
+
+  tf(el, items, ctx){
+    const qs = shuffle(items.slice());
+    let i = 0, score = 0, locked = false; const review = [], wrongN = [];
+    function show(){
+      ctx.progress(i, qs.length);
+      const q = qs[i];
+      el.innerHTML = `<div class="label">Суждение ${i + 1} из ${qs.length}</div>
+        <h2 class="q-text tfq">${fmt(q.text)}</h2>
+        <div class="tfbtns"><button class="opt tfb yes" data-v="1"><span class="k">✓</span><span>Верю</span></button><button class="opt tfb no" data-v="0"><span class="k">✗</span><span>Не верю</span></button></div>
+        <div class="feedback" id="fb"></div>`;
+      el.querySelectorAll('.tfb').forEach(b => b.onclick = () => pick(b.dataset.v === '1'));
+    }
+    function pick(v){
+      if (locked || ctx.finished) return; locked = true;
+      const q = qs[i], ok = v === q.ok, fb = el.querySelector('#fb'), btns = el.querySelectorAll('.tfb');
+      btns[q.ok ? 0 : 1].classList.add('good'); if (!ok) btns[v ? 0 : 1].classList.add('bad');
+      sfx(ok ? 'good' : 'bad');
+      const why = q.why ? `<div class="tfwhy">${fmt(q.why)}</div>` : '';
+      if (ok){ score++; fb.className = 'feedback good'; fb.innerHTML = (q.ok ? 'Верно, это правда!' : 'Верно, это неправда!') + why; }
+      else { fb.className = 'feedback bad'; fb.innerHTML = (q.ok ? 'Ошибка: это правда' : 'Ошибка: это неправда') + why; wrongN.push(i + 1); review.push(q); }
+      setTimeout(() => { if (ctx.finished) return; locked = false; i++; if (i < qs.length) show(); else done(); }, ok ? (q.why ? 1600 : 800) : (q.why ? 3200 : 1700));
+    }
+    function done(){
+      ctx.progress(1, 1);
+      ctx.finish({score, max: qs.length, details: wrongN.length ? 'Ошибки в суждениях: ' + wrongN.join(', ') : 'Без ошибок',
+        review: review.map(r => `<div><b>${fmt(r.text)}</b><br><span style="color:var(--good)">${r.ok ? 'Верно' : 'Неверно'}</span>${r.why ? ' · ' + fmt(r.why) : ''}</div>`).join('')});
+    }
+    show();
+    return {forceFinish(){ for (let j = locked ? i + 1 : i; j < qs.length; j++){ wrongN.push(j + 1); review.push(qs[j]); } done(); }};
   },
 
   match(el, pairs, ctx){
@@ -2113,7 +2163,7 @@ async function studentHome(){
   if (!same && (!had || viewIsIdle())) renderStudentView();
 }
 
-const TYPE_ORDER = ['test', 'quiz', 'match', 'build', 'cross'];
+const TYPE_ORDER = ['test', 'tf', 'quiz', 'match', 'build', 'cross'];
 /* Три главных раздела. В каталоге тем учитель пишет: # Общая химия, # Органическая химия, # Неорганическая химия */
 const CHEM_BRANCHES = [
   {name: 'Общая химия', n: 1, sym: 'H', el: 'Водород', color: 'var(--t-match)', desc: 'Атом и периодический закон, химическая связь, моль, скорость реакций, растворы'},
@@ -2346,13 +2396,12 @@ const BADGES = [
   {id: 'p10', sym: '★10', name: 'Звёздный', desc: '10 заданий на 100%', color: '#F07F0A', test: s => s.perfect >= 10},
   {id: 'tests10', sym: 'Т', name: 'Тестировщик', desc: 'Пройди 10 тестов', color: '#7B2FF7', test: s => s.tests >= 10},
   {id: 'cross5', sym: 'Кр', name: 'Кроссвордист', desc: 'Реши 5 кроссвордов', color: '#E2336B', test: s => s.cross >= 5},
-  {id: 'match5', sym: 'Пр', name: 'Найди пару', desc: 'Пройди 5 игр «Найди пару»', color: '#0B94D1', test: s => s.match >= 5},
+  {id: 'tf5', sym: 'ВН', name: 'Детектор лжи', desc: 'Пройди 5 игр «Верю — не верю»', color: '#0B94D1', test: s => s.tf >= 5},
   {id: 's3', sym: '3', name: 'Разогрев', desc: 'Занимайся 3 дня подряд', color: '#F07F0A', flame: 1, test: s => s.streak >= 3},
   {id: 's7', sym: '7', name: 'Неделя без пропусков', desc: 'Занимайся 7 дней подряд', color: '#E2336B', flame: 1, test: s => s.streak >= 7},
   {id: 's30', sym: '30', name: 'Железная воля', desc: 'Занимайся 30 дней подряд', color: '#B8001F', flame: 1, test: s => s.streak >= 30},
   {id: 'd5', sym: 'Д5', name: 'Задание дня ×5', desc: 'Выполни 5 заданий дня', color: '#139E4A', test: s => s.daily >= 5},
-  {id: 'c50', sym: 'К50', name: 'Знаток терминов', desc: 'Выучи 50 карточек', color: '#139E4A', test: s => s.cards >= 50},
-  {id: 'c200', sym: 'К200', name: 'Ходячий словарь', desc: 'Выучи 200 карточек', color: '#0B6E3A', test: s => s.cards >= 200},
+  {id: 'tf20', sym: 'ВН20', name: 'Не проведёшь', desc: 'Пройди 20 игр «Верю — не верю»', color: '#0B6E3A', test: s => s.tf >= 20},
   {id: 'topic', sym: '✓', name: 'Тема закрыта', desc: 'Выполни все задания одной темы', color: '#4338F0', test: s => s.fullTopic >= 1},
   {id: 'chem', sym: 'H', name: 'Химик', desc: 'Задания во всех разделах химии', color: '#139E4A', test: s => s.chemAll},
   {id: 'bio', sym: 'Bt', name: 'Биолог', desc: 'Задания во всех разделах биологии', color: '#16A34A', test: s => s.bioAll},
@@ -2369,7 +2418,7 @@ function badgeStats(){
   const secDone = new Set(doneIds.map(id => secOf[lc(byId[id].topic)]).filter(Boolean));
   const topicGames = {}; games.forEach(g => (topicGames[lc(g.topic)] = topicGames[lc(g.topic)] || []).push(g.id));
   const st = streakInfo();
-  return {done: doneIds.length, perfect: doneIds.filter(id => my[id].best >= 100).length, tests: cnt('test'), cross: cnt('cross'), match: cnt('match'),
+  return {done: doneIds.length, perfect: doneIds.filter(id => my[id].best >= 100).length, tests: cnt('test'), cross: cnt('cross'), match: cnt('match'), tf: cnt('tf'),
     streak: st.best, daily: lsGet('dailydone', []).length, cards: cardsTotalLearned(),
     fullTopic: Object.values(topicGames).filter(ids => ids.length >= 2 && ids.every(id => my[id])).length,
     chemAll: CHEM_BRANCHES.every(b => secDone.has(lc(b.name))), bioAll: BIO_BRANCHES.every(b => secDone.has(lc(b.name))),
@@ -3230,7 +3279,7 @@ function renderHelp(v){
   const types = [
     ['test', 'Тест', 'Как на экзамене: все вопросы на одной странице. Отвечайте в любом порядке, ответ можно поменять. Номера сверху показывают, на что вы уже ответили. Нажмите «Сдать тест» — увидите результат и разбор ошибок.'],
     ['quiz', 'Викторина', 'Вопросы по одному. Выберите ответ — сразу узнаете, верно ли. Следите за таймером!'],
-    ['match', 'Найди пару', 'Открывайте по две карточки. Если они подходят друг к другу (символ и название, формула и вещество), пара остаётся открытой. Пара +10 баллов, ошибка −2.'],
+    ['tf', 'Верю — не верю', 'Читайте суждение и решайте: правда это или нет. После ответа появится пояснение. Будьте внимательны: ловушки прячутся в одном слове!'],
     ['build', 'Собери формулу', 'Нажимайте на плитки, чтобы собрать ответ по порядку. Нажмите на плитку в ответе, чтобы убрать её. Осторожно: есть лишние плитки-ловушки.'],
     ['cross', 'Кроссворд', 'Нажмите на клетку или на подсказку и печатайте буквы — курсор сам переходит дальше. Нажмите на клетку ещё раз, чтобы сменить направление. В конце — «Проверить и сдать».']
   ];
@@ -3298,7 +3347,7 @@ function renderTopic(title){
       <h1 style="margin-top:4px">${esc(t.title)}</h1>
       <div class="small muted" style="margin-top:6px">Выполнено ${t.games.filter(g => my[g.id]).length} из ${t.games.length}. Начните с теста или разомнитесь на играх.</div>
     </section>
-    <div class="grid2" style="margin-top:18px">${topicCardsItems(t).length ? `<button class="card cardsbtn" id="cardsBtn">${tile('cards')}<div class="grow"><h3>Карточки: ${esc(t.title)}</h3><div class="meta"><span>${plural(topicCardsItems(t).length, 'термин', 'термина', 'терминов')}</span><span>выучено ${(cardsLearned()[t.title] || []).length}</span></div></div><span class="pill none">учить</span></button>` : ''}${t.games.map((g, i) => {
+    <div class="grid2" style="margin-top:18px">${false ? `<button class="card cardsbtn" id="cardsBtn">${tile('cards')}<div class="grow"><h3>Карточки: ${esc(t.title)}</h3><div class="meta"><span>${plural(topicCardsItems(t).length, 'термин', 'термина', 'терминов')}</span><span>выучено ${(cardsLearned()[t.title] || []).length}</span></div></div><span class="pill none">учить</span></button>` : ''}${t.games.map((g, i) => {
       const p = PARSE[g.type](g.source), r = my[g.id], cntItems = isLocked(g) ? (g.n || 0) : p.items.length;
       const n = g.type === 'test' && g.count && g.count < cntItems ? plural(g.count, 'вопрос', 'вопроса', 'вопросов') : p.label(cntItems);
       return `<button class="card" data-id="${esc(g.id)}" style="animation-delay:${i * 50}ms">${tile(g.type, i + 1)}
