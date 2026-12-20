@@ -1971,6 +1971,7 @@ function protectInit(){
 }
 function shield(ms){ document.body.classList.add('shield'); setTimeout(() => document.body.classList.remove('shield'), ms); }
 function watermark(){
+  const w0 = document.getElementById('wmark'); if (w0) w0.remove(); return;
   if (window.MODE === 'teacher' || !S.student) return;
   const txt = [S.student.name, S.student.cls].filter(Boolean).join(' · ');
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="340" height="170"><text x="10" y="95" transform="rotate(-24 170 85)" font-family="sans-serif" font-size="15" font-weight="700" fill="#555">${esc(txt)} · Ramossitto</text></svg>`;
