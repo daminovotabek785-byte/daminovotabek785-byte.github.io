@@ -231,6 +231,43 @@ body.hasfab .wrap{padding-bottom:90px}
 .tfb{justify-content:center; font-weight:700; font-size:1.15rem; padding:20px 12px}
 .tfb.yes .k{background:var(--good); color:#fff} .tfb.no .k{background:var(--bad); color:#fff}
 .tfwhy{margin-top:8px; font-weight:500; color:var(--ink); font-size:.95rem; line-height:1.45; background:var(--sunk); border-radius:10px; padding:10px 12px}
+.chainrow{display:flex; flex-wrap:wrap; align-items:center; gap:8px 6px; font-size:1.15rem}
+.cfix{font-weight:700; padding:8px 10px; background:var(--sunk); border-radius:9px}
+.carr{color:var(--muted); font-weight:700}
+.cgap{min-width:56px; min-height:44px; border:2px dashed var(--accent); border-radius:9px; background:var(--surface); font-weight:700; font-size:1.05rem; cursor:pointer; padding:6px 10px; color:var(--ink)}
+.cgap.on{border-style:solid; background:color-mix(in srgb, var(--accent) 14%, var(--surface))}
+.cgap.set{border-style:solid}
+.cgap.good,.pcell.good,.ordlist li.good,.bsp.good{border-color:var(--good) !important; background:var(--good-bg)}
+.cgap.bad,.pcell.bad,.ordlist li.bad,.bsp.bad{border-color:var(--bad) !important; background:var(--bad-bg)}
+.chipbox{display:flex; flex-wrap:wrap; gap:8px}
+.oddgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.oddb{justify-content:center; text-align:center; font-weight:600; min-height:64px}
+.sortcard{margin:14px auto 4px; max-width:420px; text-align:center; font-size:1.4rem; font-weight:700; padding:26px 16px; border:2px solid var(--line); border-radius:16px; background:var(--surface); box-shadow:0 4px 0 var(--line)}
+.sortcats{display:grid; gap:10px} .sortcats.c2{grid-template-columns:1fr 1fr} .sortcats.c3{grid-template-columns:1fr 1fr 1fr} .sortcats.c4{grid-template-columns:1fr 1fr}
+.sortb{justify-content:center; text-align:center; font-weight:700; min-height:60px}
+.ordlist{margin:0; padding-left:1.6em; display:grid; gap:6px}
+.ordlist li{border:2px solid var(--line); border-radius:10px; padding:10px 12px; background:var(--surface); font-weight:600; cursor:pointer}
+.ordlist li.set{border-color:var(--accent)}
+.beq{display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-size:1.15rem}
+.bsp{display:inline-flex; align-items:center; gap:4px; border:2px solid var(--line); border-radius:10px; padding:4px 8px; background:var(--surface)}
+.bsel{font:inherit; font-weight:700; border:none; background:var(--sunk); border-radius:7px; padding:6px 4px; color:var(--ink)}
+.bf{font-weight:700} .bplus,.barr{font-weight:700; color:var(--muted)}
+.pgrid{display:grid; gap:6px; max-width:520px}
+.ph{display:grid; place-items:center; font-weight:700; background:var(--sunk); border-radius:8px; padding:8px 4px; font-size:.95rem}
+.pcell{min-height:48px; border:2px dashed var(--line); border-radius:8px; background:var(--surface); font-weight:700; font-size:.95rem; cursor:pointer; color:var(--ink); display:grid; place-items:center; line-height:1.1}
+.pcell.on{border:2px solid var(--accent); background:color-mix(in srgb, var(--accent) 12%, var(--surface))}
+.pcell small{display:block; font-size:.72rem; color:var(--good)}
+.mlad{display:flex; flex-direction:column; gap:2px; float:right; margin:0 0 10px 12px; font-size:.72rem; color:var(--muted); text-align:right}
+.mlad .cur{color:var(--accent-ink); background:var(--accent); border-radius:5px; padding:0 6px; font-weight:700}
+.mlad .past{color:var(--good)} .mlad .safe{font-weight:700}
+.mlife{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; clear:both}
+.mhall{margin-left:auto; font-weight:700; color:var(--accent)}
+.clues{margin:0 0 10px; padding-left:1.4em; display:grid; gap:6px; font-size:1.05rem}
+.errtext{font-size:1.2rem; line-height:2.1}
+.etok{border:none; background:none; font:inherit; color:var(--ink); padding:2px 3px; border-radius:6px; cursor:pointer; border-bottom:2px dotted var(--line)}
+.etok:hover{background:var(--sunk)}
+.etok.good{background:var(--good-bg); color:var(--good); border-bottom-color:var(--good)} .etok.bad{background:var(--bad-bg); color:var(--bad)}
+@media (max-width:520px){ .mlad{float:none; flex-direction:row; flex-wrap:wrap; gap:4px 8px; margin:0 0 10px; text-align:left} .mlad span:not(.cur){display:none} .sortcats.c3{grid-template-columns:1fr} }
 
 /* Hero, levels, nav, rating */
 .hero{position:relative; overflow:hidden; background:var(--hero); color:var(--hero-ink); border-radius:24px; padding:22px 22px 26px; margin-top:16px}
@@ -730,7 +767,16 @@ const TYPES = {
   quiz:  {name:'Викторина',     sym:'Вк', color:'var(--t-quiz)'},
   tf:    {name:'Верю — не верю',sym:'ВН', color:'var(--t-match)'},
   build: {name:'Собери формулу',sym:'Фм', color:'var(--t-build)'},
-  cross: {name:'Кроссворд',     sym:'Кр', color:'var(--t-cross)'}
+  cross: {name:'Кроссворд',     sym:'Кр', color:'var(--t-cross)'},
+  chain: {name:'Цепочка превращений', sym:'Цп', color:'var(--t-test)'},
+  odd:   {name:'Лишнее слово',  sym:'Лш', color:'var(--t-cross)'},
+  sort:  {name:'Сортировка',    sym:'Ср', color:'var(--t-build)'},
+  order: {name:'Хронология',    sym:'Хр', color:'var(--t-quiz)'},
+  balance:{name:'Коэффициенты', sym:'Кф', color:'var(--t-test)'},
+  punnett:{name:'Решётка Пеннета', sym:'Пн', color:'var(--t-build)'},
+  million:{name:'Миллионер',    sym:'Мл', color:'var(--t-quiz)'},
+  guess: {name:'Угадай по признакам', sym:'Уг', color:'var(--t-match)'},
+  error: {name:'Найди ошибку',  sym:'Ош', color:'var(--t-cross)'}
 };
 const IN_GAS = !!(window.google && google.script && google.script.run);
 /* Отступ под часы/вырез телефона: если система его не сообщает в режиме «на главном экране» — ставим сами */
@@ -764,6 +810,25 @@ function api1(fn, ...args){
     .catch(() => { throw new Error('Нет связи с сервером. Проверьте интернет.'); })
     .then(r => r.json().catch(() => { throw new Error('Сервер ответил с ошибкой. Учителю: проверьте, что развёртывание обновлено и доступ — «Все».'); }))
     .then(d => { if (!d.ok) throw new Error(d.error || 'Ошибка сервера'); return d.result; });
+}
+/* Подсчёт атомов в формуле (для «Коэффициентов»): скобки, гидраты через · или * */
+function atomsOf(f){
+  f = String(f).replace(/\^.*$/, '').replace(/\((?:р-р|тв|г|ж|aq|s|l|g)\)$/i, '').replace(/[↑↓\s]/g, '').replace(/[₀₁₂₃₄₅₆₇₈₉]/g, c => '₀₁₂₃₄₅₆₇₈₉'.indexOf(c));
+  const tot = {};
+  f.split(/[·*•]/).forEach(part => {
+    let mul = 1; const m = part.match(/^(\d+)(.*)$/); if (m){ mul = +m[1]; part = m[2]; }
+    const stack = [{}]; const re = /([A-Z][a-z]?)(\d*)|(\()|(\))(\d*)/g; let t, pos = 0;
+    while ((t = re.exec(part))){
+      if (t.index !== pos) throw new Error(`не понял формулу «${f}»`);
+      pos = re.lastIndex;
+      if (t[1]){ const c = stack[stack.length - 1]; c[t[1]] = (c[t[1]] || 0) + Number(t[2] || 1); }
+      else if (t[3]) stack.push({});
+      else { const top = stack.pop(), n = Number(t[5] || 1), c = stack[stack.length - 1]; if (!c) throw new Error(`лишняя скобка в «${f}»`); for (const e in top) c[e] = (c[e] || 0) + top[e] * n; }
+    }
+    if (pos !== part.length || stack.length !== 1) throw new Error(`не понял формулу «${f}»`);
+    for (const e in stack[0]) tot[e] = (tot[e] || 0) + stack[0][e] * mul;
+  });
+  return tot;
 }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 /* Химическое форматирование: H2SO4 → H₂SO₄, SO4^2- → SO₄²⁻, -> → → */
@@ -881,6 +946,130 @@ const PARSE = {
     });
     return {items, errors, label: n => plural(n, 'суждение', 'суждения', 'суждений')};
   },
+  chain(src){
+    const items = [], errors = [];
+    String(src || '').replace(/\r/g, '').split('\n').forEach((l, i) => {
+      l = l.trim(); if (!l) return;
+      const parts = l.split('||'), body = parts[0].trim(), why = (parts[1] || '').trim();
+      const steps = body.split(/\s*(?:->|→)\s*/).filter(Boolean);
+      if (steps.length < 3){ errors.push(`Строка ${i + 1}: нужна цепочка минимум из 3 звеньев через ->`); return; }
+      let gaps = 0, bad = false;
+      const st = steps.map(s => {
+        const m = s.match(/^\[(.+)\]$/);
+        if (!m) return {t: s};
+        const o = m[1].split('|').map(x => x.trim()).filter(Boolean);
+        if (o.length < 2) bad = true;
+        gaps++; return {gap: true, right: o[0], opts: o};
+      });
+      if (bad){ errors.push(`Строка ${i + 1}: в [ ] нужно минимум 2 варианта через |, первый — правильный`); return; }
+      if (!gaps){ errors.push(`Строка ${i + 1}: отметьте пропуск в квадратных скобках: [ответ | ловушка | ловушка]`); return; }
+      items.push({steps: st, why});
+    });
+    return {items, errors, label: n => plural(n, 'цепочка', 'цепочки', 'цепочек')};
+  },
+  odd(src){
+    const items = [], errors = [];
+    String(src || '').replace(/\r/g, '').split('\n').forEach((l, i) => {
+      l = l.trim(); if (!l) return;
+      const parts = l.split('||'), why = (parts[1] || '').trim();
+      const w = parts[0].split(';').map(x => x.trim()).filter(Boolean);
+      const stars = w.filter(x => x[0] === '*').length;
+      if (w.length < 3 || w.length > 6){ errors.push(`Строка ${i + 1}: нужно от 3 до 6 слов через ;`); return; }
+      if (stars !== 1){ errors.push(`Строка ${i + 1}: отметьте одно лишнее слово звёздочкой *`); return; }
+      items.push({words: w.map(x => ({t: x.replace(/^\*/, '').trim(), odd: x[0] === '*'})), why});
+    });
+    return {items, errors, label: n => plural(n, 'задание', 'задания', 'заданий')};
+  },
+  sort(src){
+    const items = [], errors = [];
+    String(src || '').replace(/\r/g, '').split(/\n\s*\n/).forEach((block, bi) => {
+      const lines = block.split('\n').map(s => s.trim()).filter(Boolean);
+      if (!lines.length) return;
+      const cats = [], things = [];
+      lines.forEach(l => {
+        const k = l.indexOf(':');
+        if (k < 1){ errors.push(`Раунд ${bi + 1}: строка «${l.slice(0, 30)}» — нужен формат «Группа: пункт; пункт»`); return; }
+        const c = l.slice(0, k).trim(); cats.push(c);
+        l.slice(k + 1).split(';').map(x => x.trim()).filter(Boolean).forEach(t => things.push({t, c}));
+      });
+      if (cats.length < 2 || cats.length > 4) errors.push(`Раунд ${bi + 1}: нужно от 2 до 4 групп`);
+      else if (things.length < 3) errors.push(`Раунд ${bi + 1}: слишком мало пунктов`);
+      else items.push({cats, things});
+    });
+    return {items, errors, label: n => plural(n, 'раунд', 'раунда', 'раундов')};
+  },
+  order(src){
+    const items = [], errors = [];
+    String(src || '').replace(/\r/g, '').split('\n').forEach((l, i) => {
+      l = l.trim(); if (!l) return;
+      const parts = l.split('||'), why = (parts[1] || '').trim();
+      const k = parts[0].indexOf(':');
+      const title = k > 0 ? parts[0].slice(0, k).trim() : 'Расставьте по порядку';
+      const seq = (k > 0 ? parts[0].slice(k + 1) : parts[0]).split('>').map(x => x.trim()).filter(Boolean);
+      if (seq.length < 3 || seq.length > 8){ errors.push(`Строка ${i + 1}: нужно от 3 до 8 шагов через >`); return; }
+      items.push({title, seq, why});
+    });
+    return {items, errors, label: n => plural(n, 'задание', 'задания', 'заданий')};
+  },
+  balance(src){
+    const items = [], errors = [];
+    String(src || '').replace(/\r/g, '').split('\n').forEach((l, i) => {
+      l = l.trim(); if (!l) return;
+      const sides = l.split(/\s*(?:->|→|=)\s*/);
+      if (sides.length !== 2){ errors.push(`Строка ${i + 1}: нужен формат «2 H2 + O2 -> 2 H2O»`); return; }
+      const sp = sides.map(s => s.split(/\s+\+\s+/).map(x => { const m = x.trim().match(/^(\d*)\s*(.+)$/); return {c: Number(m[1] || 1), f: m[2].trim()}; }));
+      try {
+        const sum = arr => { const t = {}; arr.forEach(s => { const a = atomsOf(s.f); for (const e in a) t[e] = (t[e] || 0) + a[e] * s.c; }); return t; };
+        const L = sum(sp[0]), R = sum(sp[1]); const keys = new Set([...Object.keys(L), ...Object.keys(R)]);
+        for (const e of keys) if (L[e] !== R[e]) throw new Error(`не уравнено по ${e} (${L[e] || 0} слева, ${R[e] || 0} справа)`);
+        if (!keys.size) throw new Error('не найдены формулы');
+      } catch(e){ errors.push(`Строка ${i + 1}: ${e.message}`); return; }
+      items.push({left: sp[0], right: sp[1]});
+    });
+    return {items, errors, label: n => plural(n, 'уравнение', 'уравнения', 'уравнений')};
+  },
+  punnett(src){
+    const items = [], errors = [];
+    String(src || '').replace(/\r/g, '').split('\n').forEach((l, i) => {
+      l = l.trim(); if (!l) return;
+      const parts = l.split('||'), note = (parts[1] || '').trim();
+      const m = parts[0].trim().match(/^([A-Za-z]+)\s*[x×х]\s*([A-Za-z]+)$/);
+      if (!m){ errors.push(`Строка ${i + 1}: нужен формат «Aa x Aa» или «AaBb x aabb»`); return; }
+      const g1 = m[1], g2 = m[2];
+      const okG = g => g.length % 2 === 0 && g.length <= 4 && [...Array(g.length / 2).keys()].every(k => g[2 * k].toLowerCase() === g[2 * k + 1].toLowerCase());
+      if (!okG(g1) || !okG(g2)){ errors.push(`Строка ${i + 1}: генотипы должны быть вида Aa или AaBb (не больше двух генов)`); return; }
+      if (g1.length !== g2.length || [...Array(g1.length / 2).keys()].some(k => g1[2 * k].toLowerCase() !== g2[2 * k].toLowerCase())){ errors.push(`Строка ${i + 1}: у родителей должны быть одни и те же гены`); return; }
+      items.push({p1: g1, p2: g2, note});
+    });
+    return {items, errors, label: n => plural(n, 'скрещивание', 'скрещивания', 'скрещиваний')};
+  },
+  million(src){
+    return PARSE.quiz(src);
+  },
+  guess(src){
+    const items = [], errors = [];
+    String(src || '').replace(/\r/g, '').split(/\n\s*\n/).forEach((block, bi) => {
+      const lines = block.split('\n').map(s => s.trim()).filter(Boolean);
+      if (!lines.length) return;
+      const answer = lines[0].replace(/^\*/, '').trim();
+      const wrong = [], clues = [];
+      lines.slice(1).forEach(x => { if (x[0] === '?') x.slice(1).split(';').map(y => y.trim()).filter(Boolean).forEach(y => wrong.push(y)); else clues.push(x.replace(/^[-•]\s*/, '')); });
+      if (clues.length < 2) errors.push(`Загадка ${bi + 1} («${answer.slice(0, 20)}»): нужно минимум 2 подсказки`);
+      else items.push({answer, wrong, clues});
+    });
+    return {items, errors, label: n => plural(n, 'загадка', 'загадки', 'загадок')};
+  },
+  error(src){
+    const items = [], errors = [];
+    String(src || '').replace(/\r/g, '').split('\n').forEach((l, i) => {
+      l = l.trim(); if (!l) return;
+      const parts = l.split('||'), body = parts[0].trim(), why = (parts[1] || '').trim();
+      const m = body.match(/^(.*?)\[([^\]|]+)\|([^\]]+)\](.*)$/);
+      if (!m || /\[/.test(m[4])){ errors.push(`Строка ${i + 1}: отметьте одну ошибку так: [неверно|верно]`); return; }
+      items.push({before: m[1].trim(), wrong: m[2].trim(), right: m[3].trim(), after: m[4].trim(), why});
+    });
+    return {items, errors, label: n => plural(n, 'утверждение', 'утверждения', 'утверждений')};
+  },
   match(src){
     const items = [], errors = [];
     String(src || '').replace(/\r/g, '').split('\n').forEach((l, i) => {
@@ -921,6 +1110,24 @@ const PARSE = {
   }
 };
 const EXAMPLES = {
+  chain: {hint:'Одна цепочка на строку, звенья через ->. Пропуск пишите в [ ]: сначала правильный ответ, потом ловушки через |. После || можно добавить пояснение.',
+    ex:'CH4 -> [C2H2 | C2H6 | CO2] -> C6H6 -> [C6H5NO2 | C6H12 | C6H5OH] || Нитрование бензола\nCa -> [CaO | CaCO3 | CaCl2] -> Ca(OH)2 -> CaCO3'},
+  odd: {hint:'Одно задание на строку: 3–6 слов через ;. Лишнее отметьте звёздочкой *. После || — пояснение.',
+    ex:'HCl; HNO3; *NaOH; H2SO4 || NaOH — основание, остальные кислоты\nМитоз; Мейоз; Амитоз; *Фотосинтез || Остальные — способы деления'},
+  sort: {hint:'Раунд — блок строк «Группа: пункт; пункт; пункт». В раунде 2–4 группы. Между раундами — пустая строка.',
+    ex:'Кислоты: HCl; H2SO4; HNO3\nОснования: NaOH; KOH; Ca(OH)2\nСоли: NaCl; K2SO4\n\nПозвоночные: Акула; Лягушка\nБеспозвоночные: Медуза; Паук; Улитка'},
+  order: {hint:'Одно задание на строку: «Заголовок: шаг > шаг > шаг» (3–8 шагов, в правильном порядке). Ученик увидит шаги перемешанными.',
+    ex:'Фазы митоза: Профаза > Метафаза > Анафаза > Телофаза\nПуть воздуха: Нос > Гортань > Трахея > Бронхи > Альвеолы'},
+  balance: {hint:'Одно уравнение на строку с правильными коэффициентами: «2 H2 + O2 -> 2 H2O». Коэффициент 1 не пишите. Программа сама проверит, что уравнение уравнено, и спрячет коэффициенты.',
+    ex:'2 H2 + O2 -> 2 H2O\nCH4 + 2 O2 -> CO2 + 2 H2O\n4 Al + 3 O2 -> 2 Al2O3'},
+  punnett: {hint:'Одно скрещивание на строку: «Aa x Aa» или «AaBb x aabb» (до двух генов). После || — что означают буквы. Ученик заполняет решётку Пеннета и выбирает расщепление.',
+    ex:'Aa x Aa || A — жёлтые семена, a — зелёные\nAaBb x aabb || A — жёлтые, B — гладкие'},
+  million: {hint:'Как викторина: вопрос, варианты, правильный со звёздочкой *, пустая строка между вопросами. Ставьте вопросы от лёгких к трудным: первые 15 — игра, остальные — запас для «Замены вопроса».',
+    ex:'Символ натрия?\n*Na\nN\nS\nNe\n\nСколько протонов в атоме углерода?\n*6\n12\n14\n8'},
+  guess: {hint:'Загадка — блок: первая строка — ответ, ниже подсказки от трудной к лёгкой (минимум 2). Строка с ? — неверные варианты через ; (иначе возьмём ответы других загадок). Между загадками — пустая строка.',
+    ex:'Кит\nДышит лёгкими\nЖивёт в океане\nСамое крупное животное на Земле\n? Акула; Дельфин; Осьминог\n\nЖелезо\nМеталл 4-го периода\nВходит в гемоглобин\nСимвол Fe'},
+  error: {hint:'Одно утверждение на строку. Ошибку пишите в квадратных скобках: [неверно|верно]. После || — пояснение.',
+    ex:'Митоз даёт [четыре|две] диплоидные клетки\nКислород в лабораторных условиях получают разложением [NaCl|KMnO4] при нагревании || 2KMnO4 → K2MnO4 + MnO2 + O2'},
   tf: {hint:'Одно суждение на строку. В начале + (верно) или - (неверно). После || можно написать пояснение — ученик увидит его после ответа.',
     ex:'+ Аллотропия — существование элемента в виде нескольких простых веществ || Например, O2 и O3\n- Все металлы при обычных условиях твёрдые || Ртуть — жидкость'},
   test: {hint:'Как в викторине: вопрос, ниже варианты, правильный со звёздочкой *, между вопросами пустая строка. Ученик видит все вопросы сразу, может менять ответы, а правильные ответы узнаёт только после сдачи. Вопросы и варианты перемешиваются для каждого ученика.',
@@ -1117,6 +1324,374 @@ const GAMES = {
     }
     show();
     return {forceFinish(){ for (let j = locked ? i + 1 : i; j < qs.length; j++){ wrongN.push(j + 1); review.push(qs[j]); } done(); }};
+  },
+
+  chain(el, items, ctx){
+    const qs = items.map(q => ({...q, steps: q.steps.map(s => s.gap ? {...s, opts: shuffle(s.opts), val: null} : s)}));
+    let i = 0, score = 0, max = 0, sel = -1; const review = [];
+    qs.forEach(q => q.steps.forEach(s => { if (s.gap) max++; }));
+    function show(){
+      ctx.progress(i, qs.length);
+      const q = qs[i];
+      if (sel < 0) sel = q.steps.findIndex(s => s.gap && !s.val);
+      el.innerHTML = `<div class="label">Цепочка ${i + 1} из ${qs.length}</div>
+        <div class="small muted" style="margin-bottom:12px">Нажмите на пропуск «?» и выберите вещество</div>
+        <div class="chainrow">${q.steps.map((s, k) => (k ? '<span class="carr">→</span>' : '') + (s.gap ? `<button class="cgap${k === sel ? ' on' : ''}${s.val ? ' set' : ''}" data-k="${k}">${s.val ? fmt(s.val) : '?'}</button>` : `<span class="cfix">${fmt(s.t)}</span>`)).join('')}</div>
+        ${sel >= 0 ? `<div class="label" style="margin-top:18px">Варианты</div><div class="chipbox">${q.steps[sel].opts.map((o, j) => `<button class="chip copt" data-j="${j}">${fmt(o)}</button>`).join('')}</div>` : ''}
+        <div class="row" style="margin-top:18px"><button class="btn primary" id="chk" ${q.steps.some(s => s.gap && !s.val) ? 'disabled' : ''}>Проверить</button></div>
+        <div class="feedback" id="fb"></div>`;
+      el.querySelectorAll('.cgap').forEach(b => b.onclick = () => { sel = +b.dataset.k; sfx('tap'); show(); });
+      el.querySelectorAll('.copt').forEach(b => b.onclick = () => {
+        const s = q.steps[sel]; s.val = s.opts[+b.dataset.j]; sfx('tap');
+        sel = q.steps.findIndex(x => x.gap && !x.val); show();
+      });
+      el.querySelector('#chk').onclick = check;
+    }
+    function check(){
+      if (ctx.finished) return;
+      const q = qs[i]; let good = 0, total = 0;
+      q.steps.forEach(s => { if (s.gap){ total++; if (s.val === s.right) good++; } });
+      score += good;
+      el.querySelectorAll('.cgap').forEach(b => { const s = q.steps[+b.dataset.k]; b.classList.add(s.val === s.right ? 'good' : 'bad'); b.disabled = true; if (s.val !== s.right) b.innerHTML = `<s>${fmt(s.val)}</s> ${fmt(s.right)}`; });
+      el.querySelectorAll('.copt').forEach(b => b.disabled = true);
+      const fb = el.querySelector('#fb'); const ok = good === total; sfx(ok ? 'good' : 'bad');
+      fb.className = 'feedback ' + (ok ? 'good' : 'bad');
+      fb.innerHTML = (ok ? 'Верно!' : `Верно ${good} из ${total}`) + (q.why ? `<div class="tfwhy">${fmt(q.why)}</div>` : '');
+      if (!ok) review.push(q);
+      const b = el.querySelector('#chk'); b.textContent = i + 1 < qs.length ? 'Дальше →' : 'Завершить'; b.disabled = false;
+      b.onclick = () => { i++; sel = -1; if (i < qs.length) show(); else done(); };
+    }
+    function done(){
+      ctx.progress(1, 1);
+      ctx.finish({score, max, details: review.length ? `Цепочек с ошибками: ${review.length}` : 'Без ошибок',
+        review: review.map(q => `<div>${q.steps.map(s => s.gap ? `<b style="color:var(--good)">${fmt(s.right)}</b>` : fmt(s.t)).join(' → ')}${q.why ? '<br><span class="muted">' + fmt(q.why) + '</span>' : ''}</div>`).join('')});
+    }
+    show();
+    return {forceFinish(){ done(); }};
+  },
+
+  odd(el, items, ctx){
+    const qs = shuffle(items.map(q => ({...q, words: shuffle(q.words)})));
+    let i = 0, score = 0, locked = false; const review = [];
+    function show(){
+      ctx.progress(i, qs.length);
+      const q = qs[i];
+      el.innerHTML = `<div class="label">Задание ${i + 1} из ${qs.length}</div>
+        <h2 class="q-text">Найдите лишнее</h2>
+        <div class="oddgrid">${q.words.map((w, k) => `<button class="opt oddb" data-k="${k}"><span>${fmt(w.t)}</span></button>`).join('')}</div>
+        <div class="feedback" id="fb"></div>`;
+      el.querySelectorAll('.oddb').forEach(b => b.onclick = () => pick(+b.dataset.k));
+    }
+    function pick(k){
+      if (locked || ctx.finished) return; locked = true;
+      const q = qs[i], ok = q.words[k].odd, btns = el.querySelectorAll('.oddb'), fb = el.querySelector('#fb');
+      q.words.forEach((w, j) => { if (w.odd) btns[j].classList.add('good'); });
+      if (!ok) btns[k].classList.add('bad'); else score++;
+      sfx(ok ? 'good' : 'bad');
+      fb.className = 'feedback ' + (ok ? 'good' : 'bad');
+      fb.innerHTML = (ok ? 'Верно!' : 'Неверно') + (q.why ? `<div class="tfwhy">${fmt(q.why)}</div>` : '');
+      if (!ok) review.push(q);
+      setTimeout(() => { if (ctx.finished) return; locked = false; i++; if (i < qs.length) show(); else done(); }, ok ? (q.why ? 1700 : 800) : (q.why ? 3200 : 1700));
+    }
+    function done(){
+      ctx.progress(1, 1);
+      ctx.finish({score, max: qs.length, details: review.length ? `Ошибок: ${review.length}` : 'Без ошибок',
+        review: review.map(q => `<div>${q.words.map(w => w.odd ? `<b style="color:var(--good)">${fmt(w.t)}</b>` : fmt(w.t)).join(', ')}${q.why ? '<br><span class="muted">' + fmt(q.why) + '</span>' : ''}</div>`).join('')});
+    }
+    show();
+    return {forceFinish(){ for (let j = locked ? i + 1 : i; j < qs.length; j++) review.push(qs[j]); done(); }};
+  },
+
+  sort(el, items, ctx){
+    const rounds = items.map(r => ({cats: r.cats, things: shuffle(r.things)}));
+    const max = rounds.reduce((a, r) => a + r.things.length, 0);
+    let ri = 0, ti = 0, done_ = 0, score = 0, locked = false; const wrong = [];
+    function show(){
+      ctx.progress(done_, max);
+      const r = rounds[ri], t = r.things[ti];
+      el.innerHTML = `<div class="label">Раунд ${ri + 1} из ${rounds.length} · ${ti + 1} из ${r.things.length}</div>
+        <div class="sortcard">${fmt(t.t)}</div>
+        <div class="small muted" style="text-align:center; margin:10px 0">В какую группу?</div>
+        <div class="sortcats c${r.cats.length}">${r.cats.map((c, k) => `<button class="opt sortb" data-k="${k}"><span>${fmt(c)}</span></button>`).join('')}</div>
+        <div class="feedback" id="fb" style="text-align:center"></div>`;
+      el.querySelectorAll('.sortb').forEach(b => b.onclick = () => pick(+b.dataset.k));
+    }
+    function pick(k){
+      if (locked || ctx.finished) return; locked = true;
+      const r = rounds[ri], t = r.things[ti], ok = r.cats[k] === t.c, btns = el.querySelectorAll('.sortb'), fb = el.querySelector('#fb');
+      btns[r.cats.indexOf(t.c)].classList.add('good'); if (!ok){ btns[k].classList.add('bad'); wrong.push(t); } else score++;
+      sfx(ok ? 'good' : 'bad'); fb.className = 'feedback ' + (ok ? 'good' : 'bad'); fb.textContent = ok ? 'Верно!' : 'Правильно: ' + t.c;
+      done_++;
+      setTimeout(() => { if (ctx.finished) return; locked = false; ti++; if (ti >= r.things.length){ ri++; ti = 0; } if (ri < rounds.length) show(); else finish(); }, ok ? 600 : 1500);
+    }
+    function finish(){
+      ctx.progress(1, 1);
+      ctx.finish({score, max, details: wrong.length ? `Ошибок: ${wrong.length}` : 'Без ошибок',
+        review: wrong.map(t => `<div><b>${fmt(t.t)}</b> → <span style="color:var(--good)">${fmt(t.c)}</span></div>`).join('')});
+    }
+    show();
+    return {forceFinish(){ finish(); }};
+  },
+
+  order(el, items, ctx){
+    const qs = shuffle(items.slice());
+    const max = qs.reduce((a, q) => a + q.seq.length, 0);
+    let i = 0, score = 0, pool, picked; const review = [];
+    function start(){ const q = qs[i]; do { pool = shuffle(q.seq.map((t, k) => ({t, k}))); } while (q.seq.length > 1 && pool.every((p, j) => p.k === j)); picked = []; show(); }
+    function show(fbHtml){
+      ctx.progress(i, qs.length);
+      const q = qs[i];
+      el.innerHTML = `<div class="label">Задание ${i + 1} из ${qs.length}</div>
+        <h2 class="q-text" style="margin-bottom:12px">${fmt(q.title)}</h2>
+        <div class="small muted" style="margin-bottom:8px">Нажимайте по порядку: что идёт первым, вторым… Нажмите на шаг в ответе, чтобы убрать его.</div>
+        <ol class="ordlist">${q.seq.map((_, k) => `<li class="${picked[k] ? 'set' : ''}" data-k="${k}">${picked[k] ? fmt(picked[k].t) : '<span class="muted">…</span>'}</li>`).join('')}</ol>
+        <div class="chipbox" style="margin-top:12px">${pool.map((p, k) => picked.includes(p) ? '' : `<button class="chip ochip" data-k="${k}">${fmt(p.t)}</button>`).join('')}</div>
+        <div class="row" style="margin-top:16px"><button class="btn primary" id="chk" ${picked.length < q.seq.length ? 'disabled' : ''}>Проверить</button></div>
+        <div class="feedback" id="fb"></div>`;
+      el.querySelectorAll('.ochip').forEach(b => b.onclick = () => { picked.push(pool[+b.dataset.k]); sfx('tap'); show(); });
+      el.querySelectorAll('.ordlist li.set').forEach(li => li.onclick = () => { picked.splice(+li.dataset.k, 1); sfx('tap'); show(); });
+      el.querySelector('#chk').onclick = check;
+    }
+    function check(){
+      if (ctx.finished) return;
+      const q = qs[i]; let good = 0;
+      const lis = el.querySelectorAll('.ordlist li');
+      picked.forEach((p, k) => { const ok = p.k === k; if (ok) good++; lis[k].classList.add(ok ? 'good' : 'bad'); lis[k].onclick = null; });
+      score += good; el.querySelectorAll('.ochip').forEach(b => b.disabled = true);
+      const ok = good === q.seq.length; sfx(ok ? 'good' : 'bad');
+      const fb = el.querySelector('#fb'); fb.className = 'feedback ' + (ok ? 'good' : 'bad');
+      fb.innerHTML = (ok ? 'Верно!' : `На своих местах ${good} из ${q.seq.length}. Правильно: ${q.seq.map(fmt).join(' → ')}`) + (q.why ? `<div class="tfwhy">${fmt(q.why)}</div>` : '');
+      if (!ok) review.push(q);
+      const b = el.querySelector('#chk'); b.textContent = i + 1 < qs.length ? 'Дальше →' : 'Завершить';
+      b.onclick = () => { i++; if (i < qs.length) start(); else done(); };
+    }
+    function done(){
+      ctx.progress(1, 1);
+      ctx.finish({score, max, details: review.length ? `С ошибками: ${review.length}` : 'Без ошибок',
+        review: review.map(q => `<div><b>${fmt(q.title)}</b><br>${q.seq.map(fmt).join(' → ')}</div>`).join('')});
+    }
+    start();
+    return {forceFinish(){ done(); }};
+  },
+
+  balance(el, items, ctx){
+    const qs = shuffle(items.slice());
+    let i = 0, score = 0; const review = [];
+    function show(){
+      ctx.progress(i, qs.length);
+      const q = qs[i], all = q.left.concat(q.right);
+      const box = (s, k) => `<span class="bsp"><select class="bsel" data-k="${k}">${['', 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].map(v => `<option value="${v}">${v === '' ? '?' : v}</option>`).join('')}</select><span class="bf">${fmt(s.f)}</span></span>`;
+      let k = 0;
+      el.innerHTML = `<div class="label">Уравнение ${i + 1} из ${qs.length}</div>
+        <div class="small muted" style="margin-bottom:14px">Поставьте коэффициенты (наименьшие целые). Коэффициент 1 тоже выберите.</div>
+        <div class="beq">${q.left.map(s => box(s, k++)).join('<span class="bplus">+</span>')}<span class="barr">→</span>${q.right.map(s => box(s, k++)).join('<span class="bplus">+</span>')}</div>
+        <div class="row" style="margin-top:18px"><button class="btn primary" id="chk" disabled>Проверить</button></div>
+        <div class="feedback" id="fb"></div>`;
+      const sels = [...el.querySelectorAll('.bsel')];
+      sels.forEach(s => s.onchange = () => { el.querySelector('#chk').disabled = sels.some(x => !x.value); });
+      el.querySelector('#chk').onclick = () => {
+        if (ctx.finished) return;
+        const vals = sels.map(s => +s.value), ok = vals.every((v, j) => v === all[j].c);
+        sels.forEach((s, j) => { s.disabled = true; s.parentNode.classList.add(vals[j] === all[j].c ? 'good' : 'bad'); });
+        if (ok) score++; else review.push(q);
+        sfx(ok ? 'good' : 'bad');
+        const fb = el.querySelector('#fb'); fb.className = 'feedback ' + (ok ? 'good' : 'bad');
+        fb.innerHTML = ok ? 'Верно!' : 'Правильно: ' + eqText(q);
+        const b = el.querySelector('#chk'); b.textContent = i + 1 < qs.length ? 'Дальше →' : 'Завершить';
+        b.onclick = () => { i++; if (i < qs.length) show(); else done(); };
+      };
+    }
+    const eqText = q => q.left.map(s => (s.c > 1 ? s.c + ' ' : '') + fmt(s.f)).join(' + ') + ' → ' + q.right.map(s => (s.c > 1 ? s.c + ' ' : '') + fmt(s.f)).join(' + ');
+    function done(){
+      ctx.progress(1, 1);
+      ctx.finish({score, max: qs.length, details: review.length ? `Ошибок: ${review.length}` : 'Без ошибок', review: review.map(q => `<div>${eqText(q)}</div>`).join('')});
+    }
+    show();
+    return {forceFinish(){ done(); }};
+  },
+
+  punnett(el, items, ctx){
+    const qs = items.slice();
+    let i = 0, score = 0, max = 0, sel = -1, cells, ratioPick = null, stage = 'grid'; const review = [];
+    const gam = g => { const genes = []; for (let k = 0; k < g.length; k += 2) genes.push([g[k], g[k + 1]]); let res = ['']; genes.forEach(p => { const n = []; res.forEach(r => [...new Set(p)].forEach(a => n.push(r + a))); res = n; }); return [...new Set(res)]; };
+    const canon = (a, b) => { let s = ''; for (let k = 0; k < a.length; k++){ const x = [a[k], b[k]].sort((p, q) => (p === p.toUpperCase() ? 0 : 1) - (q === q.toUpperCase() ? 0 : 1)); s += x.join(''); } return s; };
+    const pheno = g => { let s = ''; for (let k = 0; k < g.length; k += 2) s += /[A-Z]/.test(g[k] + g[k + 1]) ? g[k].toUpperCase() : g[k].toLowerCase(); return s; };
+    const gcd = (a, b) => b ? gcd(b, a % b) : a;
+    function ratioOf(list){ const c = {}; list.forEach(x => c[x] = (c[x] || 0) + 1); let v = Object.values(c).sort((a, b) => b - a); const g = v.reduce(gcd); v = v.map(x => x / g); return v.length === 1 ? 'Все одинаковые' : v.join(' : '); }
+    function setup(){
+      const q = qs[i]; q.g1 = gam(q.p1); q.g2 = gam(q.p2);
+      q.ans = q.g1.map(a => q.g2.map(b => canon(a, b)));
+      q.opts = [...new Set(q.ans.flat())].sort();
+      q.ratio = ratioOf(q.ans.flat().map(pheno));
+      const pool = ['3 : 1', '1 : 1', '1 : 2 : 1', '9 : 3 : 3 : 1', '1 : 1 : 1 : 1', '3 : 3 : 1 : 1', '9 : 7', 'Все одинаковые', '2 : 1'];
+      q.ropts = shuffle([q.ratio].concat(shuffle(pool.filter(x => x !== q.ratio)).slice(0, 3)));
+      cells = q.ans.map(r => r.map(() => null)); sel = 0; ratioPick = null; stage = 'grid';
+      show();
+    }
+    function show(){
+      ctx.progress(i, qs.length);
+      const q = qs[i], cols = q.g2.length, flat = cells.flat();
+      el.innerHTML = `<div class="label">Скрещивание ${i + 1} из ${qs.length}</div>
+        <h2 class="q-text" style="margin-bottom:6px">♀ ${esc(q.p1)} × ♂ ${esc(q.p2)}</h2>
+        ${q.note ? `<div class="small muted" style="margin-bottom:10px">${fmt(q.note)}</div>` : ''}
+        <div class="small muted" style="margin-bottom:10px">${stage === 'grid' ? 'Выберите клетку и нажмите генотип потомка.' : 'Каково расщепление по фенотипу (полное доминирование)?'}</div>
+        <div class="pgrid" style="grid-template-columns:repeat(${cols + 1}, minmax(0,1fr))">
+          <div class="ph">♀ \\ ♂</div>${q.g2.map(g => `<div class="ph">${esc(g)}</div>`).join('')}
+          ${q.g1.map((a, r) => `<div class="ph">${esc(a)}</div>` + q.g2.map((b, c) => { const k = r * cols + c, v = cells[r][c]; return `<button class="pcell${k === sel && stage === 'grid' ? ' on' : ''}${stage !== 'grid' ? (v === q.ans[r][c] ? ' good' : ' bad') : ''}" data-k="${k}">${v ? esc(v) : ''}${stage !== 'grid' && v !== q.ans[r][c] ? `<small>${esc(q.ans[r][c])}</small>` : ''}</button>`; }).join('')).join('')}
+        </div>
+        ${stage === 'grid' ? `<div class="chipbox" style="margin-top:12px">${q.opts.map(o => `<button class="chip pchip" data-v="${o}">${esc(o)}</button>`).join('')}</div>
+          <div class="row" style="margin-top:14px"><button class="btn primary" id="chk" ${flat.some(x => !x) ? 'disabled' : ''}>Дальше: расщепление</button></div>`
+        : `<div class="opts" style="margin-top:14px">${q.ropts.map((o, k) => `<button class="opt ropt${ratioPick === o ? (o === q.ratio ? ' good' : ' bad') : (ratioPick && o === q.ratio ? ' good' : '')}" data-k="${k}"><span class="k">${'АБВГ'[k]}</span><span>${o}</span></button>`).join('')}</div>
+          ${ratioPick ? `<div class="row" style="margin-top:14px"><button class="btn primary" id="nxt">${i + 1 < qs.length ? 'Дальше →' : 'Завершить'}</button></div>` : ''}`}
+        <div class="feedback" id="fb"></div>`;
+      if (stage === 'grid'){
+        el.querySelectorAll('.pcell').forEach(b => b.onclick = () => { sel = +b.dataset.k; sfx('tap'); show(); });
+        el.querySelectorAll('.pchip').forEach(b => b.onclick = () => {
+          if (sel < 0) return; cells[Math.floor(sel / cols)][sel % cols] = b.dataset.v; sfx('tap');
+          const nx = cells.flat().findIndex(x => !x); sel = nx; show();
+        });
+        el.querySelector('#chk').onclick = () => {
+          let good = 0; q.ans.forEach((r, a) => r.forEach((v, c) => { if (cells[a][c] === v) good++; }));
+          const n = q.ans.flat().length; score += good; max += n + 1; q.gridOk = good === n;
+          sfx(q.gridOk ? 'good' : 'bad'); stage = 'ratio'; show();
+          const fb = el.querySelector('#fb'); fb.className = 'feedback ' + (q.gridOk ? 'good' : 'bad'); fb.textContent = q.gridOk ? 'Решётка заполнена верно!' : `Верно ${good} из ${n} клеток`;
+        };
+      } else if (!ratioPick){
+        el.querySelectorAll('.ropt').forEach(b => b.onclick = () => {
+          ratioPick = q.ropts[+b.dataset.k]; const ok = ratioPick === q.ratio; if (ok) score++; sfx(ok ? 'good' : 'bad');
+          if (!ok || !q.gridOk) review.push(q); show();
+          const fb = el.querySelector('#fb'); fb.className = 'feedback ' + (ok ? 'good' : 'bad'); fb.textContent = ok ? 'Верно!' : 'Правильно: ' + q.ratio;
+        });
+      } else el.querySelector('#nxt').onclick = () => { i++; if (i < qs.length) setup(); else done(); };
+    }
+    function done(){
+      ctx.progress(1, 1);
+      ctx.finish({score, max: max || 1, details: review.length ? `С ошибками: ${review.length}` : 'Без ошибок',
+        review: review.map(q => `<div><b>${esc(q.p1)} × ${esc(q.p2)}</b> — по фенотипу ${q.ratio}</div>`).join('')});
+    }
+    setup();
+    return {forceFinish(){ done(); }};
+  },
+
+  million(el, items, ctx){
+    const all = items.map(q => ({...q, opts: shuffle(q.options.map((o, j) => ({t: o, ok: j === q.correct})))}));
+    const N = Math.min(15, all.length), qs = all.slice(0, N), spare = all.slice(N);
+    const PR = [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 250000, 500000, 1000000].slice(15 - N);
+    const SAFE = N === 15 ? [4, 9] : [Math.floor(N / 3) - 1, Math.floor(2 * N / 3) - 1];
+    let i = 0, locked = false, used = {h: 0, a: 0, s: 0}, hidden = [], hall = null;
+    const money = n => n > 0 ? PR[n - 1].toLocaleString('ru-RU') : '0';
+    function show(){
+      ctx.progress(i, N);
+      const q = qs[i];
+      el.innerHTML = `<div class="mlad">${PR.map((p, k) => `<span class="${k === i ? 'cur' : k < i ? 'past' : ''}${SAFE.includes(k) ? ' safe' : ''}">${k + 1}. ${p.toLocaleString('ru-RU')}</span>`).reverse().join('')}</div>
+        <div class="label">Вопрос ${i + 1} из ${N} · на кону ${money(i + 1)} очков</div>
+        <h2 class="q-text">${fmt(q.q)}</h2>
+        <div class="opts">${q.opts.map((o, k) => `<button class="opt mopt" data-k="${k}" ${hidden.includes(k) ? 'disabled style="visibility:hidden"' : ''}><span class="k">${'ABCD'[k] || k + 1}</span><span>${fmt(o.t)}</span>${hall ? `<span class="mhall">${hall[k]}%</span>` : ''}</button>`).join('')}</div>
+        <div class="mlife">
+          <button class="btn sm" id="l5" ${used.h ? 'disabled' : ''}>50 : 50</button>
+          <button class="btn sm" id="la" ${used.a ? 'disabled' : ''}>Помощь класса</button>
+          <button class="btn sm" id="ls" ${used.s ? 'disabled' : ''}>Замена вопроса</button>
+          <button class="btn sm ghost" id="take" ${i ? '' : 'disabled'}>Забрать ${money(i)}</button>
+        </div>
+        <div class="feedback" id="fb"></div>`;
+      el.querySelectorAll('.mopt').forEach(b => b.onclick = () => pick(+b.dataset.k));
+      el.querySelector('#l5').onclick = () => { used.h = 1; const w = q.opts.map((o, k) => o.ok ? -1 : k).filter(k => k >= 0 && !hidden.includes(k)); hidden = shuffle(w).slice(0, Math.max(0, q.opts.length - 2)); sfx('tap'); show(); };
+      el.querySelector('#la').onclick = () => {
+        used.a = 1; const vis = q.opts.map((o, k) => k).filter(k => !hidden.includes(k)); const r = q.opts.findIndex(o => o.ok);
+        const right = 40 + Math.floor(Math.random() * 35); let rest = 100 - right; hall = q.opts.map(() => 0); hall[r] = right;
+        const others = vis.filter(k => k !== r); others.forEach((k, j) => { const v = j === others.length - 1 ? rest : Math.floor(Math.random() * (rest + 1)); hall[k] = v; rest -= v; });
+        sfx('tap'); show();
+      };
+      el.querySelector('#ls').onclick = () => { used.s = 1; sfx('tap'); hidden = []; hall = null; if (spare.length) { qs[i] = spare.shift(); show(); } else { i++; if (i < N) show(); else end(N, true); } };
+      el.querySelector('#take').onclick = () => end(i, true);
+    }
+    function pick(k){
+      if (locked || ctx.finished) return; locked = true;
+      const q = qs[i], ok = q.opts[k].ok, btns = el.querySelectorAll('.mopt'), fb = el.querySelector('#fb');
+      btns[k].classList.add('sel');
+      setTimeout(() => {
+        q.opts.forEach((o, j) => { if (o.ok) btns[j].classList.add('good'); });
+        if (!ok){ btns[k].classList.add('bad'); sfx('bad'); fb.className = 'feedback bad'; fb.textContent = 'Неверно!'; const s = SAFE.filter(x => x < i).pop(); setTimeout(() => end(s == null ? 0 : s + 1, false, q), 1600); return; }
+        sfx('good'); fb.className = 'feedback good'; fb.textContent = i + 1 === N ? 'Вы выиграли миллион!' : 'Верно!';
+        setTimeout(() => { if (ctx.finished) return; locked = false; hidden = []; hall = null; i++; if (i < N) show(); else end(N, true); }, 1100);
+      }, 700);
+    }
+    function end(level, won, q){
+      ctx.progress(1, 1);
+      ctx.finish({score: level, max: N, details: `Выигрыш: ${money(level)} очков${won ? '' : ` (ошибка на вопросе ${i + 1})`}`,
+        review: q ? `<div><b>${fmt(q.q)}</b><br><span style="color:var(--good)">Верно: ${fmt(q.opts.find(o => o.ok).t)}</span></div>` : ''});
+    }
+    show();
+    return {forceFinish(){ end(i, false); }};
+  },
+
+  guess(el, items, ctx){
+    const answers = items.map(q => q.answer);
+    const qs = shuffle(items.map(q => {
+      const wr = q.wrong.length >= 3 ? shuffle(q.wrong).slice(0, 3) : q.wrong.concat(shuffle(answers.filter(a => a !== q.answer && !q.wrong.includes(a)))).slice(0, 3);
+      return {...q, opts: shuffle([q.answer].concat(wr))};
+    }));
+    let i = 0, shown = 1, score = 0, locked = false; const review = [];
+    function show(){
+      ctx.progress(i, qs.length);
+      const q = qs[i], pts = Math.max(1, 4 - shown);
+      el.innerHTML = `<div class="label">Загадка ${i + 1} из ${qs.length} · сейчас ${plural(pts, 'балл', 'балла', 'баллов')}</div>
+        <h2 class="q-text" style="margin-bottom:10px">Кто или что это?</h2>
+        <ol class="clues">${q.clues.slice(0, shown).map(c => `<li>${fmt(c)}</li>`).join('')}</ol>
+        ${shown < q.clues.length ? '<button class="btn sm" id="more">Ещё подсказка</button>' : ''}
+        <div class="opts" style="margin-top:14px">${q.opts.map((o, k) => `<button class="opt gopt" data-k="${k}"><span class="k">${'АБВГ'[k]}</span><span>${fmt(o)}</span></button>`).join('')}</div>
+        <div class="feedback" id="fb"></div>`;
+      const m = el.querySelector('#more'); if (m) m.onclick = () => { shown++; sfx('tap'); show(); };
+      el.querySelectorAll('.gopt').forEach(b => b.onclick = () => pick(+b.dataset.k));
+    }
+    function pick(k){
+      if (locked || ctx.finished) return; locked = true;
+      const q = qs[i], ok = q.opts[k] === q.answer, btns = el.querySelectorAll('.gopt'), fb = el.querySelector('#fb');
+      btns[q.opts.indexOf(q.answer)].classList.add('good'); if (!ok){ btns[k].classList.add('bad'); review.push(q); }
+      const pts = ok ? Math.max(1, 4 - shown) : 0; score += pts;
+      sfx(ok ? 'good' : 'bad'); fb.className = 'feedback ' + (ok ? 'good' : 'bad'); fb.textContent = ok ? `Верно! +${pts}` : 'Неверно: это ' + q.answer;
+      setTimeout(() => { if (ctx.finished) return; locked = false; i++; shown = 1; if (i < qs.length) show(); else done(); }, ok ? 900 : 1800);
+    }
+    function done(){
+      ctx.progress(1, 1);
+      ctx.finish({score, max: qs.length * 3, details: `Угадано: ${qs.length - review.length} из ${qs.length}`,
+        review: review.map(q => `<div><b>${fmt(q.answer)}</b>: ${q.clues.map(fmt).join('; ')}</div>`).join('')});
+    }
+    show();
+    return {forceFinish(){ done(); }};
+  },
+
+  error(el, items, ctx){
+    const qs = shuffle(items.slice());
+    let i = 0, score = 0, locked = false; const review = [];
+    function show(){
+      ctx.progress(i, qs.length);
+      const q = qs[i];
+      const words = s => s ? s.split(/\s+/).map(w => ({t: w})) : [];
+      q.toks = words(q.before).concat([{t: q.wrong, err: true}], words(q.after));
+      el.innerHTML = `<div class="label">Утверждение ${i + 1} из ${qs.length}</div>
+        <div class="small muted" style="margin-bottom:12px">В утверждении одна ошибка. Нажмите на неверное слово.</div>
+        <div class="errtext">${q.toks.map((t, k) => `<button class="etok" data-k="${k}">${fmt(t.t)}</button>`).join(' ')}</div>
+        <div class="feedback" id="fb"></div>`;
+      el.querySelectorAll('.etok').forEach(b => b.onclick = () => pick(+b.dataset.k));
+    }
+    function pick(k){
+      if (locked || ctx.finished) return; locked = true;
+      const q = qs[i], ok = !!q.toks[k].err, btns = el.querySelectorAll('.etok'), fb = el.querySelector('#fb');
+      const ek = q.toks.findIndex(t => t.err);
+      btns[ek].classList.add('good'); btns[ek].innerHTML = `<s>${fmt(q.wrong)}</s> ${fmt(q.right)}`;
+      if (!ok){ btns[k].classList.add('bad'); review.push(q); } else score++;
+      sfx(ok ? 'good' : 'bad'); fb.className = 'feedback ' + (ok ? 'good' : 'bad');
+      fb.innerHTML = (ok ? 'Верно, ошибка найдена!' : 'Ошибка была в другом месте') + (q.why ? `<div class="tfwhy">${fmt(q.why)}</div>` : '');
+      setTimeout(() => { if (ctx.finished) return; locked = false; i++; if (i < qs.length) show(); else done(); }, ok ? (q.why ? 2000 : 1100) : (q.why ? 3400 : 2200));
+    }
+    function done(){
+      ctx.progress(1, 1);
+      ctx.finish({score, max: qs.length, details: review.length ? `Не найдено ошибок: ${review.length}` : 'Все ошибки найдены',
+        review: review.map(q => `<div>${fmt(q.before)} <s>${fmt(q.wrong)}</s> <b style="color:var(--good)">${fmt(q.right)}</b> ${fmt(q.after)}</div>`).join('')});
+    }
+    show();
+    return {forceFinish(){ for (let j = locked ? i + 1 : i; j < qs.length; j++) review.push(qs[j]); done(); }};
   },
 
   match(el, pairs, ctx){
@@ -2163,7 +2738,7 @@ async function studentHome(){
   if (!same && (!had || viewIsIdle())) renderStudentView();
 }
 
-const TYPE_ORDER = ['test', 'tf', 'quiz', 'match', 'build', 'cross'];
+const TYPE_ORDER = ['test', 'tf', 'quiz', 'million', 'chain', 'balance', 'punnett', 'error', 'odd', 'sort', 'order', 'guess', 'match', 'build', 'cross'];
 /* Три главных раздела. В каталоге тем учитель пишет: # Общая химия, # Органическая химия, # Неорганическая химия */
 const CHEM_BRANCHES = [
   {name: 'Общая химия', n: 1, sym: 'H', el: 'Водород', color: 'var(--t-match)', desc: 'Атом и периодический закон, химическая связь, моль, скорость реакций, растворы'},
@@ -3281,6 +3856,15 @@ function renderHelp(v){
     ['quiz', 'Викторина', 'Вопросы по одному. Выберите ответ — сразу узнаете, верно ли. Следите за таймером!'],
     ['tf', 'Верю — не верю', 'Читайте суждение и решайте: правда это или нет. После ответа появится пояснение. Будьте внимательны: ловушки прячутся в одном слове!'],
     ['build', 'Собери формулу', 'Нажимайте на плитки, чтобы собрать ответ по порядку. Нажмите на плитку в ответе, чтобы убрать её. Осторожно: есть лишние плитки-ловушки.'],
+    ['million', 'Миллионер', '15 вопросов от лёгких к трудным. Ошибка — игра окончена, но несгораемые суммы (5-й и 10-й вопрос) сохраняются. Подсказки: 50 : 50, помощь класса и замена вопроса. Можно в любой момент забрать выигрыш.'],
+    ['chain', 'Цепочка превращений', 'Нажмите на пропуск «?» и выберите вещество, затем «Проверить».'],
+    ['balance', 'Коэффициенты', 'Поставьте перед каждой формулой коэффициент — наименьшие целые числа, чтобы число атомов слева и справа совпало.'],
+    ['punnett', 'Решётка Пеннета', 'Заполните клетки решётки генотипами потомков, затем выберите расщепление по фенотипу.'],
+    ['error', 'Найди ошибку', 'В утверждении одна ошибка — нажмите на неверное слово. Покажем, как правильно.'],
+    ['odd', 'Лишнее слово', 'Из нескольких слов одно лишнее — найдите его.'],
+    ['sort', 'Сортировка', 'Распределите каждое понятие по группам.'],
+    ['order', 'Хронология', 'Нажимайте шаги по порядку: первый, второй, третий… Нажмите на шаг в ответе, чтобы убрать его.'],
+    ['guess', 'Угадай по признакам', 'Подсказки открываются по одной. Угадаете с первой — 3 балла, со второй — 2, позже — 1.'],
     ['cross', 'Кроссворд', 'Нажмите на клетку или на подсказку и печатайте буквы — курсор сам переходит дальше. Нажмите на клетку ещё раз, чтобы сменить направление. В конце — «Проверить и сдать».']
   ];
   v.innerHTML = `<div class="sec"><button class="panel mailcta" id="helpMail"><span class="ic">${MAIL_IC}</span><div class="grow"><h3 style="margin:0">Написать разработчику</h3><div class="small muted">Нашёл ошибку, есть идея или вопрос? Напиши — ответ придёт сюда же.</div></div><span class="pill none">написать</span></button></div>
