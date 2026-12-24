@@ -2212,6 +2212,24 @@ function helperPhoto(file){
   };
   r.readAsDataURL(file);
 }
+/* Быстрый ответ: если модель молчит, параллельно спрашиваем другую и берём первый готовый ответ */
+function askFast(ask, step){
+  return new Promise((res, rej) => {
+    let started = 0, failed = 0, over = false, tm;
+    const end = (f, v) => { if (over) return; over = true; clearTimeout(tm); clearTimeout(cap); f(v); };
+    const cap = setTimeout(() => end(rej, new Error('Ответ задерживается — нажми «Повторить» или спроси другого помощника')), 60000);
+    const next = () => {
+      if (over || started >= 3) return;
+      clearTimeout(tm); const slot = started++; tm = setTimeout(next, step);
+      ask(slot).then(r => end(res, r), e => {
+        failed++;
+        if (/занят|недоступен|Нет связи|Сервер ответил/.test(String(e && e.message || e)) && started < 3) next();
+        else if (failed >= started || !/занят|недоступен|Нет связи|Сервер ответил/.test(String(e && e.message || e))) end(rej, e);
+      });
+    };
+    next();
+  });
+}
 async function helperSend(){
   const ta = document.getElementById('ht'); if (!ta || H.busy) return;
   const text = ta.value.trim();
@@ -2221,10 +2239,8 @@ async function helperSend(){
   H.busy = true; helperRender();
   const who = H.who, msgs = H.msgs;
   try {
-    const res = await Promise.race([
-      api('askHelper', S.student.name, S.student.cls, msgs.filter(m => !m.err).map(m => ({role: m.role, text: m.text})), img ? img.split(',')[1] : '', who, S.student.email || '', S.student.tok || ''),
-      new Promise((_, rej) => setTimeout(() => rej(new Error('Ответ задерживается — нажми «Повторить» или спроси другого помощника')), 75000))
-    ]);
+    const hist = msgs.filter(m => !m.err).map(m => ({role: m.role, text: m.text}));
+    const res = await askFast(slot => api('askHelper', S.student.name, S.student.cls, hist, img ? img.split(',')[1] : '', who, S.student.email || '', S.student.tok || '', slot), img ? 12000 : 6000);
     msgs.push({role: 'model', text: res.text});
   } catch (e){
     msgs.push({role: 'model', err: true, text: 'Не получилось: ' + String(e && e.message || e).replace(/^(Exception|Error):\s*/, '')});
