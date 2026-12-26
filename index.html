@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <title>Ramossitto</title>
-<meta name="theme-color" content="#4338F0">
+<meta name="theme-color" content="#A9E8F2">
 <meta name="description" content="Тесты и игры по химии">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -17,7 +17,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800;900&family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <style>
 /* Layout: universal-indicator pH strip as the brand rainbow; element tiles for games and levels. One column on phones, two on desktop. */
 :root{
@@ -742,6 +742,294 @@ textarea.field.mtext{width:100%; min-height:110px; resize:vertical; font-family:
 .izoom img{width:100%;max-width:none;display:block;margin:0 auto;border-radius:8px;cursor:zoom-in}
 .izoom .izx{position:absolute;top:10px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#111;font-size:20px;z-index:2}
 </style>
+<style>
+/* Оформление «Острова»: только для учеников, панель учителя прежняя */
+html.isl{--bg:#27B4CF;--surface:#FFFFFF;--sunk:#E3F4F8;--ink:#062F3C;--muted:#083F4E;--line:#C9E4EB;--accent:#0B6480;--accent-ink:#FFFFFF;--accent-deep:#07465A;--good:#0B6B3A;--bad:#BE1E36;--warn:#7A4A00;--good-bg:#D3F4E0;--bad-bg:#FFE0E4;--warn-bg:#FFEFC8;--t-test:#6B3BD1;--t-quiz:#A34A00;--t-match:#D9363A;--t-build:#0F7A45;--t-cross:#B0246B;--hero:#0B4A5E;--hero-ink:#FFFFFF;--hero-muted:#CDEFF5;--ph:linear-gradient(#FFB92E,#FFB92E);--f-display:'Rubik',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--f-body:'Rubik',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--r:14px;--sh:0 4px 0 #0C7F98;--sky:#A9E8F2;color-scheme:light}
+html.isl{background:#27B4CF}
+html.isl body{background-color:#27B4CF;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='520' viewBox='0 0 390 520' preserveAspectRatio='none' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 60q12-9 24 0t24 0' stroke='%235CCBDD' stroke-width='5'/%3E%3Cpath d='M318 150q12-9 24 0t24 0' stroke='%235CCBDD' stroke-width='5'/%3E%3Cpath d='M150 250q12-9 24 0t24 0' stroke='%235CCBDD' stroke-width='5'/%3E%3Cpath d='M20 360q12-9 24 0t24 0' stroke='%235CCBDD' stroke-width='5'/%3E%3Cpath d='M330 440q12-9 24 0t24 0' stroke='%235CCBDD' stroke-width='5'/%3E%3C/svg%3E");background-size:390px 520px;min-height:100vh}
+html.isl body.sky{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='118' viewBox='0 0 390 118' preserveAspectRatio='none' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 0h390v100q-48 18-97 5t-98-3-98-3-97 1z' fill='%23A9E8F2'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='520' viewBox='0 0 390 520' preserveAspectRatio='none' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 60q12-9 24 0t24 0' stroke='%235CCBDD' stroke-width='5'/%3E%3Cpath d='M318 150q12-9 24 0t24 0' stroke='%235CCBDD' stroke-width='5'/%3E%3Cpath d='M150 250q12-9 24 0t24 0' stroke='%235CCBDD' stroke-width='5'/%3E%3Cpath d='M20 360q12-9 24 0t24 0' stroke='%235CCBDD' stroke-width='5'/%3E%3Cpath d='M330 440q12-9 24 0t24 0' stroke='%235CCBDD' stroke-width='5'/%3E%3C/svg%3E");background-repeat:repeat-x,repeat;background-size:390px calc(118px + var(--sat)),390px 520px;background-position:0 0,0 0}
+html.isl .wrap{padding-top:12px}
+html.isl body.hasnav .wrap{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+html.isl .subj-page::before{display:none}
+html.isl .panel,html.isl .card,html.isl .tq,html.isl .rank,html.isl .duel,html.isl .prize,html.isl .badge,html.isl .shelf,html.isl .btopic,html.isl .vitem,html.isl .ptbtn,html.isl .reader,html.isl .opt,html.isl .msg,html.isl .plan,html.isl .dpn,html.isl .lbox,html.isl .lnote,html.isl .lqi,html.isl .daily,html.isl .mailcta,html.isl .sortcard,html.isl .ptcard,html.isl .calc,html.isl .bpop,html.isl .level{--muted:#3A6070}
+html.isl .panel,html.isl .card,html.isl .rank,html.isl .duel,html.isl .prize,html.isl .badge,html.isl .shelf,html.isl .btopic,html.isl .vitem,html.isl .ptbtn,html.isl .reader,html.isl .tq{border:0;border-radius:18px;box-shadow:var(--sh)}
+html.isl h1,html.isl h2,html.isl h3{font-weight:800}
+html.isl .label{letter-spacing:0;text-transform:none;font-size:.95rem;font-weight:700;color:var(--ink)}
+html.isl .btn{border:0;border-radius:14px;box-shadow:0 3px 0 #0C7F98;font-weight:700;min-height:42px}
+html.isl .btn:hover{background:#F0FAFC}
+html.isl .btn.primary{background:#FFD447;color:#062F3C;box-shadow:0 4px 0 #C99500;font-weight:800}
+html.isl .btn.primary:hover{background:#FFDC66;filter:none}
+html.isl .btn.big{border-radius:18px;min-height:56px;font-size:1.15rem}
+html.isl .btn.ghost{background:#fff}
+html.isl .btn:active{transform:translateY(3px);box-shadow:none}
+html.isl .btn:disabled{opacity:1;background:#D3E6EB;color:#45636E;box-shadow:none}
+html.isl .btn:focus-visible,html.isl .field:focus-visible,html.isl .opt:focus-visible,html.isl .card:focus-visible,html.isl .chip:focus-visible,html.isl .im:focus-visible,html.isl .dock button:focus-visible,html.isl .branch:focus-visible{outline:3px solid #062F3C;outline-offset:2px}
+html.isl .field{border:2px solid #0A6F87;background:#fff}
+html.isl .pill{font-weight:700;padding:4px 11px}
+html.isl .pill.none{background:#E3F4F8;color:#0B4A5E}
+html.isl .pill.good{color:#0A5A31}
+html.isl .pill.bad{color:#9A1230}
+html.isl .nav{display:none}
+html.isl .itop{display:flex;align-items:center;gap:8px;min-height:44px;flex-wrap:nowrap}
+html.isl .itop .sp{flex:1}
+html.isl .ibrand{font:900 1.45rem/1 var(--f-display);color:var(--ink)}
+html.isl .author{margin-left:auto;display:block;background:#0B4A5E;color:#fff;border:0;border-radius:99px;box-shadow:none;padding:9px 13px;font:700 12.5px/1 var(--f-body);white-space:nowrap}
+html.isl .iback{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;background:#fff;color:var(--ink);min-height:44px;padding:0 16px 0 10px;font:800 15px/1.1 var(--f-body);cursor:pointer;max-width:56vw;text-align:left}
+html.isl .iback svg{flex:none}
+html.isl .iconbtn{border:0;border-radius:50%;width:42px;height:42px;flex:none;background:#fff}
+html.isl .coin{background:#fff;color:#3B2A00;border:0;min-height:42px;padding:4px 13px 4px 7px;font-size:15px}
+html.isl .who1{border:0;background:#fff;border-radius:99px;min-height:42px;padding:0 14px;font:700 14px/1.1 var(--f-body);color:var(--ink);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:0 1 auto}
+html.isl .navbadge{background:#BE1E36}
+html.isl .dock{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#0B4A5E;padding:8px 8px calc(9px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:4px}
+html.isl .dock button{position:relative;flex:1 1 0;max-width:132px;min-width:0;height:56px;border:0;border-radius:16px;background:transparent;color:#CDEFF5;font:700 12px/1.1 var(--f-body);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+html.isl .dock button.on{background:#fff;color:#0B4A5E}
+html.isl .dock .navbadge{position:absolute;top:3px;right:18%}
+html.isl .fab{display:none}
+html.isl .toast{bottom:26px;background:#062F3C;color:#fff;border-radius:14px}
+html.isl body.hasnav .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+html.isl .calctab{top:auto;bottom:120px;background:#0B4A5E;box-shadow:none}
+html.isl .scene{display:block;width:100%;max-width:470px;margin:0 auto;height:auto;overflow:visible}
+html.isl .scene+.panel,html.isl .scene+.sec{margin-top:0}
+html.isl .ihead{margin:2px 0 14px;text-align:center}
+html.isl .ihead h1{font:900 clamp(1.7rem,6vw,2.3rem)/1.08 var(--f-display)}
+html.isl .ihead p{margin:7px auto 0;max-width:46ch;font-weight:500;color:var(--ink)}
+html.isl .hi{font:900 clamp(1.5rem,6.2vw,2.2rem)/1.08 var(--f-display);margin:26px 0 4px}
+html.isl .premban{background:#fff;box-shadow:var(--sh);color:#062F3C}
+html.isl .premban.on{background:#fff;color:#0A4F2C}
+html.isl .imap{position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:4px;padding-bottom:58px;margin-top:4px}
+html.isl .imap>.dt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+html.isl .imap>.dt.w{display:none}
+html.isl .im{position:relative;border:0;background:none;padding:0 0 12px;cursor:pointer;font:inherit;color:#fff;display:block;min-width:0;transition:transform .18s;-webkit-tap-highlight-color:transparent}
+html.isl .im:nth-of-type(even){transform:translateY(56px)}
+html.isl .im svg{display:block;width:100%;height:auto;overflow:visible}
+html.isl .im .lb{position:absolute;left:50%;bottom:0;transform:translateX(-50%);min-width:132px;max-width:100%;border-radius:15px;padding:8px 12px 9px;background:var(--c);box-shadow:0 4px 0 var(--d);text-align:center;font:800 1.12rem/1.1 var(--f-display);white-space:nowrap}
+html.isl .im .lb small{display:block;font:600 13px/1.2 var(--f-body);margin-top:1px}
+html.isl .im.boat{cursor:default;align-self:end}
+html.isl .im.lockd .lb{background:#4B6872;box-shadow:0 4px 0 #2F464E}
+html.isl .sail{width:100%;margin-top:14px;white-space:normal}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+html.isl .sway{animation:sway 2.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 90%}
+@keyframes puff{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+html.isl .puff{animation:puff 4s ease-in-out infinite}
+html.isl .level{display:flex;gap:14px;align-items:center;background:#fff;border-radius:20px;box-shadow:var(--sh);padding:14px;position:relative}
+html.isl .lvl{width:70px;height:78px;background:#0B4A5E;color:#fff;box-shadow:none;border-radius:16px;animation:none;padding-bottom:9px}
+html.isl .lvl b{font-size:27px}
+html.isl .lvl small{font-size:9.5px;margin-top:4px}
+html.isl .lvl i{font:700 11px var(--f-body)}
+html.isl .level h2{font-size:1.15rem}
+html.isl .xpbar{background:#DCEFF4}
+html.isl .hstats.h4{grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 0}
+html.isl .hstats div{background:#fff;box-shadow:var(--sh);padding:10px 4px 9px;text-align:center;border-radius:16px}
+html.isl .hstats b{font-size:1.1rem}
+html.isl .hstats span{color:#3A6070;font-size:12px;line-height:1.15;display:block}
+html.isl .hstats .stk b{justify-content:center;color:#A34A00}
+html.isl .hstats .stk.off b{color:#3A6070}
+html.isl .daily{background:#FFD447;color:#062F3C;box-shadow:0 4px 0 #C99500}
+html.isl .daily.done{background:#D3F4E0;box-shadow:var(--sh)}
+html.isl .daily small{text-transform:none;letter-spacing:0;font-size:13px;opacity:1}
+html.isl .daily span,html.isl .daily .go{opacity:1}
+html.isl .daily .dl{background:#fff;color:#A34A00}
+html.isl .branch{border:0;box-shadow:var(--sh);border-radius:20px;padding:14px;gap:9px}
+html.isl .branch::after{display:none}
+html.isl .branch h2{color:var(--ink)}
+html.isl .branch p,html.isl .branch .foot{color:#3A6070}
+html.isl .branch .bar2 span,html.isl .isle .bar2 span{background:var(--bc)}
+html.isl .bar2{background:#DCEFF4;height:9px}
+html.isl .btile{border-radius:14px}
+html.isl .btile i{font:700 11px/1 var(--f-body)}
+html.isl .btile small{font-size:8px;text-transform:none}
+html.isl .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+html.isl .two .ptbtn{margin:0;background:var(--c);color:#fff;box-shadow:0 4px 0 var(--d);flex-direction:column;align-items:flex-start;gap:10px;padding:14px;min-height:112px;justify-content:space-between}
+html.isl .two .ptbtn span.s{color:#fff;font-size:13px;line-height:1.25;display:block;margin-top:3px}
+html.isl .two .ptbtn b{font-weight:800;line-height:1.15}
+html.isl .tile{background:var(--tc);color:#fff;border:0;width:52px;height:52px;border-radius:15px;justify-content:center;padding:0}
+html.isl .tile i,html.isl .tile small{display:none}
+html.isl .tile b{font-size:18px}
+html.isl .card:hover{transform:translateY(-2px);box-shadow:0 6px 0 #0C7F98}
+html.isl .card h3{font-weight:700}
+html.isl .sec h2{font:800 1.25rem/1.2 var(--f-display);letter-spacing:0;text-transform:none;color:var(--ink)}
+html.isl .isles{grid-column:1/-1;width:100%;max-width:560px;margin:0 auto}
+html.isl .isle{--x:20%;position:relative;display:block;width:100%;height:104px;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:#fff;text-align:left;animation:rise .35s both;-webkit-tap-highlight-color:transparent}
+html.isl .isle .ln{position:absolute;left:0;top:52px;width:100%;height:104px;pointer-events:none;overflow:visible}
+html.isl .isle .is{position:absolute;left:var(--x);top:0;width:112px;height:92px;margin-left:-56px;overflow:visible}
+html.isl .isle .t{position:absolute;top:50%;transform:translateY(-50%);background:#0B4A5E;border-radius:15px;padding:8px 13px;max-width:62%;left:calc(var(--x) + 62px)}
+html.isl .isle.r .t{left:auto;right:calc(100% - var(--x) + 62px)}
+html.isl .isle .t b{display:block;font:700 15.5px/1.18 var(--f-body);overflow-wrap:anywhere}
+html.isl .isle .t small{display:block;font:500 13px/1.25 var(--f-body);color:#CDEFF5;margin-top:2px}
+html.isl .isle.cur .t{background:#FFD447;color:#062F3C;box-shadow:0 4px 0 #C99500}
+html.isl .isle.cur .t small{color:#062F3C}
+html.isl .isle.full .t{background:#0F6B3E}
+html.isl .isle.full .t small{color:#DDF7E7}
+html.isl .bar{background:#A9E8F2;border:0}
+html.isl .bar .wrap{padding-bottom:8px}
+html.isl .bar .row{flex-wrap:nowrap}
+html.isl .bar #exitBtn{white-space:nowrap}
+html.isl .timer{background:#fff;font:700 1rem var(--f-body);border-radius:99px;padding:8px 13px}
+html.isl .progress{position:relative;height:54px;margin:4px 0 -8px;background:none;border-radius:0;overflow:visible}
+html.isl .progress::before{content:"";position:absolute;left:50%;width:100vw;margin-left:-50vw;top:0;bottom:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='54' viewBox='0 0 390 54' preserveAspectRatio='none' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 0h390v12q-48 12-97 4t-98-2-98-2-97 0z' fill='%23A9E8F2'/%3E%3Cpath d='M390 12q-48 12-97 4t-98-2-98-2-97 0V54H390z' fill='%2327B4CF'/%3E%3C/svg%3E") repeat-x 0 0/390px 54px}
+html.isl .progress::after{content:"";position:absolute;right:0;top:-4px;width:62px;height:56px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='124' height='112' viewBox='-122 -150 244 220' preserveAspectRatio='none' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M-108 0q8 40 40 48l20 16 34-8 30 14 32-16q46-10 60-54z' fill='%23D98A4B'/%3E%3Cellipse rx='108' ry='34' fill='%23FFD98A'/%3E%3Cpath d='M-70 6L-24-92h48L72 6Q0 26-70 6z' fill='%238B3A4A'/%3E%3Cpath d='M24-92L72 6Q40 16 10 16l-4-108z' fill='%236A2738'/%3E%3Cpath d='M-24-92h48l12 26-14 22-10-16-10 34-14-38-14 8z' fill='%23FFB02E'/%3E%3Cellipse cx='0' cy='-92' rx='24' ry='8' fill='%23FF6B3D'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='-6' cy='-122' r='16'/%3E%3Ccircle cx='14' cy='-136' r='20'/%3E%3Ccircle cx='36' cy='-150' r='13'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+html.isl .progress .rt{position:absolute;left:30px;right:62px;top:0;bottom:0;display:block;height:auto;background:none;transition:none}
+html.isl .progress .rt::before{content:"";position:absolute;left:0;right:0;top:38px;border-top:4px dotted #fff}
+html.isl .progress span#prog{position:absolute;left:0;top:0;height:54px;min-width:0;background:none;border-radius:0;transition:width .6s ease}
+html.isl .progress span#prog::after{content:"";position:absolute;right:-27px;top:-4px;width:54px;height:54px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='-48 -70 96 104' preserveAspectRatio='none' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M-32 0h64l-12 22h-40z' fill='%23B5482F'/%3E%3Cpath d='M4 0h28l-12 22H0z' fill='%238E3423'/%3E%3Cpath d='M0-4v-54l32 46zM-4-10v-36l-22 36z' fill='%23fff'/%3E%3Cpath d='M0-58v-10l16 5-16 5' fill='%23D9363A'/%3E%3Cpath d='M-42 27q11-7 22 0t22 0 22 0 16 0' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E") center/contain no-repeat}
+html.isl #stage{padding-top:16px}
+html.isl .q-text{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:18px 16px;margin:10px 0 14px;font-weight:700;line-height:1.28}
+html.isl .opt{border:3px solid #fff;border-radius:18px;box-shadow:var(--sh);padding:12px 13px;font-weight:600;min-height:58px;color:var(--ink)}
+html.isl .opt:hover{border-color:#8FD6E5}
+html.isl .opt .k{width:34px;height:34px;border-radius:50%;background:#E3F4F8;color:#0B4A5E}
+html.isl .opt.good,html.isl .opt.ok{border-color:#0F7A45!important;background:#BFF0D2!important}
+html.isl .opt.bad{border-color:#BE1E36!important;background:#FFD9DE!important}
+html.isl .opt.good .k,html.isl .opt.ok .k{background:#0F7A45;color:#fff}
+html.isl .opt.bad .k{background:#BE1E36;color:#fff}
+html.isl .opt.sel{border-color:#C99500;background:#FFF1BF}
+html.isl .opt.sel .k{background:#FFD447;color:#062F3C}
+html.isl .tq .opt{box-shadow:none;border:2px solid #CFE6EC}
+html.isl .tq .opt.sel{border-color:#C99500}
+html.isl .tq .label{color:#3A6070}
+html.isl .qn{border:0;border-radius:50%;width:38px;height:38px;font:700 .9rem var(--f-body)}
+html.isl .qn.on{background:#FFD447;color:#062F3C}
+html.isl .tfoot{background:#27B4CF;border-top:0;box-shadow:0 -10px 14px #27B4CF}
+html.isl .feedback.good,html.isl .feedback.bad{background:#fff;border-radius:18px;padding:13px 15px;box-shadow:var(--sh);font-weight:800;font-size:1.08rem}
+html.isl .feedback:empty{background:none;box-shadow:none}
+html.isl .tfwhy{background:#EAF6F9;font-weight:500}
+html.isl .tfq{min-height:0}
+html.isl .tfb{flex-direction:column;gap:6px;border:0;color:#fff;min-height:104px}
+html.isl .tfb .k{background:rgba(255,255,255,.22)!important;color:#fff;font-size:1.2rem;width:40px;height:40px}
+html.isl .tfb.yes{background:#0F7A45;box-shadow:0 5px 0 #085230}
+html.isl .tfb.no{background:#CF2E3A;box-shadow:0 5px 0 #921824}
+html.isl .tfb.good{background:#0F7A45!important;border:0!important;outline:4px solid #fff}
+html.isl .tfb.bad{background:#CF2E3A!important;border:0!important;opacity:.6}
+html.isl .cfix,html.isl .bsel,html.isl .ph{background:#fff}
+html.isl .cgap,html.isl .pcell,html.isl .ordlist li,html.isl .bsp{border-color:#0B6480}
+html.isl .cfix,html.isl .cgap,html.isl .bsp{box-shadow:0 3px 0 #0C7F98}
+html.isl .carr,html.isl .bplus,html.isl .barr{color:var(--ink)}
+html.isl .chip{border:0;box-shadow:0 3px 0 #0C7F98;border-radius:13px;font-weight:700}
+html.isl .chip:hover{background:#F0FAFC}
+html.isl .sortcard{border:0;box-shadow:var(--sh)}
+html.isl .errtext,html.isl .clues:not(ol){background:#fff;border-radius:18px;padding:14px 16px;box-shadow:var(--sh)}
+html.isl ol.clues,html.isl ul.clues{padding-left:2em}
+html.isl .mbars{display:flex;gap:4px;align-items:flex-end;height:66px;margin:2px 0 10px}
+html.isl .mbars i{flex:1;border-radius:5px;background:#fff}
+html.isl .mbars i.past{background:#0F7A45}
+html.isl .mbars i.cur{background:#FFD447}
+html.isl .mbars i.safe{outline:3px solid #7A4A00;outline-offset:-1px}
+html.isl .mlad{display:none}
+html.isl .mhall{color:#0B4A5E}
+html.isl .score{color:var(--ink)}
+html.isl .review div{background:#EAF6F9}
+html.isl .review{background:#fff;border-radius:18px;padding:12px;box-shadow:var(--sh)}
+html.isl .panel .review{box-shadow:none;padding:0}
+html.isl .xp-gain{background:#FFD447;color:#062F3C}
+html.isl .lvlup{background:#0B4A5E}
+html.isl .practice-note{background:#EAF6F9}
+html.isl .chat .sheet{background:#27B4CF}
+html.isl .chat header{background:#A9E8F2;color:#062F3C}
+html.isl .chat header .x{background:#fff;border-radius:50%;width:42px;height:42px}
+html.isl .chat header h2 small{opacity:1}
+html.isl .msg{box-shadow:none;margin-top:0}
+html.isl .msg.m{border:0}
+html.isl .msg.u{background:#0B4A5E}
+html.isl .chat .who button{border:3px solid #fff}
+html.isl .chat .who button.on{border-color:#FFD447;background:#fff}
+html.isl .chat .quick button{border:0;min-height:40px;padding:6px 14px;font-size:14px}
+html.isl .chat .quick button.qback{background:#0B4A5E;color:#fff}
+html.isl .chat form{background:#0B4A5E;border:0;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+html.isl .chat textarea,html.isl .chat .ib{background:#fff;border:0}
+html.isl .chat .ib.send{background:#FFD447;color:#062F3C}
+html.isl .authtabs{background:#0B4A5E;border:0}
+html.isl .authtabs button{color:#fff}
+html.isl .authtabs button.on{background:#fff;color:#0B4A5E}
+html.isl .rseg,html.isl .tabs{background:#0B4A5E}
+html.isl .rseg button,html.isl .tabs button{color:#fff}
+html.isl .rseg button.on,html.isl .tabs button.on{background:#fff;color:#0B4A5E}
+html.isl .labtabs{border-radius:16px;width:100%}
+html.isl .labtabs button{flex:1 1 auto;padding:9px 10px}
+html.isl .ptcard .rseg button{min-height:42px}
+html.isl .medal{font-weight:800}
+html.isl .mini{border-color:#0B6480;color:#0B6480}
+html.isl .rank.me{border:0;background:#FFD447;--muted:#062F3C}
+html.isl .dv{background:#0B4A5E;border-radius:50%}
+html.isl .duel.in{border:0;box-shadow:0 0 0 3px #FFD447,0 7px 0 #C99500}
+html.isl .coinp{background:#FFD447;color:#062F3C}
+html.isl .badge:not(.got){opacity:1}
+html.isl .bdg{width:62px;height:68px;border-radius:0;box-shadow:none;clip-path:polygon(50% 0,100% 13%,100% 60%,82% 84%,50% 100%,18% 84%,0 60%,0 13%)}
+html.isl .bdg.off{background:#C6D9DF;box-shadow:none}
+html.isl .badge .bdg.off b{color:#3F5660}
+html.isl .wd{color:#3A6070}
+html.isl .wd i{background:#E3F4F8}
+html.isl .wd.on i{background:#FFE9B8}
+html.isl .bigflame.on{background:#FFD447;color:#A34A00}
+html.isl .subj{min-height:158px;box-shadow:0 5px 0 rgba(6,47,60,.45);border-radius:22px}
+html.isl .subj.alchem,html.isl .subj.chem{background:#C92F36}
+html.isl .subj.albio,html.isl .subj.bio{background:#0F7A45}
+html.isl .subj .tag{color:#fff;letter-spacing:0;text-transform:none;font-size:.9rem;font-weight:600}
+html.isl .subj .sub{opacity:1}
+html.isl .subj .go{background:#fff;color:#062F3C;border:0;min-height:40px}
+html.isl .subj .art{opacity:.4}
+html.isl .subj h3{font-weight:900}
+html.isl .shelf::after{height:7px;background:#A5602B}
+html.isl .apn{color:#fff!important;background:#6B3BD1!important}
+html.isl .alpaper .aph h2{margin:0}
+html.isl .plan.on{border-color:#C99500;box-shadow:0 0 0 3px #FFE48A}
+html.isl .plan{border-color:#fff}
+html.isl .vsoon{background:#17324A}
+html.isl .vitem .vp{background:#CF2E3A}
+html.isl .mkinds button{border:0}
+html.isl .mkinds button.on{background:#0B4A5E}
+html.isl .mic,html.isl .mailcta .ic{color:#0B6480;background:#E3F4F8}
+html.isl .empty.panel{color:#3A6070}
+html.isl .podium{position:relative;max-width:470px;margin:0 auto}
+html.isl .podium .pn{position:absolute;transform:translateX(-50%);background:#fff;border-radius:11px;padding:5px 10px;font:800 14.5px/1.15 var(--f-body);max-width:31%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.isl .steps,html.isl .helpc p{color:#3A6070}
+html.isl .lbottle small{opacity:1}
+html.isl .lshelf-h{text-transform:none;letter-spacing:0;font-size:15px}
+html.isl .ltools .btn{min-height:42px}
+html.isl .lslot{background:#fff}
+@media (min-width:760px){html.isl .imap{grid-template-columns:repeat(5,1fr);margin-top:30px;padding-bottom:70px}
+html.isl .im.boat{display:none}
+html.isl .imap>.dt{display:none}
+html.isl .imap>.dt.w{display:block}
+html.isl .im .lb{min-width:124px;font-size:1.05rem}
+html.isl .sail{max-width:460px;display:flex;margin:20px auto 0}
+html.isl .hi{text-align:center}
+html.isl .level{max-width:none}
+html.isl .two{grid-template-columns:1fr 1fr}
+html.isl .itop{max-width:none}
+}
+@media (max-width:370px){html.isl .author{font-size:11px;padding:8px 10px}
+html.isl .ibrand{font-size:1.2rem}
+html.isl .isle .t{max-width:58%}
+html.isl .hstats span{font-size:11px}
+}
+html.isl .itop{position:relative;z-index:3}
+html.isl .hi{position:relative;z-index:2;margin:24px 0 0}
+html.isl .imap{margin-top:22px;padding-bottom:16px}
+html.isl .im:nth-of-type(even){transform:translateY(44px)}
+html.isl .card.isle,html.isl .card.isle:hover{background:none;box-shadow:none;border-radius:0;transform:none}
+html.isl .ihead.na p{margin-top:24px}
+html.isl .tfoot.tfx{background:none;box-shadow:none;position:static}
+html.isl .tfoot .btn{padding:10px 14px}
+html.isl #tcount{font-size:14px;white-space:nowrap}
+html.isl ol.clues{background:#fff;border-radius:18px;padding:14px 16px 14px 2.2em;box-shadow:var(--sh)}
+html.isl .duel{flex-wrap:wrap}
+html.isl .duel .grow{flex:1 1 55%}
+html.isl .podium .pn{max-width:38%;font-size:13px;padding:5px 8px}
+html.isl .panel{position:relative}
+html.isl .tfb.bad{opacity:.75}
+html.isl .bar{z-index:6}
+@media (min-width:760px){html.isl .imap{margin-top:34px;padding-bottom:70px}
+}
+html.isl .iback{flex:0 1 auto;min-width:0;max-width:none}
+html.isl .ihead h1{margin-top:10px}
+html.isl .ihead.na h1{margin-top:4px}
+@media (max-width:370px){html.isl .itop{gap:6px}
+html.isl .iconbtn{width:40px;height:40px}
+html.isl .coin{padding-right:10px}
+html.isl .who1{padding:0 11px}
+}
+@media (max-width:420px){html.isl #tcount{white-space:normal}
+}
+</style>
 </head>
 <body>
 <div id="app"><div class="loading">Загрузка…</div></div>
@@ -749,6 +1037,7 @@ textarea.field.mtext{width:100%; min-height:110px; resize:vertical; font-family:
 <script>
 /* Режим (ученик/учитель): в Google его подставляет сервер, в приложении — из ссылки ?page=teacher */
 if (!/^(student|teacher)$/.test(window.MODE)) window.MODE = new URLSearchParams(location.search).get('page') === 'teacher' ? 'teacher' : 'student';
+document.documentElement.classList.toggle('isl', window.MODE !== 'teacher');
 /* Кнопка «Установить приложение» (Android / компьютер, Chrome и Edge) */
 window.__inst = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__inst = e; document.querySelectorAll('.inst-slot').forEach(fillInstall); });
@@ -1152,6 +1441,7 @@ function navBack(){
   if (window.MODE === 'teacher' || !S.student || !S.data) return;
   if (S.topic != null){ S.topic = null; S.section != null ? renderSection(S.section) : renderHome(); }
   else if (S.section != null){ S.section = null; renderHome(); }
+  else if (S.subject && S.view !== 'topics'){ S.view = 'topics'; renderSubjects(); }
   else if (isAL(S.subject)) renderALevel();
   else if (S.subject) renderSubjects();
   window.scrollTo(0, 0);
@@ -1170,7 +1460,7 @@ window.addEventListener('popstate', () => { if (!NAV.on) return; if (NAV.skip > 
 /* ================= Игровой движок ================= */
 function play(game, opts){
   if (isLocked(game)){ sfx('tap'); toast('Это задание входит в Premium'); renderPremium(); return; }
-  helperFab(false); const _chat = document.getElementById('chat'); if (_chat) _chat.remove();
+  helperFab(false); document.body.classList.remove('sky'); const _chat = document.getElementById('chat'); if (_chat) _chat.remove();
   opts = opts || {};
   const parsed = PARSE[game.type](game.source);
   if (!parsed.items.length){ toast('В этой игре нет заданий'); opts.onExit && opts.onExit(); return; }
@@ -1183,7 +1473,7 @@ function play(game, opts){
         <div class="grow" style="font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">${esc(game.title)}${opts.preview ? ' <span class="pill warn">проверка</span>' : ''}</div>
         <span class="timer" id="timer">${limit ? fmtSec(limit) : '0:00'}</span>
       </div>
-      <div class="progress"><span id="prog" style="width:0"></span></div>
+      <div class="progress"><span class="rt"><span id="prog" style="width:0"></span></span></div>
     </div></div>
     <div class="wrap" id="stage"></div>`;
   const stage = document.getElementById('stage');
@@ -1217,7 +1507,7 @@ function play(game, opts){
   const eb = document.createElement('button'); eb.type = 'button'; eb.className = 'btn exitlow'; eb.textContent = '← Выйти'; eb.onclick = exitClick;
   const tf = stage.querySelector('.tfoot .row');
   if (tf) tf.prepend(eb);
-  else { const f = document.createElement('div'); f.className = 'tfoot'; f.innerHTML = '<div class="row" style="justify-content:center"></div>'; f.firstChild.appendChild(eb); stage.appendChild(f); }
+  else { const f = document.createElement('div'); f.className = 'tfoot tfx'; f.innerHTML = '<div class="row" style="justify-content:center"></div>'; f.firstChild.appendChild(eb); stage.appendChild(f); }
 }
 
 const GAMES = {
@@ -1279,8 +1569,8 @@ const GAMES = {
       const q = qs[i], ok = q.opts[k].ok, btns = el.querySelectorAll('.opt'), fb = el.querySelector('#fb');
       q.opts.forEach((o, j) => { if (o.ok) btns[j].classList.add('good'); });
       sfx(ok ? 'good' : 'bad');
-      if (ok){ score++; fb.className = 'feedback good'; fb.textContent = 'Верно!'; }
-      else { btns[k].classList.add('bad'); fb.className = 'feedback bad'; fb.textContent = 'Неверно'; wrongN.push(i + 1); review.push({q: q.q, given: q.opts[k].t, right: right(q)}); }
+      if (ok){ score++; fb.className = 'feedback good'; fb.textContent = 'Попутный ветер! Верно'; }
+      else { btns[k].classList.add('bad'); fb.className = 'feedback bad'; fb.textContent = 'Штормит! Неверно'; wrongN.push(i + 1); review.push({q: q.q, given: q.opts[k].t, right: right(q)}); }
       setTimeout(() => { if (ctx.finished) return; locked = false; i++; if (i < qs.length) show(); else done(); }, ok ? 700 : 1500);
     }
     function done(){
@@ -1301,7 +1591,7 @@ const GAMES = {
     function show(){
       ctx.progress(i, qs.length);
       const q = qs[i];
-      el.innerHTML = `<div class="label">Суждение ${i + 1} из ${qs.length}</div>
+      el.innerHTML = `${window.MODE === 'teacher' ? '' : ISL.bottle()}<div class="label">Письмо в бутылке: ${i + 1} из ${qs.length}</div>
         <h2 class="q-text tfq">${fmt(q.text)}</h2>
         <div class="tfbtns"><button class="opt tfb yes" data-v="1"><span class="k">✓</span><span>Верю</span></button><button class="opt tfb no" data-v="0"><span class="k">✗</span><span>Не верю</span></button></div>
         <div class="feedback" id="fb"></div>`;
@@ -1583,7 +1873,7 @@ const GAMES = {
     function show(){
       ctx.progress(i, N);
       const q = qs[i];
-      el.innerHTML = `<div class="mlad">${PR.map((p, k) => `<span class="${k === i ? 'cur' : k < i ? 'past' : ''}${SAFE.includes(k) ? ' safe' : ''}">${k + 1}. ${p.toLocaleString('ru-RU')}</span>`).reverse().join('')}</div>
+      el.innerHTML = `${window.MODE === 'teacher' ? '' : `<div class="mbars" aria-hidden="true">${PR.map((p, k) => `<i class="${k === i ? 'cur' : k < i ? 'past' : ''}${SAFE.includes(k) ? ' safe' : ''}" style="height:${18 + k * 3}px"></i>`).join('')}</div>`}<div class="mlad">${PR.map((p, k) => `<span class="${k === i ? 'cur' : k < i ? 'past' : ''}${SAFE.includes(k) ? ' safe' : ''}">${k + 1}. ${p.toLocaleString('ru-RU')}</span>`).reverse().join('')}</div>
         <div class="label">Вопрос ${i + 1} из ${N} · на кону ${money(i + 1)} очков</div>
         <h2 class="q-text">${fmt(q.q)}</h2>
         <div class="opts">${q.opts.map((o, k) => `<button class="opt mopt" data-k="${k}" ${hidden.includes(k) ? 'disabled style="visibility:hidden"' : ''}><span class="k">${'ABCD'[k] || k + 1}</span><span>${fmt(o.t)}</span>${hall ? `<span class="mhall">${hall[k]}%</span>` : ''}</button>`).join('')}</div>
@@ -1905,7 +2195,7 @@ function buildCrossword(words){
 function showResult(game, res, opts){
   if (opts.onResult) return opts.onResult(res);
   const pct = res.max ? Math.round(res.score * 100 / res.max) : 0;
-  const mood = pct >= 90 ? 'Блестяще!' : pct >= 70 ? 'Хорошая работа!' : pct >= 50 ? 'Неплохо, но можно лучше' : 'Стоит повторить тему';
+  const mood = pct >= 90 ? 'Блестяще! Сокровище твоё' : pct >= 70 ? 'Хорошая работа!' : pct >= 50 ? 'Неплохо, но можно лучше' : 'Стоит повторить тему';
   let xpHtml = '';
   const practice = !opts.preview && S.data && !!(S.data.my[game.id] || pendingList().some(p => p.gameId === game.id && lc(p.student) === lc(S.student.name)));
   if (practice){
@@ -1926,9 +2216,9 @@ function showResult(game, res, opts){
   const review = res.review ? `<div class="review">${res.review}</div>` : '';
   const html = `
     <div class="wrap narrow">
+      ${opts.preview ? '' : pct >= 50 ? ISL.treasure() : ISL.topic()}
       <div class="panel" style="text-align:center">
-        <div class="row" style="justify-content:center">${tile(game.type)}</div>
-        <h2 style="margin-top:14px; font-size:1.1rem">${esc(game.title)}</h2>
+        <h2 style="font-size:1.1rem">${esc(game.title)}</h2>
         <div class="score" style="color:var(--${pctClass(pct)}); margin-top:14px">${pct}%</div>
         <div style="font-weight:700; font-size:1.1rem; margin-top:6px">${mood}</div>
         <div class="muted small" style="margin-top:4px">Баллы: ${res.score} из ${res.max} · Время: ${fmtSec(res.seconds)}</div>
@@ -1945,6 +2235,7 @@ function showResult(game, res, opts){
   const prev = app.querySelector('#stage');
   if (game.type === 'cross' && prev){ const box = document.createElement('div'); box.innerHTML = html; prev.prepend(box); }
   else app.innerHTML = html;
+  if (window.MODE !== 'teacher') document.body.classList.add('sky');
   window.scrollTo(0, 0);
   if (pct >= 80){ sfx('win'); confetti(); }
   document.getElementById('again').onclick = () => play(game, opts);
@@ -2125,6 +2416,7 @@ function calcInit(){
   addEventListener('resize', () => { const c = document.getElementById('calc'); if (c){ const x = Math.min(c.offsetLeft, innerWidth - c.offsetWidth - 4), y = Math.min(c.offsetTop, innerHeight - c.offsetHeight - 4); c.style.left = Math.max(4, x) + 'px'; c.style.top = Math.max(4, y) + 'px'; } });
 }
 function helperFab(show){
+  dock(show); if (window.MODE !== 'teacher') return;
   let b = document.getElementById('fab');
   const on = show && S.student && S.data && S.data.helper;
   document.body.classList.toggle('hasfab', !!on);
@@ -2279,11 +2571,7 @@ function renderALevel(){
   S.subject = 'alevel'; sstore('chem_subj', 'alevel'); S.topic = null; S.section = null; S.view = 'topics';
   const n = k => S.data ? subjGames(k).length : 0;
   app.innerHTML = `<div class="wrap subj-page">${topBar('Предметы')}
-    <section class="subj-hero al-hero">
-      <svg class="deco" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="2"><g><path d="M20 30l14 8v16l-14 8-14-8V38z"/><circle cx="90" cy="120" r="8"/></g><g><path d="M300 0c26 20 26 40 0 60s-26 40 0 60s26 40 0 60"/><path d="M330 0c-26 20-26 40 0 60s26 40 0 60s-26 40 0 60"/></g></svg>
-      <h2><em>A Level</em> — международная программа</h2>
-      <p>Тесты и задания на английском языке. Выбери предмет.</p>
-    </section>
+    ${ISL.head(ISL.scene('al', 190), 'A Level', 'Международная программа: тесты и задания на английском языке.')}
     <div class="alsubj">${['al_bio', 'al_chem'].map(k => { const a = AL_INFO[k], c = n(k); return `<button class="subj ${a.cls}" data-al="${k}" aria-label="A Level ${a.name}"><span class="art">${a.art()}</span>
         <span class="tag">A Level</span><h3>${a.name}</h3><span class="sub">${a.ru}${c ? ' · ' + c + ' заданий' : ' · скоро тесты'}</span><span class="go">Open →</span></button>`; }).join('')}</div></div>`;
   bindTop();
@@ -2334,7 +2622,7 @@ async function renderLibrary(){
   if (!booksOpen()) return renderSubjects();
   S.subject = 'books'; S.topic = null; S.section = null;
   NAV.game = () => renderSubjects();
-  libPage('Предметы', `<section class="subj-hero lib-hero"><h2>Библиотека</h2><p>Теория по каждой теме из конспектов. Выбери предмет и открывай темы по порядку.</p></section>
+  libPage('Предметы', `<section class="ihead">${ISL.scene('books', 190)}<h1>Библиотека</h1><p>Теория по каждой теме из конспектов. Выбери предмет и открывай темы по порядку.</p></section>
     <div class="libsubj" id="libS"><div class="loading" style="min-height:120px">Открываем библиотеку…</div></div>`);
   let idx; try { idx = await libIndex(); } catch (e){ document.getElementById('libS').innerHTML = `<div class="panel">Не удалось открыть библиотеку: ${esc(e.message)}. Проверьте интернет.</div>`; return; }
   const box = document.getElementById('libS'); if (!box) return;
@@ -2351,7 +2639,7 @@ async function renderShelves(k){
   const name = k === 'bio' ? 'Биология' : 'Химия';
   const idx = await libIndex().catch(() => ({}));
   const shelves = idx[k] || [], read = libRead();
-  libPage('Библиотека', `<section class="subj-hero lib-hero"><h2>${name}: книжные полки</h2><p>Каждая полка — отдельная книга. Внутри темы идут по порядку.</p></section>
+  libPage('Библиотека', `<section class="ihead">${ISL.scene('books', 190)}<h1>${name}: книжные полки</h1><p>Каждая полка — отдельная книга. Внутри темы идут по порядку.</p></section>
     ${shelves.length ? shelves.map((sh, i) => { const done = sh.topics.filter((t, j) => read[sh.id + '/' + j]).length;
       return `<button class="shelf" data-sh="${esc(sh.id)}" style="--sc:${sh.color || '#8E4A18'}"><span class="spines">${[38, 52, 44, 58, 40].map((h, j) => `<i style="height:${h}px; opacity:${0.55 + j * 0.1}"></i>`).join('')}</span>
         <span class="grow"><b>${esc(sh.title)}</b><small>${esc(sh.desc || '')}${sh.desc ? ' · ' : ''}${plural(sh.topics.length, 'тема', 'темы', 'тем')}${done ? ' · прочитано ' + done : ''}</small></span><span class="pill none">открыть</span></button>`; }).join('')
@@ -2363,7 +2651,7 @@ async function renderShelf(k, id){
   const idx = await libIndex().catch(() => ({}));
   const sh = (idx[k] || []).find(x => x.id === id); if (!sh) return renderShelves(k);
   const read = libRead();
-  libPage('Полки', `<section class="subj-hero lib-hero"><h2>${esc(sh.title)}</h2><p>${esc(sh.desc || '')}</p></section>
+  libPage('Полки', `<section class="ihead">${ISL.scene('books', 190)}<h1>${esc(sh.title)}</h1><p>${esc(sh.desc || '')}</p></section>
     <div class="btopics" style="--sc:${sh.color || '#8E4A18'}">${sh.topics.map((t, j) => `<button class="btopic ${read[id + '/' + j] ? 'read' : ''}" data-t="${j}"><span class="no">${read[id + '/' + j] ? '✓' : j + 1}</span><span class="grow"><b>${esc(t)}</b></span></button>`).join('')}</div>`);
   app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { sfx('tap'); navPush(); renderBookTopic(k, id, +b.dataset.t); window.scrollTo(0, 0); });
 }
@@ -2438,7 +2726,7 @@ async function renderVideos(){
   if (!booksOpen()) return renderSubjects();
   S.subject = 'videos'; S.topic = null; S.section = null;
   NAV.game = () => renderSubjects();
-  libPage('Предметы', `<section class="subj-hero vid-hero"><h2>Видеоролики</h2><p>Видеоуроки по главам книг. Выбери предмет.</p></section>
+  libPage('Предметы', `<section class="ihead">${ISL.scene('video', 190)}<h1>Видеоролики</h1><p>Видеоуроки по главам книг. Выбери предмет.</p></section>
     <div class="libsubj" id="vidS"><div class="loading" style="min-height:120px">Загружаем видео…</div></div>`);
   const v = await vidList(), box = document.getElementById('vidS'); if (!box) return;
   box.innerHTML = [['chem', 'Химия', 'alchem', ART_CHEM], ['bio', 'Биология', 'albio', ART_BIO]].map(([k, name, cls, art]) => {
@@ -2451,7 +2739,7 @@ async function renderVideoBooks(k){
   if (!isPrem()){ toast('Видеоролики доступны в Premium'); renderPremium(); return; }
   NAV.game = () => renderVideos();
   const name = k === 'bio' ? 'Биология' : 'Химия', v = await vidList();
-  libPage('Видеоролики', `<section class="subj-hero vid-hero"><h2>${name}: видео по книгам</h2><p>Каждая книга разбита на главы. Внутри главы — видеоуроки.</p></section>
+  libPage('Видеоролики', `<section class="ihead">${ISL.scene('video', 190)}<h1>${name}: видео по книгам</h1><p>Каждая книга разбита на главы. Внутри главы — видеоуроки.</p></section>
     ${vidBooks(k).map(b => { const chs = vidChapters(b.name).concat(vidExtra(v, b.name)), n = chs.reduce((a, c) => a + vidOf(v, b.name, c).length, 0);
       return `<button class="shelf vshelf" data-vb="${esc(b.name)}" style="--sc:${b.color}"><span class="spines">${[38, 52, 44, 58, 40].map((h, j) => `<i style="height:${h}px; opacity:${0.55 + j * 0.1}"></i>`).join('')}</span>
         <span class="grow"><b>${esc(b.name)}</b><small>${plural(chs.length, 'глава', 'главы', 'глав')} · ${n ? n + ' видео' : 'видео скоро появятся'}</small></span><span class="pill none">открыть</span></button>`; }).join('')}`);
@@ -2461,7 +2749,7 @@ async function renderVideoChapters(k, sec){
   NAV.game = () => renderVideoBooks(k);
   const v = await vidList(), b = vidBooks(k).find(x => x.name === sec) || {color: '#B4234A'};
   const chs = vidChapters(sec).concat(vidExtra(v, sec));
-  libPage(k === 'bio' ? 'Биология' : 'Химия', `<section class="subj-hero vid-hero"><h2>${esc(sec)}</h2><p>Выбери главу — внутри видеоуроки по теме.</p></section>
+  libPage(k === 'bio' ? 'Биология' : 'Химия', `<section class="ihead">${ISL.scene('video', 190)}<h1>${esc(sec)}</h1><p>Выбери главу — внутри видеоуроки по теме.</p></section>
     <div class="btopics" style="--sc:${b.color}">${chs.map((c, j) => { const n = vidOf(v, sec, c).length;
       return `<button class="btopic ${n ? '' : 'novid'}" data-ch="${j}"><span class="no">${j + 1}</span><span class="grow"><b>${esc(c)}</b></span><span class="pill ${n ? 'good' : 'none'}">${n ? '▶ ' + n + ' видео' : 'скоро'}</span></button>`; }).join('')}</div>`);
   app.querySelectorAll('[data-ch]').forEach(x => x.onclick = () => { const c = chs[+x.dataset.ch]; sfx('tap');
@@ -2481,32 +2769,25 @@ function renderSubjects(){
   S.subject = null; sstore('chem_subj', null);
   const firstName = S.student.name.split(' ')[1] || S.student.name;
   const nChem = S.data ? subjGames('chem').length : 0, nBio = S.data ? subjGames('bio').length : 0;
+  const open = booksOpen(), last = S.data ? lsGet('lasttopic', null) : null;
+  const lastOk = last && S.data && (S.data.topics || []).some(t => t.title === last.t);
+  const isl = (id, k, name, sub, c, d, lock) => `<button class="im ${lock ? 'lockd' : ''}" id="${id}" style="--c:${c};--d:${d}">${ISL.icon(k)}<span class="lb">${name}<small>${sub}</small></span></button>`;
+  const cnt = k => plural(topicCount(k), 'тема', 'темы', 'тем');
   app.innerHTML = `<div class="wrap subj-page">${topBar(false)}
-    <section class="subj-hero">
-      <svg class="deco" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="2">
-        <g><path d="M20 30l14 8v16l-14 8-14-8V38z"/><path d="M34 38l14-8 14 8v16l-14 8"/><circle cx="90" cy="120" r="8"/><circle cx="120" cy="100" r="5"/><path d="M96 114l18-10"/></g>
-        <g><path d="M300 0c26 20 26 40 0 60s-26 40 0 60s26 40 0 60"/><path d="M330 0c-26 20-26 40 0 60s26 40 0 60s-26 40 0 60"/><path d="M306 20h20M306 80h20M306 140h20"/></g>
-        <g><circle cx="370" cy="40" r="16"/><circle cx="374" cy="38" r="5"/></g></svg>
-      <h2>Привет, ${esc(firstName)}! Что учим сегодня?</h2>
-      <p>Выбери предмет — внутри тесты, задачи и игры.</p>
-    </section>
+    <h1 class="hi">Куда плывём, ${esc(firstName)}?</h1>
     ${S.data && S.data.prem && S.data.prem.open ? '' : `<button class="premban ${isPrem() ? 'on' : ''}" id="premBan"><span class="star">⭐</span><span class="grow"><b>${isPrem() ? 'Premium активен до ' + esc(fmtDay(S.data.prem.until)) : 'Открой всё с Premium'}</b><small>${isPrem() ? 'Все темы, A Level, библиотека и помощники открыты' : 'Все темы химии и биологии, A Level, библиотека, видео и помощники'}</small></span><span class="go">${isPrem() ? 'Продлить' : 'Подробнее →'}</span></button>`}
-    <div class="subjects">
-      <button class="subj chem" id="sChem" aria-label="Химия"><span class="art">${ART_CHEM}</span>
-        <h3>Химия</h3><span class="sub">Общая, неорганическая и органическая химия${nChem ? ' · ' + nChem + ' заданий' : ''}</span><span class="go">Открыть →</span></button>
-      <button class="subj bio" id="sBio" aria-label="Биология"><span class="art">${ART_BIO}</span>
-        <h3>Биология</h3><span class="sub">Ботаника, зоология, анатомия человека, общая биология${nBio ? ' · ' + nBio + ' заданий' : ''}</span><span class="go">Открыть →</span></button>
-      <button class="subj alevel" id="sAL" aria-label="A Level"><span class="art">${ART_AL}</span>
-        <span class="tag">International</span><h3><em>A</em> Level</h3><span class="sub">Biology и Chemistry на английском языке</span><span class="go">Открыть →</span></button>
-      <button class="subj books ${booksOpen() ? '' : 'locked'}" id="sBooks" aria-label="Библиотека"><span class="art">${ART_BOOKS}</span>${booksOpen() ? '' : '<span class="soon">🔒 Скоро</span>'}
-        <span class="tag">Книги и конспекты</span><h3>Библиотека</h3><span class="sub">${booksOpen() ? 'Теория по темам: конспекты для изучения' : 'Раздел готовится и скоро откроется'}</span><span class="go">${booksOpen() ? 'Открыть →' : 'Закрыто'}</span></button>
-      <button class="subj videos ${booksOpen() ? '' : 'locked'}" id="sVideo" aria-label="Видеоролики"><span class="art">${ART_VIDEO}</span>${booksOpen() ? '' : '<span class="soon">🔒 Скоро</span>'}
-        <span class="tag">Видеоуроки</span><h3>Видеоролики</h3><span class="sub">${booksOpen() ? 'Видеоуроки и опыты по химии и биологии' : 'Раздел готовится и скоро откроется'}</span><span class="go">${booksOpen() ? 'Открыть →' : 'Закрыто'}</span></button>
-    </div></div>`;
+    <div class="imap"><svg class="dt" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M25 15C62 8 75 18 75 28C75 42 25 36 25 48C25 62 75 54 75 64C75 78 25 72 25 84C40 96 60 92 72 90" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14" vector-effect="non-scaling-stroke"/></svg><svg class="dt w" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M10 40Q20 80 30 66T50 40T70 66T90 40" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14" vector-effect="non-scaling-stroke"/></svg>
+      ${isl('sChem', 'chem', 'Химия', cnt('chem'), '#D9363A', '#A02028')}${isl('sBio', 'bio', 'Биология', cnt('bio'), '#0F7A45', '#085230')}${isl('sAL', 'al', 'A Level', cnt('al'), '#6B3BD1', '#43208C')}${isl('sBooks', 'books', 'Библиотека', open ? 'книги' : 'скоро', '#8A4A12', '#5E3008', !open)}${isl('sVideo', 'video', 'Видео', open ? 'уроки и опыты' : 'скоро', '#17324A', '#081B2B', !open)}
+      <div class="im boat">${ISL.svg(230, ISL.boat(195, 150, 2.1)).replace('class="scene"', '')}</div></div>
+    <button class="btn primary big sail" id="sail">${lastOk ? 'Плыть дальше: ' + esc(last.t) : 'Отправиться в путь'}</button></div>`;
+  if (document.getElementById('sail')) document.getElementById('sail').onclick = () => {
+    if (!lastOk) return document.getElementById('sChem').click();
+    sfx('tap'); S.subject = last.s; sstore('chem_subj', last.s); S.view = 'topics'; S.section = null; navPush(); renderTopic(last.t); window.scrollTo(0, 0);
+  };
   bindTop();
   document.querySelectorAll('.inst-slot').forEach(fillInstall);
-  document.getElementById('sChem').onclick = () => { sfx('tap'); S.subject = 'chem'; sstore('chem_subj', 'chem'); navPush(); renderHome(); window.scrollTo(0, 0); };
-  document.getElementById('sBio').onclick = () => { sfx('tap'); S.subject = 'bio'; sstore('chem_subj', 'bio'); navPush(); renderHome(); window.scrollTo(0, 0); };
+  document.getElementById('sChem').onclick = () => { sfx('tap'); S.subject = 'chem'; S.view = 'topics'; lsSet('lastsubj', 'chem'); sstore('chem_subj', 'chem'); navPush(); renderHome(); window.scrollTo(0, 0); };
+  document.getElementById('sBio').onclick = () => { sfx('tap'); S.subject = 'bio'; S.view = 'topics'; lsSet('lastsubj', 'bio'); sstore('chem_subj', 'bio'); navPush(); renderHome(); window.scrollTo(0, 0); };
   const pb = document.getElementById('premBan'); if (pb) pb.onclick = () => { sfx('tap'); navPush(); renderPremium(); window.scrollTo(0, 0); };
   document.getElementById('sAL').onclick = () => { sfx('tap'); navPush(); renderALevel(); window.scrollTo(0, 0); };
   document.getElementById('sBooks').onclick = () => { if (!booksOpen()){ sfx('tap'); toast('Раздел «Библиотека» скоро откроется'); return; } sfx('tap'); navPush(); renderLibrary(); window.scrollTo(0, 0); };
@@ -2521,12 +2802,10 @@ function studentLogin(mode){
   const s = S.student || {};
   mode = mode || store('chem_mode') || 'reg';
   const reg = mode === 'reg';
-  app.innerHTML = `<div class="wrap narrow" style="padding-top:5vh">
-    <div class="hero" style="text-align:center">
-      <div class="row" style="justify-content:center"><div class="lvl"><i>7</i><b>N</b><small>Азот</small></div></div>
-      <h1 style="margin-top:18px">Ramossitto</h1>
-      <p class="muted" style="margin:8px 0 0">Химия: тесты, игры и уровни. Начните с Водорода и дойдите до Оганесона — все 118 элементов!</p>
-    </div>
+  dock(false); document.body.classList.add('sky');
+  app.innerHTML = `<div class="wrap narrow">
+    <div class="itop"><b class="ibrand">Ramossitto</b><span class="author" title="Автор платформы">Автор: Daminov Otabek</span></div>
+    ${ISL.head(ISL.login(), 'Поднимай паруса!', 'Тесты и игры по химии и биологии. Начните с Водорода и дойдите до Оганесона — все 118 элементов!')}
     <div class="authtabs" role="tablist" style="margin-top:16px">
       <button type="button" role="tab" class="${reg ? 'on' : ''}" data-m="reg">Регистрация</button>
       <button type="button" role="tab" class="${reg ? '' : 'on'}" data-m="in">Войти</button>
@@ -2651,7 +2930,7 @@ const isLocked = g => !!(g && g.lock && !g.unl);
 async function renderPremium(){
   NAV.game = () => renderStudentView();
   const prem = S.data && S.data.prem || {}, noTok = !S.student.email || !S.student.tok || prem.login;
-  libPage('Назад', `<section class="subj-hero prem-hero"><h2>⭐ Ramossitto Premium</h2><p>Все темы химии и биологии, A Level, пробные экзамены, библиотека, видеоролики и помощники mini-Ramossitto и Toirbek.</p></section>
+  libPage('Назад', `<section class="ihead">${ISL.treasure()}<h1>Ramossitto Premium</h1><p>Все темы химии и биологии, A Level, пробные экзамены, библиотека, видеоролики и помощники mini-Ramossitto и Toirbek.</p></section>
     <div id="premBox"><div class="loading" style="min-height:120px">Загружаем…</div></div>`);
   const box = document.getElementById('premBox');
   if (noTok){
@@ -2818,24 +3097,78 @@ function catalog_(){
   return out;
 }
 
+/* ================= Оформление «Острова» ================= */
+const ISL = (() => {
+  const A = {"palm": "<path d=\"M0 0q-6-30 4-56\" stroke=\"#8A5A34\" stroke-width=\"8\"/><path d=\"M4-56q-34-14-40 14 20-14 40-14zM4-56q34-16 42 10-22-10-42-10zM4-56q-20-30-40-16 24 0 40 16zM4-56q12-30 34-22-20 4-34 22z\" fill=\"#1E9B58\"/>", "volc": "<path d=\"M-70 6L-24-92h48L72 6Q0 26-70 6z\" fill=\"#8B3A4A\"/><path d=\"M24-92L72 6Q40 16 10 16l-4-108z\" fill=\"#6A2738\"/><path d=\"M-24-92h48l12 26-14 22-10-16-10 34-14-38-14 8z\" fill=\"#FFB02E\"/><ellipse cx=\"0\" cy=\"-92\" rx=\"24\" ry=\"8\" fill=\"#FF6B3D\"/><g fill=\"#fff\" class=\"puff\"><circle cx=\"-6\" cy=\"-122\" r=\"16\"/><circle cx=\"14\" cy=\"-136\" r=\"20\"/><circle cx=\"36\" cy=\"-150\" r=\"13\"/></g>", "jung": "<g transform=\"translate(-52 6)\"><path d=\"M0 0q-6-30 4-56\" stroke=\"#8A5A34\" stroke-width=\"8\"/><path d=\"M4-56q-34-14-40 14 20-14 40-14zM4-56q34-16 42 10-22-10-42-10zM4-56q-20-30-40-16 24 0 40 16zM4-56q12-30 34-22-20 4-34 22z\" fill=\"#1E9B58\"/></g><g transform=\"translate(58 8) scale(.85)\"><path d=\"M0 0q-6-30 4-56\" stroke=\"#8A5A34\" stroke-width=\"8\"/><path d=\"M4-56q-34-14-40 14 20-14 40-14zM4-56q34-16 42 10-22-10-42-10zM4-56q-20-30-40-16 24 0 40 16zM4-56q12-30 34-22-20 4-34 22z\" fill=\"#1E9B58\"/></g><path d=\"M-20 10q-26-20-10-44-6-32 24-34 34-6 36 28 24 24-2 48z\" fill=\"#2FBF71\"/><path d=\"M4 12q22 0 26-2 26-24 2-48-2-22-18-26 8 46-10 76z\" fill=\"#1E9B58\"/><circle cx=\"-8\" cy=\"-30\" r=\"6\" fill=\"#FF6B8B\"/><circle cx=\"14\" cy=\"-12\" r=\"6\" fill=\"#FFD447\"/><circle cx=\"-14\" cy=\"-6\" r=\"5\" fill=\"#FFD447\"/>", "cast": "<path d=\"M-56 8v-60h26v18h60v-18h26v60Q0 22-56 8z\" fill=\"#F4F0FF\"/><path d=\"M4-34h26v-18h26v60q-24 8-52 9z\" fill=\"#CFC4F2\"/><path d=\"M-64-52l21-34 21 34zM22-52l21-34 21 34z\" fill=\"#7B4DE0\"/><path d=\"M-26-34l26-42 26 42z\" fill=\"#9A72F2\"/><path d=\"M-9 14v-22q9-14 18 0v22z\" fill=\"#54308F\"/><path d=\"M0-76v-22l18 7-18 7\" fill=\"#FFD447\" stroke=\"#54308F\" stroke-width=\"3\"/>", "light": "<path d=\"M-20 8l8-86h26l8 86Q0 20-20 8z\" fill=\"#FFFFFF\"/><path d=\"M-18-14l2-22h34l2 22zM-13-58l2-20h24l2 20z\" fill=\"#E8483F\"/><path d=\"M-16-78h34v-18h-34z\" fill=\"#FFE27A\"/><path d=\"M-20-94L1-114l21 20z\" fill=\"#B52D2D\"/><path d=\"M-60 2h32v-32h-32z\" fill=\"#FFF3D6\"/><path d=\"M-66-28l22-18 22 18z\" fill=\"#3D6FD1\"/><g transform=\"translate(58 8) scale(.7)\"><path d=\"M0 0q-6-30 4-56\" stroke=\"#8A5A34\" stroke-width=\"8\"/><path d=\"M4-56q-34-14-40 14 20-14 40-14zM4-56q34-16 42 10-22-10-42-10zM4-56q-20-30-40-16 24 0 40 16zM4-56q12-30 34-22-20 4-34 22z\" fill=\"#1E9B58\"/></g>", "kino": "<path d=\"M-52 10V-20M52 10V-20\" stroke=\"#6B4A2F\" stroke-width=\"8\"/><rect x=\"-66\" y=\"-92\" width=\"132\" height=\"76\" rx=\"8\" fill=\"#17324A\"/><rect x=\"-58\" y=\"-84\" width=\"116\" height=\"60\" rx=\"4\" fill=\"#FFF3D6\"/><circle cy=\"-54\" r=\"21\" fill=\"#D9363A\"/><path d=\"M-6-65v22l18-11z\" fill=\"#fff\"/>", "chest": "<path d=\"M-44 0h88v40q-44 10-88 0z\" fill=\"#A5602B\"/><path d=\"M-44-2q0-36 44-36t44 36z\" fill=\"#C97A38\"/><path d=\"M-46-4h92v12h-92z\" fill=\"#FFD447\"/><path d=\"M-9 0h18v18h-18z\" fill=\"#FFF1B8\"/><g fill=\"#FFD447\" stroke=\"#A86F00\" stroke-width=\"2\"><circle cx=\"-26\" cy=\"-38\" r=\"9\"/><circle cx=\"-6\" cy=\"-46\" r=\"10\"/><circle cx=\"16\" cy=\"-42\" r=\"9\"/><circle cx=\"32\" cy=\"-34\" r=\"7\"/></g>", "flag": "<path d=\"M0 0v-46\" stroke=\"#6B4A2F\" stroke-width=\"5\"/><path d=\"M0-46l30 10-30 11z\" fill=\"#D9363A\"/>"};
+  const PAL = {sand: ['#FFD98A', '#D98A4B'], grass: ['#8FE08A', '#B9763F'], ice: ['#E8F6FF', '#8FB3D9'], beach: ['#FFE3A6', '#D98A4B'], grey: ['#D5E3E8', '#7F9AA6']};
+  const isle = (x, y, k, pal, inner) => { const [t, s] = PAL[pal]; return `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cy="62" rx="118" ry="24" fill="#0B7E9C" opacity=".45"/><path d="M-108 0q8 40 40 48l20 16 34-8 30 14 32-16q46-10 60-54z" fill="${s}"/><path d="M0 30l14 40 32-16q46-10 60-54z" fill="#000" opacity=".14"/><ellipse rx="108" ry="34" fill="${t}"/>${inner || ''}</g>`; };
+  const boat = (x, y, k, fl) => `<g transform="translate(${x} ${y}) scale(${k})"><g class="sway"><path d="M-32 0h64l-12 22h-40z" fill="#B5482F"/><path d="M4 0h28l-12 22H0z" fill="#8E3423"/><path d="M0-4v-54l32 46zM-4-10v-36l-22 36z" fill="#fff"/><path d="M0-58v-14l18 6-18 6" fill="${fl || '#D9363A'}"/></g><path d="M-46 28q12-8 24 0t24 0 24 0 18 0" stroke="#fff" stroke-width="4"/></g>`;
+  const palm = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})">${A.palm}</g>`, chest = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})">${A.chest}</g>`;
+  const wave = (x, y) => `<path d="M${x} ${y}q12-9 24 0t24 0" stroke="#7FDDEB" stroke-width="5"/>`;
+  const svg = (h, b, cls) => `<svg class="${cls || 'scene'}" viewBox="0 0 390 ${h}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
+  const KIND = {chem: ['sand', A.volc], bio: ['grass', A.jung], al: ['ice', A.cast], books: ['beach', A.light], video: ['sand', A.kino]};
+  const icon = k => `<svg viewBox="-122 -128 244 216" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${isle(0, 14, 1, KIND[k][0], KIND[k][1])}</svg>`;
+  const scene = (k, h) => svg(h || 176, wave(22, 120) + wave(326, 96) + isle(195, (h || 176) - 62, .92, KIND[k][0], KIND[k][1]) + boat(58, (h || 176) - 40, .72));
+  const treasure = () => svg(166, wave(18, 110) + wave(328, 104) + isle(195, 106, .92, 'sand', palm(-68, 4, 1) + palm(68, 6, .85) + chest(0, -14, 1.15)));
+  const ships = () => svg(150, wave(171, 128) + boat(98, 104, 1.5, '#6B3BD1') + `<g transform="translate(292 104) scale(-1 1)">${boat(0, 0, 1.5, '#FFD447')}</g><path d="M180 52l30 30M210 52l-30 30" stroke="#0B4A5E" stroke-width="9"/>`);
+  const topic = () => svg(132, wave(20, 88) + wave(330, 66) + isle(150, 76, .72, 'grass', palm(-42, 4, 1) + chest(34, 2, .8)) + boat(300, 92, .88));
+  const bottle = () => svg(116, '<g transform="translate(196 50) rotate(-9) scale(.86)"><ellipse cy="56" rx="112" ry="14" fill="#0B7E9C" opacity=".4"/><path d="M-96-34H44q14 0 22 14l34 6v28l-34 6q-8 14-22 14H-96q-16 0-16-18v-32q0-18 16-18z" fill="#D7F5EE" stroke="#fff" stroke-width="5"/><path d="M-78-18h104q12 18 0 36H-78q-12-18 0-36z" fill="#FFF1C9"/><path d="M-62-6h72M-62 6h50" stroke="#B98A4A" stroke-width="5"/><rect x="98" y="-12" width="24" height="24" rx="5" fill="#A5602B"/></g>' + wave(20, 84) + wave(326, 92));
+  const login = () => svg(188, isle(274, 116, .78, 'grass', A.jung) + boat(96, 128, 1.2) + wave(20, 170) + wave(180, 80));
+  const podium = n => svg(178, wave(20, 150) + [[195, 60, .58], [80, 92, .48], [310, 106, .44]].slice(0, n).map(([x, y, k]) => isle(x, y, k, 'sand', `<g transform="scale(1.5)">${A.flag}</g>`)).join(''));
+  const islet = st => `<svg class="is" viewBox="-56 -56 112 92" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cy="14" rx="52" ry="14" fill="#0B7E9C" opacity=".45"/><path d="M-46 0q6 24 46 24t46-24z" fill="${st === 'new' ? '#7F9AA6' : '#C98246'}"/><ellipse rx="46" ry="16" fill="${st === 'new' ? '#D5E3E8' : '#FFD98A'}"/>${st === 'full' ? `<g transform="translate(-6 0)">${A.flag}</g>` : st === 'part' ? palm(0, 4, .72) : ''}${st === 'cur' ? boat(0, -4, .66) : ''}</svg>`;
+  const head = (art, t, p) => `<section class="ihead ${art ? '' : 'na'}">${art}<h1>${t}</h1>${p ? `<p>${p}</p>` : ''}</section>`;
+  return {icon, scene, treasure, ships, topic, bottle, login, podium, islet, head, boat, svg};
+})();
+const DOCK_IC = {home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', duels: '<path d="M5 4l10 10M19 4L9 14M7 12l-3 5 3 3 4-4M17 12l3 5-3 3-4-4"/>', awards: '<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 2 5 4 5M16 6h4c0 3-2 5-4 5M12 14v4M8 20h8"/>', rating: '<path d="M5 20V11M12 20V4M19 20v-6"/>', ask: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>', help: '<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.300-1 .8-1 1.700M12 17v.01"/>'};
+const dockSvg = k => `<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DOCK_IC[k]}</svg>`;
+/* Нижнее меню: видно на всех экранах ученика, кроме самих игр */
+function dock(show){
+  let d = document.getElementById('dock');
+  const on = !!(show && window.MODE !== 'teacher' && S.student && S.data);
+  document.body.classList.toggle('hasnav', on); document.body.classList.toggle('sky', on);
+  if (!on){ if (d) d.remove(); return; }
+  if (!d){ d = document.createElement('nav'); d.id = 'dock'; d.className = 'dock'; d.setAttribute('aria-label', 'Разделы'); document.body.appendChild(d); }
+  const inSubj = S.subject === 'chem' || S.subject === 'bio' || (S.subject && isAL(S.subject));
+  const cur = inSubj && S.topic == null && S.section == null && ['duels', 'awards', 'rating'].includes(S.view) ? S.view : 'home';
+  const pend = S.data.duel && S.data.duel.pending;
+  d.innerHTML = [['home', 'Учёба'], ['duels', 'Дуэли'], ['awards', 'Награды'], ['rating', 'Рейтинг'], S.data.helper ? ['ask', 'Помощник'] : ['help', 'Помощь']]
+    .map(([k, t]) => `<button data-k="${k}" class="${k === cur ? 'on' : ''}" ${k === cur ? 'aria-current="page"' : ''}>${dockSvg(k)}<span>${t}</span>${k === 'duels' && pend ? `<span class="navbadge">${pend}</span>` : ''}</button>`).join('');
+  d.querySelectorAll('button').forEach(b => b.onclick = () => dockGo(b.dataset.k));
+}
+function dockGo(k){
+  sfx('tap');
+  if (k === 'ask') return openHelper();
+  NAV.game = null; S.topic = null; S.section = null;
+  if (k === 'home'){ S.view = 'topics'; renderSubjects(); }
+  else {
+    if (S.subject !== 'chem' && S.subject !== 'bio' && !isAL(S.subject)){ S.subject = lsGet('lastsubj', 'chem'); if (S.subject !== 'bio') S.subject = 'chem'; sstore('chem_subj', S.subject); navPush(); }
+    S.view = k; renderHome();
+  }
+  window.scrollTo(0, 0);
+}
+const topicCount = k => S.data ? (S.data.topics || []).filter(t => { const s = subjOfSection(t.section); return k === 'al' ? isAL(s) : s === k; }).length : 0;
+
 const MAIL_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
 function topBar(back){
-  return `<div class="row" style="justify-content:space-between">
-      ${back ? `<button class="btn sm ghost" id="backCat">← ${esc(back)}</button>` : '<div class="brand has-author"><span class="el"><i>7</i>N</span><h1>Ramossitto</h1><span class="author" title="Автор платформы"><small>автор</small><b>Daminov Otabek</b></span></div>'}
-      <div class="row" style="gap:8px"><span class="inst-slot"></span>${S.data && S.data.coins ? `<button class="coin" id="coinChip" aria-label="Мои монеты">${COIN}${coinBal()}</button>` : ''}<span class="small muted">${esc(S.student.name)} · ${esc(S.student.cls)}</span>
-        ${S.data ? `<button class="iconbtn mailbtn" id="mailBtn" aria-label="Написать разработчику" title="Написать разработчику">${MAIL_IC}${S.data.mail && S.data.mail.unread ? `<span class="navbadge">${S.data.mail.unread}</span>` : ''}</button>` : ''}
-        <button class="iconbtn" id="snd" aria-label="${SOUND ? 'Выключить звук' : 'Включить звук'}">${soundIcon()}</button>
-        <button class="btn sm" id="chg" title="Войти под другим именем">Сменить</button></div>
-    </div>`;
+  const nm = S.student.name.split(' ')[1] || S.student.name;
+  const tools = `<span class="inst-slot"></span>${S.data && S.data.coins ? `<button class="coin" id="coinChip" aria-label="Мои монеты">${COIN}${coinBal()}</button>` : ''}
+    ${S.data ? `<button class="iconbtn mailbtn" id="mailBtn" aria-label="Написать разработчику" title="Написать разработчику">${MAIL_IC}${S.data.mail && S.data.mail.unread ? `<span class="navbadge">${S.data.mail.unread}</span>` : ''}</button>` : ''}
+    <button class="iconbtn" id="snd" aria-label="${SOUND ? 'Выключить звук' : 'Включить звук'}">${soundIcon()}</button>`;
+  return back
+    ? `<div class="itop"><button class="iback" id="backCat"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${esc(back)}</button><span class="sp"></span>${tools}</div>`
+    : `<div class="itop"><b class="ibrand">Ramossitto</b><span class="author" title="Автор платформы">Автор: Daminov Otabek</span></div>
+      <div class="itop" style="margin-top:6px"><button class="who1" id="chg" title="Войти под другим именем">${esc(nm)} · ${esc(S.student.cls)}</button><span class="sp"></span><button class="iconbtn" id="hlpBtn" aria-label="Как играть" title="Как играть">${dockSvg('help')}</button>${tools}</div>`;
 }
 function bindTop(){
   helperFab(true); calcInit();
-  const mb = document.getElementById('mailBtn'); if (mb) mb.onclick = () => { sfx('tap'); S.topic = null; S.section = null; S.view = 'mail'; renderHome(); window.scrollTo(0, 0); };
-  const cc = document.getElementById('coinChip'); if (cc) cc.onclick = () => { sfx('tap'); S.topic = null; S.section = null; S.view = 'awards'; renderHome(); window.scrollTo(0, 0); };
+  const mb = document.getElementById('mailBtn'); if (mb) mb.onclick = () => { sfx('tap'); dockGo('mail'); };
+  const cc = document.getElementById('coinChip'); if (cc) cc.onclick = () => { sfx('tap'); dockGo('awards'); };
   let chgArmed = false;
-  document.getElementById('chg').onclick = e => {
+  const hb = document.getElementById('hlpBtn'); if (hb) hb.onclick = () => dockGo('help');
+  const chg = document.getElementById('chg'), chgTxt = chg && chg.textContent;
+  if (chg) chg.onclick = e => {
     const btn = e.currentTarget;
-    if (!chgArmed){ chgArmed = true; btn.textContent = 'Сменить ученика?'; setTimeout(() => { chgArmed = false; if (btn.isConnected) btn.textContent = 'Сменить'; }, 3000); return; }
+    if (!chgArmed){ chgArmed = true; btn.textContent = 'Сменить ученика?'; setTimeout(() => { chgArmed = false; if (btn.isConnected) btn.textContent = chgTxt; }, 3000); return; }
     S.topic = null; S.section = null; S.subject = null; sstore('chem_subj', null); S.data = null; S.student = null; store('chem_student', null); setUrlStudent(null); studentLogin();
   };
   document.getElementById('snd').onclick = e => toggleSound(e.currentTarget);
@@ -2850,36 +3183,23 @@ function renderHome(){
   const avg = done.length ? Math.round(done.reduce((s, g) => s + my[g.id].best, 0) / done.length) : 0;
   const xp = xpOf(my), L = levelOf(xp);
   const firstName = S.student.name.split(' ')[1] || S.student.name, stk = streakInfo();
-  app.innerHTML = `<div class="wrap">${topBar(isAL(S.subject) ? 'A Level' : 'Предметы')}
-    <section class="hero">
-      <div class="row" style="gap:18px; align-items:center; flex-wrap:nowrap">
-        <div class="lvl"><i>${L.n}</i><b>${L.sym}</b><small>${L.name}</small></div>
-        <div class="grow">
-          <div class="muted small">Привет, ${esc(firstName)}!</div>
-          <h1>Уровень ${L.n}: ${L.name}</h1>
-          <div class="xpbar"><span style="width:${L.into}%"></span></div>
-          <div class="small muted" style="margin-top:6px">${L.max ? 'Максимальный уровень!' : `${L.into} / 100 опыта до уровня «${ELEMENTS[L.n].name}»`}</div>
-        </div>
-      </div>
-      <div class="hstats h4">
-        <div class="stk ${stk.cur ? '' : 'off'}"><b>${FLAME}${stk.cur}</b><span>${stk.today ? 'дней подряд' : stk.cur ? 'зайди сегодня!' : 'серия дней'}</span></div>
-        <div><b>${done.length}/${all.length}</b><span>выполнено</span></div>
-        <div><b>${done.length ? avg + '%' : '—'}</b><span>средний результат</span></div>
-        <div><b>${board.myRank ? '#' + board.myRank : '—'}</b><span>место в классе</span></div>
-      </div>
-    </section>
-    <nav class="nav n5">
-      <button data-v="topics" class="${S.view === 'topics' ? 'on' : ''}">Темы</button>
-      <button data-v="duels" class="${S.view === 'duels' ? 'on' : ''}">Дуэли${S.data.duel && S.data.duel.pending ? `<span class="navbadge">${S.data.duel.pending}</span>` : ''}</button>
-      <button data-v="awards" class="${S.view === 'awards' ? 'on' : ''}">Награды</button>
-      <button data-v="rating" class="${S.view === 'rating' ? 'on' : ''}">Рейтинг</button>
-      <button data-v="help" class="${S.view === 'help' ? 'on' : ''}" aria-label="Как играть">?</button>
-    </nav>
+  const onTopics = S.view === 'topics', sk = S.subject === 'bio' ? 'bio' : isAL(S.subject) ? 'al' : 'chem';
+  const ttl = {duels: ['Морской бой', ''], awards: ['Сундук наград', ''], rating: ['Рейтинг класса ' + esc(S.student.cls), ''], help: ['Как играть', ''], mail: ['Письмо разработчику', '']}[S.view];
+  app.innerHTML = `<div class="wrap">${topBar(!onTopics ? 'На карту' : isAL(S.subject) ? 'A Level' : 'Предметы')}
+    ${onTopics ? `${ISL.head(ISL.scene(sk), isAL(S.subject) ? AL_INFO[S.subject].full : sk === 'bio' ? 'Биология' : 'Химия')}
+    <section class="level"><div class="lvl"><i>${L.n}</i><b>${L.sym}</b><small>${L.name}</small></div>
+      <div class="grow"><h2>${esc(firstName)}, уровень ${L.n}: ${L.name}</h2><div class="xpbar"><span style="width:${L.into}%"></span></div>
+        <div class="small muted" style="margin-top:6px">${L.max ? 'Максимальный уровень!' : `${L.into} / 100 опыта до уровня «${ELEMENTS[L.n].name}»`}</div></div></section>
+    <div class="hstats h4">
+      <div class="stk ${stk.cur ? '' : 'off'}"><b>${FLAME}${stk.cur}</b><span>${stk.today ? 'дней подряд' : stk.cur ? 'зайди сегодня!' : 'серия дней'}</span></div>
+      <div><b>${done.length}/${all.length}</b><span>выполнено</span></div>
+      <div><b>${done.length ? avg + '%' : '—'}</b><span>средний итог</span></div>
+      <div><b>${board.myRank ? '#' + board.myRank : '—'}</b><span>в классе</span></div></div>`
+    : `${ISL.head(S.view === 'duels' ? ISL.ships() : S.view === 'awards' ? ISL.treasure() : '', ttl ? ttl[0] : '')}`}
     <div id="view"></div>
   </div>`;
   bindTop();
   document.querySelectorAll('.inst-slot').forEach(fillInstall);
-  app.querySelectorAll('.nav button').forEach(b => b.onclick = () => { S.view = b.dataset.v; sfx('tap'); renderHome(); });
   const v = document.getElementById('view');
   if (S.view === 'rating') return renderRating(v, board);
   if (S.view === 'help') return renderHelp(v);
@@ -2894,7 +3214,7 @@ function renderHome(){
     return;
   }
   const others = cat.filter(sec => !branchOf(sec.section));
-  v.innerHTML = dailyCardHtml() + (S.subject !== 'bio' ? `<button class="ptbtn" id="ptOpen"><span class="pte" style="--pc:#6FA8DC"><i>26</i><b>Fe</b><small>Железо</small></span><div class="grow"><b>Таблица Менделеева</b><span class="s">Все 118 элементов · игра «Угадай элемент»</span></div><span class="pill none">открыть</span></button><button class="ptbtn lab-card" id="labOpen"><span class="pte" style="--pc:#3DDC84"><i>⚗️</i><b>Лб</b><small>опыты</small></span><div class="grow"><b>Виртуальная лаборатория</b><span class="s">Смешивай реактивы: осадки, газы, запахи, цвета · задания и загадки</span></div><span class="pill none">открыть</span></button>` : '') + `<div class="branches${S.subject === 'bio' ? ' b4' : ''}">${curBranches().map((br, i) => {
+  v.innerHTML = dailyCardHtml() + (S.subject !== 'bio' ? `<div class="two"><button class="ptbtn" id="ptOpen" style="--c:#1D5F9E;--d:#123F6B"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 12h16M10 5v14"/></svg><div class="grow"><b>Таблица Менделеева</b><span class="s">Все 118 элементов</span></div></button><button class="ptbtn lab-card" id="labOpen" style="--c:#6B3BD1;--d:#43208C"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.500 18a2 2 0 0 0 1.800 3h11.400a2 2 0 0 0 1.800-3L14 9V3M7 15h10"/></svg><div class="grow"><b>Виртуальная лаборатория</b><span class="s">Смешивай реактивы и смотри, что будет</span></div></button></div>` : '<div style="height:14px"></div>') + `<div class="branches${S.subject === 'bio' ? ' b4' : ''}">${curBranches().map((br, i) => {
       const sec = cat.find(x => lc(x.section) === lc(br.name)), st = statOf(sec ? sec.topics : []);
       return `<button class="branch ${st.total ? '' : 'soon'}" data-b="${esc(br.name)}" style="--bc:${br.color}; animation-delay:${i * 70}ms">
         <div class="head"><span class="btile"><i>${br.n}</i><b>${br.sym}</b><small>${br.el}</small></span><h2>${br.name}</h2></div>
@@ -2911,15 +3231,15 @@ function renderHome(){
 }
 
 function topicCards(topics, my){
-  return topics.map((t, i) => {
-    const d = t.games.filter(g => my[g.id]).length, test = t.games.find(g => g.type === 'test');
-    const games = t.games.length - (test ? 1 : 0), full = d === t.games.length, color = PH[i % 7];
-    return `<button class="card" data-t="${esc(t.title)}" style="animation-delay:${Math.min(i, 10) * 40}ms"><span class="tnum" style="--tc:${color}">${full ? '✓' : i + 1}</span>
-      <div class="grow"><h3>${esc(t.title)}</h3>
-        <div class="meta">${test ? '<span>Тест</span>' : ''}${games ? `<span>${plural(games, 'игра', 'игры', 'игр')}</span>` : ''}<span>${d} из ${t.games.length}</span></div>
-        <div class="bar2"><span style="width:${Math.round(d * 100 / t.games.length)}%"></span></div></div>
-      ${test && my[test.id] ? `<span class="pill ${pctClass(my[test.id].best)}">тест ${my[test.id].best}%</span>` : ''}
-    </button>`; }).join('');
+  const st = topics.map(t => { const d = t.games.filter(g => my[g.id]).length; return {d, full: d === t.games.length}; });
+  let cur = st.findIndex(x => x.d && !x.full); if (cur < 0) cur = st.findIndex(x => !x.full);
+  const X = [20, 80, 34, 78, 22, 70];
+  return `<div class="isles">${topics.map((t, i) => {
+    const {d, full} = st[i], x = X[i % 6], nx = X[(i + 1) % 6], test = t.games.find(g => g.type === 'test'), kind = i === cur ? 'cur' : full ? 'full' : d ? 'part' : 'new';
+    const pct = test && my[test.id] ? ` · тест ${my[test.id].best}%` : '';
+    return `<button class="card isle ${x > 50 ? 'r' : ''} ${kind}" data-t="${esc(t.title)}" style="--x:${x}%; z-index:${topics.length - i}; animation-delay:${Math.min(i, 10) * 40}ms">
+      ${i < topics.length - 1 ? `<svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M${x} 6C${x} 60 ${nx} 40 ${nx} 94" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14" vector-effect="non-scaling-stroke"/></svg>` : ''}
+      ${ISL.islet(kind)}<span class="t"><b>${i + 1}. ${esc(t.title)}</b><small>${d ? `${d} из ${t.games.length}${pct}` : plural(t.games.length, 'задание', 'задания', 'заданий')}</small></span></button>`; }).join('')}</div>`;
 }
 
 function renderSection(name){
@@ -2929,13 +3249,7 @@ function renderSection(name){
   const topics = sec ? sec.topics : [];
   const gs = topics.flatMap(t => t.games), done = gs.filter(g => my[g.id]).length;
   app.innerHTML = `<div class="wrap">${topBar('Главная')}
-    <section class="hero" style="padding-bottom:22px">
-      <div class="row" style="gap:16px; flex-wrap:nowrap">
-        ${br ? `<span class="btile" style="--bc:${br.color}; background:${br.color}; width:70px; height:78px"><i>${br.n}</i><b>${br.sym}</b><small>${br.el}</small></span>` : ''}
-        <div class="grow"><h1>${esc(name)}</h1>
-          <div class="small muted" style="margin-top:6px">${topics.length ? `${plural(topics.length, 'тема', 'темы', 'тем')} · выполнено ${done} из ${gs.length}` : 'Учитель ещё не добавил задания в этот раздел'}</div></div>
-      </div>
-    </section>
+    ${ISL.head('', esc(name), topics.length ? `${plural(topics.length, 'тема', 'темы', 'тем')} · выполнено ${done} из ${gs.length}` : 'Учитель ещё не добавил задания в этот раздел')}
     ${topics.length ? `<div class="grid2" style="margin-top:18px">${topicCards(topics, my)}</div>` : '<div class="empty panel" style="margin-top:18px">Здесь скоро появятся тесты и игры. Загляните позже.</div>'}
   </div>`;
   bindTop();
@@ -3508,8 +3822,7 @@ async function renderDuels(v){
       <div class="small">Ты: <b>${my == null ? '—' : my + '/10'}</b>${my != null ? ' за ' + fmtSec(myT) : ''} · Соперник: <b>${their == null ? '—' : their + '/10'}</b>${their != null ? ' за ' + fmtSec(thT) : ''}</div></div>${st}</div>`;
   };
   v.innerHTML = `<div class="sec">
-    <div class="panel duelhero"><div class="row" style="gap:14px; flex-wrap:nowrap"><span class="dv big">VS</span>
-      <div class="grow"><h2 style="margin:0">Дуэли</h2><div class="small muted">10 одинаковых вопросов. Побеждает тот, кто ответит точнее, а при равенстве — быстрее. <b>Победитель забирает у проигравшего ${S.data.stake || 10} монет.</b> Побед: <b>${wins}</b> · у тебя ${COIN.replace('<svg', '<svg style="width:16px;height:16px;vertical-align:-3px"')} <b>${coinBal()}</b></div></div></div>
+    <div class="panel duelhero"><div class="row" style="gap:14px; flex-wrap:nowrap"><div class="grow"><h2 style="margin:0 0 4px">Кто точнее?</h2><div class="small muted">10 одинаковых вопросов. Побеждает тот, кто ответит точнее, а при равенстве — быстрее. <b>Победитель забирает у проигравшего ${S.data.stake || 10} монет.</b> Побед: <b>${wins}</b> · у тебя ${COIN.replace('<svg', '<svg style="width:16px;height:16px;vertical-align:-3px"')} <b>${coinBal()}</b></div></div></div>
       <button class="btn primary big" id="duNew" style="width:100%; margin-top:14px">Вызвать одноклассника</button></div>
     ${incoming.length ? `<h2 style="margin-top:20px">Тебя вызвали!</h2>${incoming.map(d => `<div class="duel in"><span class="dv">VS</span><div class="grow"><b>${esc(d.from)}</b><div class="small muted">${subjName(d.subject)} · результат соперника скрыт до твоей игры</div></div><button class="btn primary" data-play="${esc(d.id)}">Принять</button></div>`).join('')}` : ''}
     <h2 style="margin-top:20px">История</h2>
@@ -3575,8 +3888,8 @@ function duelAccept(d){
   });
 }
 function duelResultScreen(msg, res, won){
-  app.innerHTML = `<div class="wrap narrow"><div class="panel" style="text-align:center">
-    <span class="dv big" style="margin:0 auto">VS</span>
+  document.body.classList.add('sky');
+  app.innerHTML = `<div class="wrap narrow">${ISL.ships()}<div class="panel" style="text-align:center; margin-top:14px">
     <div class="score" style="margin-top:10px">${res.score}/${res.max}</div><div class="muted small">Время: ${fmtSec(res.seconds)}</div>
     <p style="font-weight:700; margin-top:12px">${esc(msg)}</p>
     ${res.review ? `<details style="text-align:left; margin-top:10px"><summary>Разбор ошибок</summary><div class="review">${res.review}</div></details>` : ''}
@@ -3853,7 +4166,7 @@ async function renderCoinsAdmin(){
 function renderRating(v, boardAll){
   const wk = S.boardMode !== 'all' && boardAll.week;
   const board = wk ? boardAll.week : boardAll;
-  v.innerHTML = `<div class="sec"><h2>Рейтинг класса ${esc(S.student.cls)}</h2>
+  v.innerHTML = `<div class="sec" style="margin-top:0">${board.top.length ? `<div class="podium">${ISL.podium(Math.min(3, board.top.length))}${board.top.slice(0, 3).map((x, i) => `<span class="pn" style="left:${[50, 20.500, 79.500][i]}%; top:${[56, 71, 77][i]}%">${i + 1}. ${esc(x.name)}</span>`).join('')}</div>` : ''}
     ${boardAll.week ? `<div class="rseg"><button data-m="week" class="${wk ? 'on' : ''}">Эта неделя</button><button data-m="all" class="${wk ? '' : 'on'}">Всё время</button></div>` : ''}
     <p class="small muted" style="margin:-4px 0 12px">${wk ? 'Опыт за эту неделю (с понедельника). Каждую неделю рейтинг начинается заново — у всех есть шанс!' : 'Опыт = сумма ваших лучших процентов по всем заданиям. Улучшайте результаты, чтобы подняться выше.'}</p>
     ${board.top.length ? `<div class="list">${board.top.map((r, i) => { const L = levelOf(r.xp); return `<div class="rank ${r.me ? 'me' : ''}" style="animation-delay:${i * 40}ms">
@@ -3939,14 +4252,10 @@ function renderTopic(title){
   const cat = catalog(), my = S.data.my;
   const t = cat.flatMap(s => s.topics.map(x => ({...x, section: s.section}))).find(x => x.title === title);
   if (!t){ S.topic = null; return S.section != null ? renderSection(S.section) : renderHome(); }
-  S.topic = title;
+  S.topic = title; lsSet('lasttopic', {t: title, s: S.subject});
   if (branchOf(t.section)) S.section = branchOf(t.section).name;
   app.innerHTML = `<div class="wrap">${topBar(S.section != null ? S.section : 'Главная')}
-    <section class="hero" style="padding-bottom:22px">
-      <div class="muted small">${esc(t.section)}</div>
-      <h1 style="margin-top:4px">${esc(t.title)}</h1>
-      <div class="small muted" style="margin-top:6px">Выполнено ${t.games.filter(g => my[g.id]).length} из ${t.games.length}. Начните с теста или разомнитесь на играх.</div>
-    </section>
+    ${ISL.head(ISL.topic(), esc(t.title), `Выполнено ${t.games.filter(g => my[g.id]).length} из ${t.games.length}. Начните с теста или разомнитесь на играх.`)}
     <div class="grid2" style="margin-top:18px">${false ? `<button class="card cardsbtn" id="cardsBtn">${tile('cards')}<div class="grow"><h3>Карточки: ${esc(t.title)}</h3><div class="meta"><span>${plural(topicCardsItems(t).length, 'термин', 'термина', 'терминов')}</span><span>выучено ${(cardsLearned()[t.title] || []).length}</span></div></div><span class="pill none">учить</span></button>` : ''}${t.games.map((g, i) => {
       const p = PARSE[g.type](g.source), r = my[g.id], cntItems = isLocked(g) ? (g.n || 0) : p.items.length;
       const n = g.type === 'test' && g.count && g.count < cntItems ? plural(g.count, 'вопрос', 'вопроса', 'вопросов') : p.label(cntItems);
