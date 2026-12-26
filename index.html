@@ -671,6 +671,21 @@ textarea.field.mtext{width:100%; min-height:110px; resize:vertical; font-family:
 .stakepill.m{background:color-mix(in srgb, var(--bad) 12%, var(--surface)); color:var(--bad)}
 .ctbl input.field, .ctbl select.field{padding:6px 8px; font-size:14px; min-width:0}
 .ctbl td{vertical-align:middle}
+/* Учитель: кто в сети */
+.onlgrid{display:grid; gap:14px; grid-template-columns:1fr 1fr; align-items:start}
+@media (max-width:760px){ .onlgrid{grid-template-columns:1fr} }
+.onlrow{display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1px solid var(--line)}
+.onlrow .grow{overflow-wrap:anywhere; line-height:1.3}
+.onlp{flex:none; min-width:26px; text-align:center; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums}
+.onlp.top{color:var(--accent)}
+.onlav{position:relative; flex:none; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:var(--sunk); font-weight:700; font-size:14px}
+.onlav i{position:absolute; right:-1px; bottom:-1px; width:13px; height:13px; border-radius:50%; background:#22B45A; border:2.5px solid var(--surface)}
+.onltxt{color:var(--good); font-weight:600}
+.onlv{display:inline-flex; align-items:center; gap:4px; white-space:nowrap; font-variant-numeric:tabular-nums}
+.onlv svg{width:18px; height:18px}
+.ondot{width:12px; height:12px; border-radius:50%; background:var(--line)} .ondot.on{background:#22B45A}
+.onlchips{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; max-height:150px; overflow-y:auto}
+.onlchips span{background:var(--good-bg); color:var(--good); border-radius:99px; padding:4px 11px; font-size:13px; font-weight:600}
 /* ---- Лаборатория ---- */
 .labtabs{flex-wrap:wrap}
 .lbox{padding:14px}
@@ -854,7 +869,7 @@ html.isl .isle .ln{position:absolute;left:0;top:52px;width:100%;height:104px;poi
 html.isl .isle .is{position:absolute;left:var(--x);top:0;width:112px;height:92px;margin-left:-56px;overflow:visible}
 html.isl .isle .t{position:absolute;top:50%;transform:translateY(-50%);background:#0B4A5E;border-radius:15px;padding:8px 13px;max-width:62%;left:calc(var(--x) + 62px)}
 html.isl .isle.r .t{left:auto;right:calc(100% - var(--x) + 62px)}
-html.isl .isle .t b{display:block;font:700 15.5px/1.18 var(--f-body);overflow-wrap:anywhere}
+html.isl .isle .t b{display:block;font:700 14.5px/1.16 var(--f-body);overflow-wrap:anywhere}
 html.isl .isle .t small{display:block;font:500 13px/1.25 var(--f-body);color:#CDEFF5;margin-top:2px}
 html.isl .isle.cur .t{background:#FFD447;color:#062F3C;box-shadow:0 4px 0 #C99500}
 html.isl .isle.cur .t small{color:#062F3C}
@@ -3003,7 +3018,7 @@ function viewIsIdle(){
 let homeSeq = 0;
 async function studentHome(){
   if (!S.student) return studentLogin();
-  protectInit(); watermark();
+  protectInit(); watermark(); pingInit();
   const seq = ++homeSeq;
   if (pendingList().length) setTimeout(flushPending, 1500);
   if (!S.data) S.data = loadDataCache();
@@ -3031,6 +3046,32 @@ async function studentHome(){
   if (same) { saveDataCache(fresh, false); return; }
   S.data = fresh; saveDataCache(fresh, catChanged);
   if (!same && (!had || viewIsIdle())) renderStudentView();
+}
+
+/* ================= Отметка «в сети» для учителя =================
+   Пока приложение открыто на экране, раз в минуту сообщаем серверу. Свернули или 10 минут ничего не трогали — отметки прекращаются. */
+const PING = {t: 0, act: Date.now(), on: false, tm: null};
+function pingArgs(off){ return [S.student.name, S.student.cls, S.student.email || '', S.student.tok || '', off ? 1 : 0]; }
+function pingSend(){
+  if (!S.student || document.hidden || Date.now() - PING.act > 600000 || Date.now() - PING.t < 20000) return;
+  PING.t = Date.now(); PING.on = true;
+  try { api1('ping', ...pingArgs(false)).catch(() => {}); } catch(e){}
+}
+function pingOff(){
+  if (!S.student || !PING.on) return;
+  PING.on = false; PING.t = 0;
+  try {
+    if (IN_GAS) api1('ping', ...pingArgs(true)).catch(() => {});
+    else if (navigator.sendBeacon && window.API_URL) navigator.sendBeacon(window.API_URL, new Blob([JSON.stringify({fn: 'ping', args: pingArgs(true)})], {type: 'text/plain;charset=utf-8'}));
+  } catch(e){}
+}
+function pingInit(){
+  if (PING.tm || window.MODE === 'teacher') return;
+  const act = () => { const idle = Date.now() - PING.act > 600000; PING.act = Date.now(); if (idle) pingSend(); };
+  ['pointerdown', 'keydown', 'scroll'].forEach(ev => addEventListener(ev, act, {passive: true, capture: true}));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pingOff(); else { PING.act = Date.now(); pingSend(); } });
+  addEventListener('pagehide', pingOff);
+  PING.tm = setInterval(pingSend, 60000); setTimeout(pingSend, 1500);
 }
 
 const TYPE_ORDER = ['test', 'tf', 'quiz', 'million', 'chain', 'balance', 'punnett', 'error', 'odd', 'sort', 'order', 'guess', 'match', 'build', 'cross'];
@@ -4063,6 +4104,67 @@ function drawPeople(){
   document.getElementById('pAll').onchange = e => { PEOPLE.all = e.target.checked; drawPeople(); };
   const q = document.getElementById('pQ'); q.oninput = () => { PEOPLE.q = q.value; clearTimeout(PEOPLE.t); PEOPLE.t = setTimeout(() => { drawPeople(); const n = document.getElementById('pQ'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); };
 }
+/* ================= Учитель: кто в сети, рейтинг и монеты ================= */
+const ONL = {d: null, shift: 0, tm: null, cls: '', q: '', only: false};
+const onlTime = ms => new Date(ms).toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit'});
+function isOnline(id){ const s = ONL.d.seen[id]; return !!(s && !s[1] && Date.now() + ONL.shift - s[0] < 150000); }
+/* Как в Telegram: «в сети», «был(а) 5 минут назад», «был(а) вчера в 21:15» */
+function seenText(x){
+  if (isOnline(x.id)) return 'в сети';
+  const s = ONL.d.seen[x.id];
+  if (!s) return x.last ? 'последнее задание: ' + x.last.slice(8, 10) + '.' + x.last.slice(5, 7) + ' в ' + x.last.slice(11, 16) : 'ещё не заходил(а)';
+  const ms = Math.max(0, Date.now() + ONL.shift - s[0]), min = Math.floor(ms / 60000), at = s[0] - ONL.shift;
+  if (min < 1) return 'был(а) только что';
+  if (min < 60) return 'был(а) ' + plural(min, 'минуту', 'минуты', 'минут') + ' назад';
+  const day = d => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(), days = Math.round((day(new Date()) - day(new Date(at))) / 86400000);
+  if (days < 1 || min < 360) return 'был(а) ' + plural(Math.floor(min / 60), 'час', 'часа', 'часов') + ' назад';
+  if (days === 1) return 'был(а) вчера в ' + onlTime(at);
+  if (days < 7) return 'был(а) ' + plural(days, 'день', 'дня', 'дней') + ' назад, в ' + onlTime(at);
+  return 'был(а) ' + new Date(at).toLocaleDateString('ru-RU');
+}
+async function renderOnline(){
+  const box = document.getElementById('tbody');
+  if (!ONL.d) box.innerHTML = '<div class="loading" style="min-height:120px">Загружаем учеников…</div>'; else drawOnline();
+  try { onlSet(await api('teacherStudents', T.pw)); } catch (e){ if (T.tab === 'online' && !ONL.d) box.innerHTML = `<div class="panel">Ошибка: ${esc(e.message)}</div>`; return; }
+  if (T.tab === 'online') drawOnline();
+  clearInterval(ONL.tm);
+  ONL.tm = setInterval(async () => {
+    if (T.tab !== 'online' || !document.getElementById('onlBox')){ clearInterval(ONL.tm); return; }
+    if (document.hidden) return;
+    try { const r = await api1('teacherOnline', T.pw, ONL.d.students.map(x => x.id)); ONL.shift = r.now - Date.now(); ONL.d.seen = r.seen; } catch(e){}
+    if (T.tab === 'online' && document.getElementById('onlBox')) onlLists();
+  }, 30000);
+}
+function onlSet(d){ ONL.d = d; ONL.shift = d.now - Date.now(); }
+function drawOnline(){
+  const box = document.getElementById('tbody'); if (!box) return;
+  const classes = [...new Set(ONL.d.students.map(x => x.cls).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ru', {numeric: true}));
+  if (ONL.cls && !classes.includes(ONL.cls)) ONL.cls = '';
+  box.innerHTML = `<div id="onlBox"><div class="panel" id="onlNow" style="margin-bottom:14px"></div>
+    <div class="row" style="margin-bottom:14px; gap:10px"><select class="field" id="onlCls" aria-label="Класс" style="width:auto; min-width:150px"><option value="">Все классы</option>${classes.map(c => `<option ${ONL.cls === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+      <input class="field" id="onlQ" placeholder="Поиск по имени" value="${esc(ONL.q)}" style="flex:1; min-width:170px; width:auto">
+      <label class="small row" style="gap:6px; flex-wrap:nowrap"><input type="checkbox" id="onlOnly" ${ONL.only ? 'checked' : ''}> только кто в сети</label></div>
+    <div class="onlgrid"><section class="panel"><h3>По рейтингу</h3><p class="small muted" style="margin:2px 0 10px">Опыт за всё время, от большего к меньшему</p><div id="onlXp"></div></section>
+      <section class="panel"><h3>По монетам</h3><p class="small muted" style="margin:2px 0 10px">Сколько монет сейчас, от большего к меньшему</p><div id="onlCoins"></div></section></div></div>`;
+  document.getElementById('onlCls').onchange = e => { ONL.cls = e.target.value; onlLists(); };
+  document.getElementById('onlQ').oninput = e => { ONL.q = e.target.value; onlLists(); };
+  document.getElementById('onlOnly').onchange = e => { ONL.only = e.target.checked; onlLists(); };
+  onlLists();
+}
+function onlLists(){
+  const all = ONL.d.students.filter(x => !ONL.cls || x.cls === ONL.cls), live = all.filter(x => isOnline(x.id)).sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+  document.getElementById('onlNow').innerHTML = `<div class="row" style="gap:8px"><i class="ondot ${live.length ? 'on' : ''}"></i><b>${live.length ? 'Сейчас в сети: ' + live.length : 'Сейчас никого нет в сети'}</b><span class="small muted">из ${plural(all.length, 'ученика', 'учеников', 'учеников')} · обновляется само</span></div>${live.length ? `<div class="onlchips">${live.slice(0, 60).map(x => `<span>${esc(x.name)} · ${esc(x.cls)}</span>`).join('')}${live.length > 60 ? `<span>и ещё ${live.length - 60}</span>` : ''}</div>` : ''}`;
+  const list = (field, show) => {
+    const rows = all.slice().sort((a, b) => b[field] - a[field] || a.name.localeCompare(b.name, 'ru'));
+    let place = 0; rows.forEach((x, i) => { if (!i || x[field] !== rows[i - 1][field]) place = i + 1; x['p_' + field] = place; });
+    const q = lc(ONL.q), vis = rows.filter(x => (!q || lc(x.name).includes(q)) && (!ONL.only || isOnline(x.id)));
+    return vis.length ? vis.slice(0, 500).map(x => { const on = isOnline(x.id), p = x['p_' + field], ini = x.name.split(/\s+/).map(w => w.charAt(0)).slice(0, 2).join('').toUpperCase();
+      return `<div class="onlrow"><span class="onlp ${p < 4 ? 'top' : ''}">${p}</span><span class="onlav">${esc(ini)}${on ? '<i></i>' : ''}</span><div class="grow"><b>${esc(x.name)}</b><div class="small ${on ? 'onltxt' : 'muted'}">${esc(x.cls)} · ${esc(seenText(x))}</div></div><b class="onlv">${show(x)}</b></div>`; }).join('') + (vis.length > 500 ? '<p class="small muted">Показаны первые 500. Выберите класс, чтобы увидеть остальных.</p>' : '')
+      : '<p class="small muted" style="margin:0">Никого не нашлось.</p>';
+  };
+  document.getElementById('onlXp').innerHTML = list('xp', x => x.xp.toLocaleString('ru-RU'));
+  document.getElementById('onlCoins').innerHTML = list('coins', x => `${COIN}${x.coins.toLocaleString('ru-RU')}`);
+}
 /* ================= Учитель: подписки Premium ================= */
 const PLAN_NAMES = {m1: '1 месяц', m3: '3 месяца', m6: '6 месяцев', m12: '12 месяцев'};
 async function renderPayAdmin(){
@@ -4307,7 +4409,7 @@ function teacherHome(){
       <div class="small muted" style="margin-top:6px">Ключ хранится только на вашем Google-сервере. Ученики его не видят.</div>
     </div>
     <div class="row" style="justify-content:space-between; margin:22px 0 16px">
-      <div class="tabs"><button data-t="games" class="${T.tab === 'games' ? 'on' : ''}">Задания (${d.games.length})</button><button data-t="topics" class="${T.tab === 'topics' ? 'on' : ''}">Темы (${(d.topics || []).length})</button><button data-t="results" class="${T.tab === 'results' ? 'on' : ''}">Результаты (${d.results.length})</button><button data-t="analytics" class="${T.tab === 'analytics' ? 'on' : ''}">Аналитика</button><button data-t="coins" class="${T.tab === 'coins' ? 'on' : ''}">Монеты и призы</button><button data-t="mail" class="${T.tab === 'mail' ? 'on' : ''}">Сообщения${d.mailNew ? `<span class="navbadge">${d.mailNew}</span>` : ''}</button><button data-t="people" class="${T.tab === 'people' ? 'on' : ''}">👥 Ученики</button><button data-t="pay" class="${T.tab === 'pay' ? 'on' : ''}">⭐ Подписки</button></div>
+      <div class="tabs"><button data-t="online" class="${T.tab === 'online' ? 'on' : ''}">🟢 В сети и рейтинг</button><button data-t="games" class="${T.tab === 'games' ? 'on' : ''}">Задания (${d.games.length})</button><button data-t="topics" class="${T.tab === 'topics' ? 'on' : ''}">Темы (${(d.topics || []).length})</button><button data-t="results" class="${T.tab === 'results' ? 'on' : ''}">Результаты (${d.results.length})</button><button data-t="analytics" class="${T.tab === 'analytics' ? 'on' : ''}">Аналитика</button><button data-t="coins" class="${T.tab === 'coins' ? 'on' : ''}">Монеты и призы</button><button data-t="mail" class="${T.tab === 'mail' ? 'on' : ''}">Сообщения${d.mailNew ? `<span class="navbadge">${d.mailNew}</span>` : ''}</button><button data-t="people" class="${T.tab === 'people' ? 'on' : ''}">👥 Ученики</button><button data-t="pay" class="${T.tab === 'pay' ? 'on' : ''}">⭐ Подписки</button></div>
       ${T.tab === 'games' ? '<button class="btn primary" id="new">+ Новое задание</button>' : ''}
     </div>
     <div id="tbody"></div></div>`;
@@ -4329,6 +4431,7 @@ function teacherHome(){
   else if (T.tab === 'mail') renderMailAdmin();
   else if (T.tab === 'pay') renderPayAdmin();
   else if (T.tab === 'people') renderPeople();
+  else if (T.tab === 'online') renderOnline();
   else renderResults();
 }
 
