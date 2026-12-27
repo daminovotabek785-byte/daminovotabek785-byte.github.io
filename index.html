@@ -1095,7 +1095,14 @@ const IN_GAS = !!(window.google && google.script && google.script.run);
 /* Устойчивость при большой нагрузке: если Google-сервер занят, запрос сам повторяется (до 3 раз, с паузой). */
 const API_NO_RETRY = {askHelper: 1, duelCreate: 1, sendFeedback: 1, registerStudent: 1, teacherCoinsChange: 1, importPackJson: 1, saveGame: 1, deleteGame: 1, savePrizes: 1};
 const BUSY_RE = /too many|simultaneous|invoked too many|try again|timed out|timeout|lock|занят|перегруж|Service|internal|Сервер ответил с ошибкой|Нет связи/i;
+const T_READ = {teacherGroups: 1, teacherCoins: 1, teacherPay: 1, teacherFeedback: 1}; // вкладки учителя: повторное открытие в течение 90 с — без ожидания
 async function api(fn, ...args){
+  if (window.MODE !== 'teacher') return api2(fn, ...args);
+  if (!T_READ[fn]){ if (!/^teacher/.test(fn)) T.memo = {}; const v = await api2(fn, ...args); if (!/^teacher/.test(fn)) T.memo = {}; return v; }
+  const memo = T.memo, m = memo[fn]; if (m && Date.now() - m.t < 90000) return m.v;
+  const v = await api2(fn, ...args); memo[fn] = {t: Date.now(), v}; return v;
+}
+async function api2(fn, ...args){
   const tries = API_NO_RETRY[fn] ? 1 : 4;
   for (let i = 1; ; i++){
     try { return await api1(fn, ...args); }
@@ -3942,6 +3949,7 @@ function duelResultScreen(msg, res, won){
 /* ================= Аналитика для учителя ================= */
 function renderAnalytics(){
   const box = document.getElementById('tbody'), d = T.data, f = T.filter;
+  if (resultsWait(box)) return;
   const classes = [...new Set(d.results.map(r => r.className).filter(Boolean))].sort();
   const rs = d.results.filter(r => !f.cls || r.className === f.cls);
   const byGame = {}; d.games.forEach(g => byGame[g.id] = g);
@@ -4035,9 +4043,10 @@ async function renderMailAdmin(){
 const PEOPLE = {subj: 'chem', open: null, g: null, q: '', all: false};
 async function renderPeople(){
   const box = document.getElementById('tbody');
-  box.innerHTML = '<div class="loading" style="min-height:120px">Загружаем учеников…</div>';
+  if (resultsWait(box)) return;
+  if (!PEOPLE.g) box.innerHTML = '<div class="loading" style="min-height:120px">Загружаем учеников…</div>'; else drawPeople();
   try { PEOPLE.g = await api('teacherGroups', T.pw); } catch (e){ box.innerHTML = `<div class="panel">Ошибка: ${esc(e.message)}</div>`; return; }
-  drawPeople();
+  if (T.tab === 'people' && box.isConnected) drawPeople();
 }
 const pkey = (n, c) => lc(n).replace(/\s+/g, ' ') + '|' + lc(c).replace(/\s+/g, ' ');
 function peopleStats(subj){
@@ -4372,7 +4381,7 @@ function renderTopic(title){
 }
 
 /* ================= Учитель ================= */
-const T = {pw: sstore('chem_pw'), data: null, tab: 'games', filter: {game: '', cls: '', q: ''}, open: null};
+const T = {memo: {}, pw: sstore('chem_pw'), data: null, tab: 'games', filter: {game: '', cls: '', q: ''}, open: null};
 
 function teacherLogin(err){
   app.innerHTML = `<div class="wrap narrow" style="padding-top:8vh">
@@ -4385,11 +4394,58 @@ function teacherLogin(err){
   document.getElementById('f').onsubmit = e => { e.preventDefault(); T.pw = document.getElementById('pw').value; teacherLoad(); };
 }
 
-async function teacherLoad(){
-  app.innerHTML = '<div class="loading">Загрузка…</div>';
-  try { T.data = await api('teacherData', T.pw); sstore('chem_pw', T.pw); teacherHome(); }
-  catch (e){ sstore('chem_pw', null); teacherLogin(e.message); }
+/* ================= Панель учителя: быстрая загрузка =================
+   Задания лежат в браузере и скачиваются заново, только если изменились. Результаты учеников в браузере не сохраняются. */
+function tdb(mode, fn){
+  return new Promise(res => {
+    try {
+      const o = indexedDB.open('ramo_teacher', 1);
+      o.onupgradeneeded = () => o.result.createObjectStore('kv');
+      o.onerror = () => res(null);
+      o.onsuccess = () => { try { const db = o.result, tx = db.transaction('kv', mode), rq = fn(tx.objectStore('kv')); tx.oncomplete = () => { res(rq ? rq.result : null); db.close(); }; tx.onerror = tx.onabort = () => { res(null); db.close(); }; } catch(e){ res(null); } };
+    } catch(e){ res(null); }
+  });
 }
+const tdbGet = () => tdb('readonly', s => s.get('games'));
+const tdbPut = () => tdb('readwrite', s => s.put({ver: T.ver, games: T.data.games, topics: T.data.topics}, 'games'));
+const tdbClear = () => tdb('readwrite', s => s.clear());
+async function teacherLoad(force, session){
+  force = force === true; T.memo = {};
+  if (!T.data) app.innerHTML = '<div class="loading">Загрузка…</div>';
+  const kept = T.data ? {ver: T.ver, games: T.data.games, topics: T.data.topics} : await tdbGet();
+  if (session === true && kept && !T.data){ T.ver = kept.ver; T.data = {games: kept.games, topics: kept.topics, results: [], url: '', helper: true, mailNew: 0, wait: true}; teacherHome(); }
+  let b;
+  try { b = await api('teacherBoot', T.pw, kept ? kept.ver : '', force ? 1 : 0); }
+  catch (e){
+    if (/Неверный пароль/.test(e.message)){ sstore('chem_pw', null); T.data = null; T.pw = null; teacherLogin(e.message); return; }
+    if (T.data){ toast('Не удалось обновить: ' + e.message); return; }
+    app.innerHTML = `<div class="wrap narrow"><div class="panel">Не удалось загрузить панель: ${esc(e.message)}<br><br><button class="btn" id="tRetry">Попробовать снова</button></div></div>`;
+    document.getElementById('tRetry').onclick = () => teacherLoad(); return;
+  }
+  sstore('chem_pw', T.pw);
+  const old = T.data, same = !b.games;
+  T.data = {games: b.games || kept.games, topics: b.topics || kept.topics, results: old ? old.results : [], url: b.url, helper: b.helper, mailNew: b.mailNew, wait: !old || old.wait};
+  T.ver = b.ver; if (!same) tdbPut();
+  if (!old || force || !same || old.helper !== b.helper || old.mailNew !== b.mailNew){ if (!old || document.getElementById('tbody')) teacherHome(); }
+  loadResults(force);
+}
+async function loadResults(force){
+  if (T.resBusy && !force) return; T.resBusy = true;
+  const all = T.resAll || [], lastRow = all[all.length - 1];
+  try {
+    const r = await api('teacherResults', T.pw, force || !lastRow ? 0 : all.length, force || !lastRow ? '' : lastRow.slice(0, 7).join('|'));
+    if (!T.data) return;
+    const was = T.data.wait, fresh = !r.add || r.rows.length; T.resAll = r.add ? all.concat(r.rows) : r.rows; T.titles = Object.assign(r.add ? T.titles || {} : {}, r.titles); T.resT = Date.now();
+    if (fresh || was) T.data.results = T.resAll.filter(Boolean).map(v => ({time: v[0], gameId: v[1], gameTitle: T.titles[v[1]] || '', student: v[2], className: v[3], score: v[4], max: v[5], percent: v[6], seconds: v[7], details: v[8]}));
+    T.data.wait = false;
+    const lab = document.getElementById('resCnt'); if (lab) lab.textContent = `Результаты (${T.data.results.length})`;
+    if ((fresh || was) && document.getElementById('tbody')){
+      if (T.tab === 'results') renderResults(); else if (T.tab === 'analytics') renderAnalytics(); else if (T.tab === 'people' && (was || !PEOPLE.open)) renderPeople(); else if (T.tab === 'games') drawGames();
+    }
+  } catch (e){ const box = document.getElementById('tbody'); if (T.data && T.data.wait && box && /^(results|analytics|people)$/.test(T.tab)){ box.innerHTML = `<div class="panel">Не удалось загрузить результаты: ${esc(e.message)}<br><br><button class="btn" id="rRetry">Попробовать снова</button></div>`; document.getElementById('rRetry').onclick = () => { teacherHome(); loadResults(); }; } }
+  finally { T.resBusy = false; }
+}
+function resultsWait(box){ if (!T.data.wait) return false; box.innerHTML = '<div class="loading" style="min-height:120px">Загружаем результаты…</div>'; if (!T.resBusy) loadResults(); return true; }
 
 function teacherHome(){
   const d = T.data;
@@ -4409,16 +4465,16 @@ function teacherHome(){
       <div class="small muted" style="margin-top:6px">Ключ хранится только на вашем Google-сервере. Ученики его не видят.</div>
     </div>
     <div class="row" style="justify-content:space-between; margin:22px 0 16px">
-      <div class="tabs"><button data-t="online" class="${T.tab === 'online' ? 'on' : ''}">🟢 В сети и рейтинг</button><button data-t="games" class="${T.tab === 'games' ? 'on' : ''}">Задания (${d.games.length})</button><button data-t="topics" class="${T.tab === 'topics' ? 'on' : ''}">Темы (${(d.topics || []).length})</button><button data-t="results" class="${T.tab === 'results' ? 'on' : ''}">Результаты (${d.results.length})</button><button data-t="analytics" class="${T.tab === 'analytics' ? 'on' : ''}">Аналитика</button><button data-t="coins" class="${T.tab === 'coins' ? 'on' : ''}">Монеты и призы</button><button data-t="mail" class="${T.tab === 'mail' ? 'on' : ''}">Сообщения${d.mailNew ? `<span class="navbadge">${d.mailNew}</span>` : ''}</button><button data-t="people" class="${T.tab === 'people' ? 'on' : ''}">👥 Ученики</button><button data-t="pay" class="${T.tab === 'pay' ? 'on' : ''}">⭐ Подписки</button></div>
+      <div class="tabs"><button data-t="online" class="${T.tab === 'online' ? 'on' : ''}">🟢 В сети и рейтинг</button><button data-t="games" class="${T.tab === 'games' ? 'on' : ''}">Задания (${d.games.length})</button><button data-t="topics" class="${T.tab === 'topics' ? 'on' : ''}">Темы (${(d.topics || []).length})</button><button data-t="results" id="resCnt" class="${T.tab === 'results' ? 'on' : ''}">Результаты${d.wait ? '' : ` (${d.results.length})`}</button><button data-t="analytics" class="${T.tab === 'analytics' ? 'on' : ''}">Аналитика</button><button data-t="coins" class="${T.tab === 'coins' ? 'on' : ''}">Монеты и призы</button><button data-t="mail" class="${T.tab === 'mail' ? 'on' : ''}">Сообщения${d.mailNew ? `<span class="navbadge">${d.mailNew}</span>` : ''}</button><button data-t="people" class="${T.tab === 'people' ? 'on' : ''}">👥 Ученики</button><button data-t="pay" class="${T.tab === 'pay' ? 'on' : ''}">⭐ Подписки</button></div>
       ${T.tab === 'games' ? '<button class="btn primary" id="new">+ Новое задание</button>' : ''}
     </div>
     <div id="tbody"></div></div>`;
-  app.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { T.tab = b.dataset.t; teacherHome(); });
-  document.getElementById('refresh').onclick = teacherLoad;
+  app.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { T.tab = b.dataset.t; teacherHome(); if (/^(results|analytics|people)$/.test(T.tab) && !T.data.wait && Date.now() - (T.resT || 0) > 60000) loadResults(); });
+  document.getElementById('refresh').onclick = e => { e.currentTarget.disabled = true; e.currentTarget.textContent = 'Обновляем…'; ONL.d = null; PEOPLE.g = null; teacherLoad(true); };
   const saveKey = async k => { try { const r = await api('setHelperKey', T.pw, k); T.data.helper = r.enabled; toast(r.enabled ? 'Помощник включён' : 'Помощник выключен'); teacherHome(); } catch (e){ toast(String(e.message || e).replace(/^(Exception|Error):\s*/, '')); } };
   document.getElementById('gsave').onclick = () => { const k = document.getElementById('gkey').value.trim(); if (!k){ toast('Вставьте ключ'); return; } saveKey(k); };
   const goff = document.getElementById('goff'); if (goff) goff.onclick = () => saveKey('');
-  document.getElementById('logout').onclick = () => { sstore('chem_pw', null); T.pw = null; teacherLogin(); };
+  document.getElementById('logout').onclick = () => { sstore('chem_pw', null); T.pw = null; T.data = null; T.resAll = null; T.memo = {}; ONL.d = null; PEOPLE.g = null; tdbClear(); teacherLogin(); };
   document.getElementById('copy').onclick = () => {
     const inp = document.getElementById('slink');
     const fallback = () => { inp.select(); try { document.execCommand('copy'); toast('Ссылка скопирована'); } catch (e){ toast('Выделите ссылку и скопируйте вручную'); } };
@@ -4465,40 +4521,65 @@ function renderTopics(){
   };
   document.getElementById('tp-save').onclick = async e => {
     e.target.disabled = true;
-    try { d.topics = await api('saveTopics', T.pw, parse()); toast('Каталог сохранён'); teacherHome(); }
+    try { d.topics = await api('saveTopics', T.pw, parse()); T.ver = ''; tdbPut(); toast('Каталог сохранён'); teacherHome(); }
     catch (err){ toast(err.message); e.target.disabled = false; }
   };
 }
 
+const GF = {q: '', sec: '', type: '', n: 30};
 function renderGames(){
   const box = document.getElementById('tbody'), d = T.data;
   if (!d.games.length){ box.innerHTML = '<div class="empty panel">Заданий пока нет. Нажмите «+ Новое задание».</div>'; return; }
+  const secs = [...new Set((d.topics || []).map(t => t.section).filter(Boolean))], types = [...new Set(d.games.map(g => g.type))];
+  GF.n = 30;
+  box.innerHTML = `<div class="fgrid" style="margin-bottom:14px"><input class="field" id="gfQ" placeholder="Поиск: тема или название" value="${esc(GF.q)}">
+      <select class="field" id="gfS" aria-label="Раздел"><option value="">Все разделы</option>${secs.map(s => `<option ${GF.sec === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
+      <select class="field" id="gfT" aria-label="Вид задания"><option value="">Все виды заданий</option>${types.map(t => `<option value="${esc(t)}" ${GF.type === t ? 'selected' : ''}>${esc((TYPES[t] || {name: t}).name)}</option>`).join('')}</select></div>
+    <p class="small muted" id="gfInfo" style="margin:0 0 10px"></p><div class="list" id="glist"></div><div class="row" id="gfMore" style="justify-content:center; margin-top:14px"></div>`;
+  let tm; document.getElementById('gfQ').oninput = e => { GF.q = e.target.value; GF.n = 30; clearTimeout(tm); tm = setTimeout(drawGames, 200); };
+  document.getElementById('gfS').onchange = e => { GF.sec = e.target.value; GF.n = 30; drawGames(); };
+  document.getElementById('gfT').onchange = e => { GF.type = e.target.value; GF.n = 30; drawGames(); };
+  drawGames();
+}
+function drawGames(){
+  const list = document.getElementById('glist'), d = T.data; if (!list) return;
   const counts = {}; d.results.forEach(r => { (counts[r.gameId] = counts[r.gameId] || new Set()).add((r.student + '|' + r.className).toLowerCase()); });
-  box.innerHTML = `<div class="list">${d.games.map((g, i) => {
-    const p = PARSE[g.type](g.source), n = counts[g.id] ? counts[g.id].size : 0;
+  const secOf = {}; (d.topics || []).forEach(t => { secOf[lc(t.title)] = t.section; });
+  const q = lc(GF.q), found = []; d.games.forEach((g, i) => { if ((!GF.type || g.type === GF.type) && (!GF.sec || secOf[lc(g.topic)] === GF.sec) && (!q || lc(g.title + ' ' + g.topic).includes(q))) found.push([g, i]); });
+  document.getElementById('gfInfo').textContent = found.length ? `Найдено: ${plural(found.length, 'задание', 'задания', 'заданий')}` : 'Ничего не нашлось. Измените поиск или фильтры.';
+  const byId = {};
+  list.innerHTML = found.slice(0, GF.n).map(([g, i]) => {
+    byId[g.id] = g; let label = ''; try { const p = PARSE[g.type](g.source); label = p.label(p.items.length); } catch(e){} const n = counts[g.id] ? counts[g.id].size : 0;
     return `<div class="trow" data-id="${esc(g.id)}">${tile(g.type, i + 1)}
       <div class="grow" style="min-width:180px"><h3 style="font-size:1.05rem; font-weight:600">${esc(g.title)}</h3>
-        <div class="meta">${g.topic ? `<span>${esc(g.topic)}</span>` : ''}<span>${p.label(p.items.length)}</span>${g.className ? `<span>Классы: ${esc(g.className)}</span>` : '<span>Все классы</span>'}${g.timeLimit ? `<span>⏱ ${g.timeLimit} мин</span>` : ''}${g.deadline ? `<span>${deadlineText(g.deadline)}</span>` : ''}<span>Прошли: ${plural(n, 'ученик', 'ученика', 'учеников')}</span></div></div>
+        <div class="meta">${g.topic ? `<span>${esc(g.topic)}</span>` : ''}<span>${label}</span>${g.className ? `<span>Классы: ${esc(g.className)}</span>` : '<span>Все классы</span>'}${g.timeLimit ? `<span>⏱ ${g.timeLimit} мин</span>` : ''}${g.deadline ? `<span>${deadlineText(g.deadline)}</span>` : ''}<span>Прошли: ${plural(n, 'ученик', 'ученика', 'учеников')}</span></div></div>
       <label class="row small" style="gap:8px" title="Видна ли игра ученикам"><span class="switch"><input type="checkbox" class="act" ${g.active ? 'checked' : ''} aria-label="Показывать ученикам"><span></span></span>${g.active ? 'Видна' : 'Скрыта'}</label>
       <div class="row" style="gap:6px"><button class="btn sm" data-a="try">Попробовать</button><button class="btn sm" data-a="edit">Изменить</button><button class="btn sm danger" data-a="del">Удалить</button></div>
-    </div>`; }).join('')}</div>`;
-  box.querySelectorAll('.trow').forEach(row => {
-    const g = d.games.find(x => x.id === row.dataset.id);
+    </div>`;
+  }).join('');
+  const more = document.getElementById('gfMore'), left = found.length - GF.n;
+  more.innerHTML = left > 0 ? `<button class="btn" id="gfNext">Показать ещё ${Math.min(50, left)} из ${left}</button>` : '';
+  if (left > 0) document.getElementById('gfNext').onclick = () => { GF.n += 50; drawGames(); };
+  list.querySelectorAll('.trow').forEach(row => {
+    const g = byId[row.dataset.id];
     row.querySelector('[data-a="edit"]').onclick = () => editor(g);
     row.querySelector('[data-a="try"]').onclick = () => play(g, {preview: true, onExit: teacherHome});
     const del = row.querySelector('[data-a="del"]'); let armed = false;
     del.onclick = async () => {
       if (!armed){ armed = true; del.textContent = 'Точно удалить?'; setTimeout(() => { armed = false; if (del.isConnected) del.textContent = 'Удалить'; }, 3000); return; }
       del.disabled = true;
-      try { d.games = await api('deleteGame', T.pw, g.id); toast('Игра удалена'); teacherHome(); } catch (e){ toast(e.message); del.disabled = false; }
+      try { const r = await api('deleteGame', T.pw, g.id, 1); gameGone(g.id, r); toast('Игра удалена'); drawGames(); } catch (e){ toast(e.message); del.disabled = false; }
     };
     row.querySelector('.act').onchange = async e => {
       e.target.disabled = true;
-      try { d.games = await api('saveGame', T.pw, {...g, active: e.target.checked}); toast(e.target.checked ? 'Игра видна ученикам' : 'Игра скрыта'); teacherHome(); }
+      try { gameSaved(await api('saveGame', T.pw, {...g, active: e.target.checked}, 1)); toast(e.target.checked ? 'Игра видна ученикам' : 'Игра скрыта'); drawGames(); }
       catch (err){ toast(err.message); e.target.checked = !e.target.checked; e.target.disabled = false; }
     };
   });
 }
+/* Сервер вернул одно сохранённое задание — обновляем только его */
+function gameSaved(r){ const a = T.data.games, i = a.findIndex(x => x.id === r.game.id); if (i < 0) a.push(r.game); else a[i] = r.game; T.ver = r.ver; tdbPut(); }
+function gameGone(id, r){ T.data.games = T.data.games.filter(x => x.id !== id); T.ver = r.ver; tdbPut(); }
 
 function editor(g){
   const isNew = !g || !g.id;
@@ -4562,7 +4643,7 @@ function editor(g){
     if (!f.title.trim()){ toast('Укажите название'); return; }
     if (!p.items.length){ toast('Добавьте хотя бы одно задание'); return; }
     e.target.disabled = true; e.target.textContent = 'Сохраняем…';
-    try { T.data.games = await api('saveGame', T.pw, f); T.tab = 'games'; toast('Сохранено'); teacherHome(); }
+    try { gameSaved(await api('saveGame', T.pw, f, 1)); T.tab = 'games'; toast('Сохранено'); teacherHome(); }
     catch (err){ toast(err.message); e.target.disabled = false; e.target.textContent = 'Сохранить'; }
   };
   refresh();
@@ -4570,9 +4651,11 @@ function editor(g){
 
 function renderResults(){
   const box = document.getElementById('tbody'), d = T.data, f = T.filter;
+  if (resultsWait(box)) return;
   const classes = [...new Set(d.results.map(r => r.className).filter(Boolean))].sort();
-  const gameTitle = id => (d.games.find(g => g.id === id) || {}).title || (d.results.find(r => r.gameId === id) || {}).gameTitle || id;
-  const gameIds = [...new Set(d.games.map(g => g.id).concat(d.results.map(r => r.gameId)))];
+  const names = {}; d.results.forEach(r => { names[r.gameId] = r.gameTitle; }); d.games.forEach(g => { if (names[g.id] != null || g.id === f.game) names[g.id] = g.title; });
+  const gameTitle = id => names[id] || id, gameIds = Object.keys(names).sort((a, b) => gameTitle(a).localeCompare(gameTitle(b), 'ru'));
+  const fkey = [f.game, f.cls, f.q].join('|'); if (T.rkey !== fkey){ T.rkey = fkey; T.rn = 100; }
   const rs = d.results.filter(r => (!f.game || r.gameId === f.game) && (!f.cls || r.className === f.cls) && (!f.q || r.student.toLowerCase().includes(f.q.toLowerCase())));
   const groups = {};
   rs.forEach(r => {
@@ -4609,10 +4692,11 @@ function renderResults(){
     </details>
     ${rows.length ? `<div class="tscroll"><table>
       <thead><tr><th>Ученик</th><th>Класс</th><th>Игра</th><th>Лучший</th><th>Попыток</th><th>Последняя</th></tr></thead>
-      <tbody>${rows.map(r => `<tr class="click" data-k="${esc(r.k)}"><td><b>${esc(r.student)}</b></td><td>${esc(r.cls)}</td><td>${esc(gameTitle(r.gameId))}</td><td><span class="pill ${pctClass(r.best)}">${r.best}%</span></td><td class="num">${r.attempts.length}</td><td class="num">${esc(r.last)}</td></tr>` +
+      <tbody>${rows.slice(0, T.rn).map(r => `<tr class="click" data-k="${esc(r.k)}"><td><b>${esc(r.student)}</b></td><td>${esc(r.cls)}</td><td>${esc(gameTitle(r.gameId))}</td><td><span class="pill ${pctClass(r.best)}">${r.best}%</span></td><td class="num">${r.attempts.length}</td><td class="num">${esc(r.last)}</td></tr>` +
         (T.open === r.k ? `<tr class="sub"><td colspan="6">${r.attempts.slice().reverse().map(a => `<div style="padding:4px 0"><span class="num">${esc(a.time)}</span> — <b>${a.percent}%</b> (${a.score}/${a.max}), ${fmtSec(a.seconds)} · ${esc(a.details)}</div>`).join('')}<div class="row" style="gap:8px; margin-top:8px; flex-wrap:wrap"><button class="btn sm danger" data-del="game" data-k="${esc(r.k)}">🗑 Удалить попытки по этой игре</button><button class="btn sm danger" data-del="student" data-k="${esc(r.k)}">🗑 Удалить все результаты ученика</button></div></td></tr>` : '')).join('')}</tbody>
-    </table></div><p class="small muted" style="margin-top:10px">Нажмите на строку, чтобы увидеть все попытки. Все данные также лежат в Google Таблице на листе «Результаты».</p>`
+    </table></div>${rows.length > T.rn ? `<div class="row" style="justify-content:center; margin-top:12px"><button class="btn" id="rMore">Показать ещё ${Math.min(200, rows.length - T.rn)} из ${rows.length - T.rn}</button></div>` : ''}<p class="small muted" style="margin-top:10px">Нажмите на строку, чтобы увидеть все попытки. Все данные также лежат в Google Таблице на листе «Результаты».</p>`
     : '<div class="empty panel">Результатов пока нет. Отправьте ученикам ссылку — их попытки появятся здесь.</div>'}`;
+  const rm = document.getElementById('rMore'); if (rm) rm.onclick = () => { T.rn += 200; renderResults(); };
   document.getElementById('fg').onchange = e => { f.game = e.target.value; renderResults(); };
   document.getElementById('fc').onchange = e => { f.cls = e.target.value; renderResults(); };
   const fq = document.getElementById('fq'); fq.oninput = e => { f.q = e.target.value; clearTimeout(T.qt); T.qt = setTimeout(() => { renderResults(); const n = document.getElementById('fq'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); };
@@ -4643,12 +4727,11 @@ function confirm2(btn, fn){
   btn._t = setTimeout(() => { delete btn.dataset.armed; btn.textContent = btn._orig; }, 5000);
 }
 async function teacherReloadResults(){
-  try { T.data = await api('teacherData', T.pw); } catch(e){ toast(e.message); }
-  teacherHome();
+  await loadResults(true); teacherHome();
 }
 
 /* ================= Старт ================= */
-if (window.MODE === 'teacher'){ T.pw ? teacherLoad() : teacherLogin(); }
+if (window.MODE === 'teacher'){ T.pw ? teacherLoad(false, true) : teacherLogin(); }
 else urlStudent(p => {
   const u = String(p.u || '').trim().replace(/\s+/g, ' ').slice(0, 60), c = String(p.c || '').trim().toUpperCase().replace(/\s+/g, '').slice(0, 10);
   if (u.split(' ').length >= 2 && c){ S.student = {name: u, cls: c}; store('chem_student', S.student); }
