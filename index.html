@@ -1350,6 +1350,7 @@ html.isl .ihead.na:has(+.pth) p,html.isl .ihead.na:has(+.pthg) p,html.isl .ihead
 .chat .who button{text-align:left}
 @media (max-width:380px){.chat .who button{font-size:13px;gap:5px;padding-right:4px}}
 @media (max-height:700px){.chat .mini-hi{width:92px;height:104px}}
+.msg sub,.msg sup{font-size:.74em;line-height:0}
 </style>
 </head>
 <body>
@@ -2767,9 +2768,31 @@ function helperFab(show){
   if (!on){ if (b) b.remove(); return; }
   if (!b){ b = document.createElement('button'); b.id = 'fab'; b.className = 'fab'; b.innerHTML = '<span class="av">' + HLP('mini', 'head') + '</span><span class="av">' + HLP('toir', 'head') + '</span>Помощники'; b.setAttribute('aria-label', 'Помощники mini-Ramossitto и Toirbek'); b.onclick = () => openHelper(); document.body.appendChild(b); }
 }
+/* Формулы из ответов помощников: \nu → ν, \rho → ρ, \rightarrow → →, дроби, градусы, индексы */
+const TEX = (() => {
+  const W = {}; 'alpha α beta β gamma γ delta δ epsilon ε varepsilon ε zeta ζ eta η theta θ kappa κ lambda λ mu μ nu ν xi ξ pi π rho ρ varrho ρ sigma σ tau τ phi φ varphi φ chi χ psi ψ omega ω Delta Δ Gamma Γ Theta Θ Lambda Λ Pi Π Sigma Σ Phi Φ Psi Ψ Omega Ω cdot · times × div ÷ pm ± approx ≈ sim ~ neq ≠ ne ≠ leq ≤ le ≤ leqslant ≤ geq ≥ ge ≥ geqslant ≥ ll ≪ gg ≫ equiv ≡ rightarrow → longrightarrow → to → Rightarrow ⇒ implies ⇒ leftarrow ← leftrightarrow ↔ rightleftharpoons ⇄ rightleftarrows ⇄ leftrightarrows ⇄ uparrow ↑ downarrow ↓ circ ° degree ° infty ∞ sum Σ propto ∝ ldots … dots … cdots … bullet •'.split(' ').forEach((x, i, a) => { if (i % 2) W[a[i - 1]] = x; });
+  const SUB = '₀₁₂₃₄₅₆₇₈₉₊₋', SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻', un = (s, t) => /^[\d+\-−]+$/.test(s) ? s.replace(/[\d+\-−]/g, c => t['0123456789+-'.indexOf(c === '−' ? '-' : c)]) : null;
+  const sub = s => un(s, SUB) || '\u0001' + s + '\u0002', sup = s => un(s, SUP) || '\u0003' + s + '\u0004';
+  const par = (s, r) => (s = s.trim(), r.test(s.replace(/\u0001[^\u0002]*\u0002|\u0003[^\u0004]*\u0004/g, '')) && !/^\([^()]*\)$/.test(s) ? '(' + s + ')' : s);
+  function math(x){
+    x = x.replace(/\\(?:begin|end)\s*\{[^{}]*\}(?:\{[^{}]*\})?/g, ' ').replace(/\\\\(?=\s|$)/g, ' ').replace(/\\ce\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g, (q, s) => s.replace(/<=+>/g, '\\rightleftharpoons ').replace(/-+>/g, '\\rightarrow ').replace(/([A-Za-z)\]])(\d+)/g, '$1_{$2}'))
+      .replace(/\\(?:left|right|[bB]igg?[lr]?|displaystyle|limits|nolimits|quad|qquad)(?![A-Za-z])/g, m => /quad/.test(m) ? ' ' : '').replace(/\\[,;:! ]/g, ' ').replace(/\^\s*\{\s*\\(?:circ|degree)\s*\}|\^\s*\\(?:circ|degree)(?![A-Za-z])/g, '°').replace(/°\s+(?=[CС])/g, '°').replace(/\\Delta\s+(?=[A-Za-z])/g, 'Δ');
+    for (let i = 0; i < 6; i++){ const y = x; x = x
+      .replace(/\\(?:text|textrm|textbf|textit|mathrm|mathbf|mathit|mathsf|mbox|operatorname|boxed|overline|vec|bar)\s*\{([^{}]*)\}/g, '$1')
+      .replace(/_\s*\{([^{}]*)\}/g, (q, s) => sub(s.trim())).replace(/\^\s*\{([^{}]*)\}/g, (q, s) => sup(s.trim()))
+      .replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, (q, a, b) => ' ' + par(a, /[+−\-]/) + ' / ' + par(b, /[+−\-·×*\/]|\\cdot|\\times/) + ' ')
+      .replace(/\\sqrt\s*\{([^{}]*)\}/g, (q, s) => '√' + par(s, /[^\d.,]/))
+      .replace(/\\xrightarrow\s*(?:\[[^\]]*\])?\s*\{([^{}]*)\}/g, (q, s) => s.trim() ? ` —${s.trim()}→ ` : ' → ')
+      .replace(/\\(?:over|under)(?:set|brace)\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, (q, a, b) => b + sup(a.trim())); if (x === y) break; }
+    return x.replace(/_([A-Za-zА-Яа-я\d])/g, (q, s) => sub(s)).replace(/\^([+\-−]|[A-Za-zА-Яа-я\d])/g, (q, s) => sup(s))
+      .replace(/\\([A-Za-z]+)/g, (q, w) => W[w] || w).replace(/\\([%&#$_{}])/g, '$1').replace(/[{}\\]/g, '').replace(/ {2,}/g, ' ').trim();
+  }
+  return t => t.replace(/\$\$([\s\S]{1,900}?)\$\$/g, (q, x) => math(x)).replace(/\\\[([\s\S]{1,900}?)\\\]/g, (q, x) => math(x)).replace(/\\\(([\s\S]{1,500}?)\\\)/g, (q, x) => math(x)).replace(/\$([^$\n]{1,400})\$/g, (q, x) => math(x))
+    .replace(/^.*\\[A-Za-z]{2,}.*$/gm, l => { const p = /^\s*(?:[*\-]\s+)?/.exec(l)[0]; return p + math(l.slice(p.length)); }).replace(/([A-Za-z)\]])_\{?(\d+)\}?/g, (q, a, d) => a + sub(d));
+})();
 function mdLite(t){
-  t = String(t).replace(/\$([^$\n]{1,80})\$/g, (m, x) => x.replace(/\\cdot/g, '·').replace(/\\times/g, '×').replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '$1/$2').replace(/_\{?(\d+)\}?/g, (q, d) => d.replace(/\d/g, c => '₀₁₂₃₄₅₆₇₈₉'[c])).replace(/\^\{?([0-9+\-]+)\}?/g, (q, d) => d.replace(/[0-9+\-]/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)] || (c === '+' ? '⁺' : '⁻'))).replace(/[{}\\]/g, ''));
-  return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^\s*[\*\-]\s+/gm, '• ').replace(/\n/g, '<br>');
+  return esc(TEX(String(t))).replace(/\u0001/g, '<sub>').replace(/\u0002/g, '</sub>').replace(/\u0003/g, '<sup>').replace(/\u0004/g, '</sup>')
+    .replace(/^#{1,5}\s+(.+)$/gm, '<b>$1</b>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^\s*[\*\-]\s+/gm, '• ').replace(/\n/g, '<br>');
 }
 function openHelper(prefill){
   if (!isPrem()){ toast('Помощники доступны в Premium'); if (!prefill){ navPush(); renderPremium(); } return; }
