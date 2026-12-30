@@ -1186,6 +1186,57 @@ html.isl .review{color:var(--ink)}
 @media (min-width:760px){html.isl .rkrow .shl{width:58px}html.isl .branch .port{width:116px;height:116px}html.isl .branch .port .ob{width:86px}html.isl .tq .lv,html.isl .q-text .lv{justify-content:center}}
 @media (max-width:370px){html.isl .port{width:88px;height:88px}html.isl .port .ob{width:64px}html.isl .level .rkbig{width:50px}}
 @media (prefers-reduced-motion:reduce){html.isl #world *,html.isl .stand .ob,html.isl .lv *,html.isl .win *,html.isl .beat,html.isl .hx0,html.isl .hx1,html.isl .hx2,html.isl .rkup .shl{animation:none!important}html.isl .wsc .lid1:not(.shut){display:none}html.isl .cn{display:none}}
+html.isl #world .sea{position:absolute;left:0;right:0;top:var(--hz);bottom:0;overflow:hidden}
+html.isl #world .sea::after{content:"";position:absolute;inset:30px 0 0;opacity:.42;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='260' fill='none' stroke='%23fff' stroke-width='4.500' stroke-linecap='round'%3E%3Cpath d='M30 40q12-9 24 0t24 0M250 24q12-9 24 0t24 0M140 96q12-9 24 0t24 0M318 122q12-9 24 0t24 0M54 168q12-9 24 0t24 0M224 196q12-9 24 0t24 0M120 238q12-9 24 0t24 0'/%3E%3C/svg%3E")}
+html.isl.mirw{--hz:clamp(204px,25vh,215px)}
+html.isl #world.k-cove{background:linear-gradient(#F98A5B,#FFBE6E 55%,#FFEBB4) top/100% var(--hz) no-repeat}
+html.isl #world.k-night{background:linear-gradient(#0B1030,#27306E 60%,#6B5AA8) top/100% var(--hz) no-repeat}
+html.isl .k-cove .sea{background:linear-gradient(#F2B36E,#4FA9A6 40px,#18768A 46%,#0A3F56)}
+html.isl .k-night .sea{background:linear-gradient(#4A6CB0,#234A82 60px,#173A6C 40%,#081A38)}
+html.isl .k-night .sea::after{opacity:.2}
+html.isl .k-night .bits{position:absolute;left:0;right:0;top:0;height:var(--hz)}
+html.isl .k-night .bits i{top:var(--y);background:#fff;animation-name:twink}
+html.isl .sun{position:absolute;left:50%;top:calc(var(--hz) - 46px);width:92px;height:92px;margin-left:-46px;border-radius:50%;background:#FFF8DE;box-shadow:0 0 0 20px rgba(255,243,196,.5),0 0 90px 40px rgba(255,236,170,.45)}
+html.isl .lun{position:absolute;left:56%;top:calc(var(--hz) - 40px);width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#FFFDF0,#FBE9B4 68%,#E2C27C);box-shadow:0 0 90px 34px rgba(255,235,176,.34)}
+html.isl .gli{position:absolute;top:4px;left:50%;width:220px;height:150px;transform:translateX(-50%)}
+html.isl .k-night .gli{left:calc(56% + 42px);width:150px}
+html.isl .cld{position:absolute;left:0;top:0;width:100%;height:var(--hz)}
+html.isl .hil{position:absolute;left:0;bottom:calc(100% - var(--hz));width:100%;height:calc(var(--hz)*.34)}
+html.isl .gln{display:block;width:100%;overflow:visible}
+html.isl #world .shp2{position:absolute;display:none}
+html.isl .shp2,html.isl .im .gln{animation:bob2 4.4s ease-in-out infinite alternate;transform-origin:50% 90%}
+@keyframes bob2{from{transform:translateY(-3px) rotate(-1.6deg)}to{transform:translateY(4px) rotate(1.8deg)}}
+html.isl .oct,html.isl .clf{display:none}
+html.isl .glo{animation:glow 1.9s ease-in-out infinite alternate}
+html.isl .wav{animation:wav 1.7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 50%}
+@keyframes wav{from{transform:skewY(-5deg)}to{transform:skewY(6deg) scaleX(.95)}}
+html.isl .plm{animation:sway 3.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 60%}
+html.isl .bem{animation:bem 6s ease-in-out infinite alternate;transform-box:view-box;transform-origin:154px 86px;opacity:.45}
+@keyframes bem{from{transform:rotate(-13deg)}to{transform:rotate(15deg)}}
+html.isl .tn{animation:tn 3.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes tn{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+html.isl.mirw .imap{--dt:#fff}
+html.isl.mirw .imap .dt path{stroke:var(--dt)}
+html.isl.mirw .im svg{width:81%;margin:0 auto}
+html.isl.mirw .im.boat svg{width:66%}
+html.isl.mirw .subj-page .hi{margin-top:16px}
+html.isl.mirw .im .lb{border-radius:9px;padding:8px 20px 9px;font-size:1.06rem;text-shadow:0 2px 0 rgba(0,0,0,.35);background:repeating-linear-gradient(178deg,rgba(0,0,0,.14) 0 2px,transparent 2px 9px),linear-gradient(var(--c),var(--d));box-shadow:0 5px 0 rgba(30,14,4,.75),inset 0 0 0 2.5px rgba(255,225,170,.35)}
+html.isl.mirw .im .lb::before,html.isl.mirw .im .lb::after{content:"";position:absolute;top:50%;left:7px;width:7px;height:7px;margin-top:-4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8894A0 60%,#39434C)}
+html.isl.mirw .im .lb::after{left:auto;right:7px}
+html.isl.mirw .im .lb small{font-size:12.5px;font-weight:600}
+html.isl.mirw .sail{background:repeating-linear-gradient(178deg,rgba(90,40,8,.16) 0 2px,transparent 2px 10px),linear-gradient(#FFD56A,#E89A22);color:#3A1A08;border-radius:13px;box-shadow:0 6px 0 #7A3F08,inset 0 0 0 3px rgba(255,248,210,.55)}
+html.isl.mirw[data-mir=cove] .hi,html.isl.mirw[data-mir=cove] .ibrand{color:#4A1420}
+html.isl.mirw[data-mir=cove] .hi{text-shadow:0 2px 0 rgba(255,240,200,.6)}
+html.isl.mirw[data-mir=cove] .author{background:#4A1420}
+html.isl.mirw[data-mir=night] .hi,html.isl.mirw[data-mir=night] .ibrand{color:#fff;text-shadow:0 2px 12px #060a20}
+html.isl.mirw[data-mir=night] .author{background:#D9A33A;color:#2A1408}
+html.isl.mirw[data-mir=night] .imap{--dt:#FFE27A}
+html.isl.mirw[data-mir=night] .im svg{filter:brightness(.95)}
+@media (min-width:760px){html.isl.mirw{--hz:min(36vh,285px)}html.isl.mirw .im svg{width:100%}html.isl .gli{width:380px;height:240px}html.isl .sun{width:190px;height:190px;margin-left:-95px;top:calc(var(--hz) - 95px);box-shadow:0 0 0 34px rgba(255,243,196,.5),0 0 120px 60px rgba(255,236,170,.45)}html.isl .oct{display:block;position:absolute;right:3%;bottom:70px;width:190px}}
+@media (min-width:1000px){html.isl #world .shp2{display:block;left:calc(50% + 212px);top:auto;bottom:calc(100% - var(--hz) - 3px);width:min(150px,calc((var(--hz) - 110px)*1.147))}html.isl .k-night .lun{--l:min(176px,calc(var(--hz) - 84px));left:calc(50% + 287px - var(--l)/2);top:calc(var(--hz) - var(--l) + 8px);width:var(--l);height:var(--l)}html.isl .k-night .gli{left:calc(50% + 287px);width:240px;height:180px}}
+@media (min-width:760px) and (max-height:740px){html.isl.mirw .subj-page .hi{margin-top:8px}html.isl.mirw .imap{margin-top:12px;padding-bottom:50px}html.isl.mirw .sail{margin-top:8px}}
+@media (min-width:1160px){html.isl.mirw .imap{margin-left:-40px;margin-right:-40px}html.isl .clf{display:block;position:absolute;bottom:0;left:0;height:100%;width:auto;margin-left:clamp(-110px,calc((100vw - 1440px)/3),0px)}html.isl .clf.r{left:auto;right:0;margin:0 clamp(-110px,calc((100vw - 1440px)/3),0px) 0 0;transform:scaleX(-1)}}
+@media (prefers-reduced-motion:reduce){html.isl .im svg *,html.isl .scene *,html.isl .im .gln{animation:none!important}}
 </style>
 </head>
 <body>
@@ -2950,8 +3001,9 @@ function renderSubjects(){
     ${S.data && S.data.prem && S.data.prem.open ? '' : `<button class="premban ${isPrem() ? 'on' : ''}" id="premBan"><span class="star">⭐</span><span class="grow"><b>${isPrem() ? 'Premium активен до ' + esc(fmtDay(S.data.prem.until)) : 'Открой всё с Premium'}</b><small>${isPrem() ? 'Все темы, A Level, библиотека и помощники открыты' : 'Все темы химии и биологии, A Level, библиотека, видео и помощники'}</small></span><span class="go">${isPrem() ? 'Продлить' : 'Подробнее →'}</span></button>`}
     <div class="imap"><svg class="dt" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M25 15C62 8 75 18 75 28C75 42 25 36 25 48C25 62 75 54 75 64C75 78 25 72 25 84C40 96 60 92 72 90" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14" vector-effect="non-scaling-stroke"/></svg><svg class="dt w" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M10 40Q20 80 30 66T50 40T70 66T90 40" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14" vector-effect="non-scaling-stroke"/></svg>
       ${isl('sChem', 'chem', 'Химия', cnt('chem'), '#D9363A', '#A02028')}${isl('sBio', 'bio', 'Биология', cnt('bio'), '#0F7A45', '#085230')}${isl('sAL', 'al', 'A Level', cnt('al'), '#6B3BD1', '#43208C')}${isl('sBooks', 'books', 'Библиотека', open ? 'книги' : 'скоро', '#8A4A12', '#5E3008', !open)}${isl('sVideo', 'video', 'Видео', open ? 'уроки и опыты' : 'скоро', '#17324A', '#081B2B', !open)}
-      <div class="im boat">${ISL.svg(230, ISL.boat(195, 150, 2.1)).replace('class="scene"', '')}</div></div>
+      <div class="im boat">${PIR.galleon()}</div></div>
     <button class="btn primary big sail" id="sail">${lastOk ? 'Плыть дальше: ' + esc(last.t) : 'Отправиться в путь'}</button></div>`;
+  world(mapMir());
   if (document.getElementById('sail')) document.getElementById('sail').onclick = () => {
     if (!lastOk) return document.getElementById('sChem').click();
     sfx('tap'); S.subject = last.s; sstore('chem_subj', last.s); S.view = 'topics'; S.section = null; navPush(); renderTopic(last.t); window.scrollTo(0, 0);
@@ -3333,13 +3385,50 @@ const OBJ = {
     <path d="M30 168q10-22 32-14 14-12 34-2 24-12 40 0 28-8 36 18-70 22-142-2z" fill="${gr('k')}"/><path d="M46 162q10-6 18 0M104 160q10-6 20 0" stroke="#fff" stroke-width="4" opacity=".3"/><path d="M150 34v18M141 43h18M40 44v12M34 50h12" stroke="#fff" stroke-width="4"/>`
 };
 const obj = (k, cls) => `<svg class="ob ${cls || ''}" viewBox="0 0 200 200" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${OBJ[k]()}</svg>`;
+/* ================= Пиратская карта: днём бухта, ночью луна ================= */
+Object.assign(GRAD, {mr:'B56A72 7A3442 2E0F1A', st:'F3EEE2 BDB4A6 6E6457', sd:'FFF0C0 F2CB7C B97F3C', cl:'D9A066 A8682F 5A3010', bk:'6B7480 2B333D 0B0F14', sl:'FFFDF4 F4E6C6 C4A472', gd:'FFF7C8 F9C937 A56A05'});
+const PIR = (() => {
+  const g = gr, G = (x, y, k, b, c) => `<g transform="translate(${x} ${y}) scale(${k})"${c ? ` class="${c}"` : ''}>${b}</g>`, bare = o => o.replace(/<ellipse[^>]*opacity="\.25"\/>/, '');
+  const skull = (x, y, k, c = '#FFF8E8', d = '#141A22') => G(x, y, k, `<path d="M-20-6q0-22 20-22t20 22q0 9-7 13v8q0 4-4 4H-9q-4 0-4-4V7q-7-4-7-13z" fill="${c}"/><circle cx="-8" cy="-6" r="5.500" fill="${d}"/><circle cx="8" cy="-6" r="5.500" fill="${d}"/><path d="M0 0l3 6h-6z" fill="${d}"/><path d="M-5 13v5M0 13v5M5 13v5" stroke="${d}" stroke-width="2"/>`);
+  const bones = (x, y, k) => G(x, y, k, `<path d="M-22-12L22 14M22-12L-22 14" stroke="#FFF8E8" stroke-width="6"/><g fill="#FFF8E8">${[[24, -15], [26, -10], [24, 17], [26, 12]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4.500"/><circle cx="-${p[0]}" cy="${p[1]}" r="4.500"/>`).join('')}</g>`);
+  const flag = (x, y, k, h) => G(x, y, k, `<path d="M0 0v-${h}" stroke="#5A3416" stroke-width="5"/><g class="wav"><path d="M2-${h}q16-7 30 0t28-1v32q-14 6-28 0t-30 0z" fill="${g('bk')}"/>${bones(31, 17 - h, .42)}${skull(31, 15 - h, .5)}</g>`);
+  const palm = (x, y, k, f = 1) => `<g transform="translate(${x} ${y}) scale(${k * f} ${k})"><path d="M0 0Q-10-34 6-66" stroke="#4E2C12" stroke-width="13"/><path d="M0 0Q-10-34 6-66" stroke="#A86A34" stroke-width="8"/><path d="M-4-12l7-2M-6-26l8-2M-4-40l8-2" stroke="#5E3616" stroke-width="2.500"/><g class="plm"><path d="M6-66q-38-20-52 12 22-10 52-12zM6-66q42-22 54 12-24-10-54-12z" fill="${g('g')}"/><path d="M6-66q-26-38-54-20 26 0 54 20zM6-66q16-38 48-26-24 4-48 26z" fill="#34AC60"/><path d="M6-66q-30 6-30 34 10-20 30-34zM6-66q28 8 28 34-10-18-28-34z" fill="#1F7E44"/>${ball(2, -62, 5, 'w')}${ball(11, -60, 5, 'w')}</g></g>`;
+  const land = (t = 'sd') => `<path d="M-130 0q6 34 44 44l22 22 30-10 26 18 34-20q56-8 104-54z" fill="${g('cl')}"/><path d="M-90 40l16-8 10 12M-20 50l12-14 14 12M40 46l16-12 12 8" stroke="#3C1D0C" stroke-width="4" opacity=".35"/><ellipse rx="130" ry="36" fill="${g(t)}"/><ellipse cx="-20" cy="-8" rx="78" ry="16" fill="#fff" opacity=".18"/>`;
+  const coins = (x, y, k) => G(x, y, k, `<path d="M-30 10q10-26 30-26t30 26q-30 10-60 0z" fill="${g('gd')}"/>${[[-14, 4], [4, -8], [14, 6], [-4, 8], [-6, -6]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="${g('gd')}" stroke="#A56A05" stroke-width="1.500"/>`).join('')}`);
+  const barrel = (x, y, k) => G(x, y, k, `<path d="M-14-34h28q8 17 0 34h-28q-8-17 0-34z" fill="${g('w')}"/><path d="M-17-24h34M-17-10h34" stroke="#3B4753" stroke-width="4"/><ellipse cy="-34" rx="14" ry="4.500" fill="#D99A5A"/>`);
+  const lamp = (x, y, k) => G(x, y, k, `<circle class="glo" r="26" fill="url(#g_halo)"/><path d="M-6-9h12l3 18H-9z" fill="#FFD76A" stroke="#3A2412" stroke-width="2.500"/><path d="M-7-10h14l-4-6h-6zM0-16v-6" fill="#3A2412" stroke="#3A2412" stroke-width="2.500"/>`);
+  const cannon = (x, y, k, f = 1) => `<g transform="translate(${x} ${y}) scale(${k * f} ${k})"><path d="M-6-20l44-10 4 16-44 12q-10 0-12-8 0-8 8-10z" fill="${g('bk')}"/><ellipse cx="40" cy="-22" rx="5" ry="9" fill="#0B0F14"/><circle cx="2" r="11" fill="${g('w')}" stroke="#3A2412" stroke-width="3"/><circle cx="2" r="3" fill="#3A2412"/></g>`;
+  const isle = {
+    chem: () => land() + `<g transform="translate(0 4)"><path d="M-112 8Q-100-40-78-92-50-148-28-152h56q22 4 50 60 22 52 34 100Q0 30-112 8z" fill="${g('mr')}"/><path d="M28-152q22 4 50 60 22 52 34 100-32 10-66 12 16-90-18-172z" fill="#000" opacity=".2"/><path d="M-58-70q-4-26 20-28 24 0 24 26-2 22-22 22-18-2-22-20zM58-70q4-26-20-28-24 0-24 26 2 22 22 22 18-2 22-20z" fill="#1A070D"/><g class="glo"><ellipse cx="-36" cy="-70" rx="13" ry="14" fill="url(#g_lav)"/><ellipse cx="36" cy="-70" rx="13" ry="14" fill="url(#g_lav)"/></g><path d="M0-52l11 20q-11 7-22 0z" fill="#1A070D"/><path d="M-48-8q0-20 48-20t48 20q0 18-14 24h-68q-14-6-14-24z" fill="#1A070D"/><path class="glo" d="M-30 18q0-26 30-26t30 26l-8 20q-22 14-44 0z" fill="url(#g_lav)"/><path d="M-38-22l4 15 8-17zM-20-26l5 17 8-18zM-1-27l6 18 7-18zM18-26l6 16 6-14zM34-22l3 12 5-10z" fill="#F3E3D2"/><ellipse cy="-151" rx="30" ry="9" fill="url(#g_lav)"/><path d="M-20-150q-2 26-12 34M14-148q4 20 14 26" stroke="#FFB02E" stroke-width="9"/></g><g class="puff" fill="#fff"><circle cx="4" cy="-178" r="15" opacity=".95"/><circle cx="24" cy="-196" r="19" opacity=".9"/><circle cx="50" cy="-214" r="14" opacity=".8"/></g>` + palm(-104, 6, .62) + coins(92, 14, .8),
+    bio: () => land('g') + `<path d="M-92-2q-6-44 34-52 12-34 52-30 46-20 66 20 38 10 34 58-90 26-186 4z" fill="${g('g')}"/><path d="M8 2q-14-60 0-128h22q-8 66 10 128z" fill="${g('w')}"/><path d="M-34-92h108l-8 12h-92z" fill="#7E4520"/><path d="M-22-140h84v48h-84z" fill="${g('w')}"/><path d="M-22-128h84M-22-116h84M-22-104h84" stroke="#5A3010" stroke-width="2.500" opacity=".6"/><path d="M-38-138l56-46 58 46q-56 16-114 0z" fill="${g('o')}"/><path d="M-24-140l42-36M0-136l18-42M38-136l-16-42M62-140l-42-38" stroke="#9C4A0A" stroke-width="3" opacity=".6"/><path d="M6-92v-30q12-12 24 0v30z" fill="#2A1408"/><circle cx="48" cy="-116" r="8" fill="#FFD76A" stroke="#3A2412" stroke-width="3"/><path d="M-26-84v84M-10-84v84M-26-70h16M-26-56h16M-26-42h16M-26-28h16M-26-14h16" stroke="#E2B77A" stroke-width="4"/><circle cx="-60" cy="-58" r="26" fill="${g('g')}"/><circle cx="74" cy="-40" r="26" fill="${g('g')}"/>${ball(-68, -52, 6, 'r')}${ball(-48, -44, 6, 'y')}${ball(80, -34, 6, 'p')}` + G(-14, -196, .9, `<path d="M-4 46l-4 22 10-2 4-20z" fill="${g('g')}"/><path d="M0 0q16 4 16 22 0 20-16 26-14-8-14-26Q-14 2 0 0z" fill="${g('r')}"/><path d="M4 14q12 4 10 24-12-4-14-18z" fill="${g('b')}"/><path d="M-13 12l-10 4 9 6z" fill="#FFCF3A"/><circle cx="-5" cy="11" r="3" fill="#fff"/><circle cx="-5.500" cy="11" r="1.600" fill="#10202A"/>`) + palm(-100, 4, .86) + palm(106, 6, .76, -1) + G(-60, -22, .34, bare(OBJ.turtle())),
+    al: () => { const t = (x, h, w) => `<path d="M${x - w / 2} 4v-${h}h${w}v${h}q-${w / 2} 8-${w} 0z" fill="${g('st')}"/><path d="M${x - w / 2 - 6}-${h}v-18h10v8h${(w - 8) / 3}v-8h${(w - 8) / 3 + 2}v8h${(w - 8) / 3}v-8h10v18z" fill="${g('st')}"/><path d="M${x - w / 2 + 6}-${h - 22}h10M${x + 4}-${h - 34}h9M${x - w / 2 + 8}-${h - 52}h9" stroke="#6E6457" stroke-width="3" opacity=".55"/>`;
+      return land() + `<path d="M-78 6v-62h156v62Q0 22-78 6z" fill="${g('st')}"/>${t(-78, 92, 46)}${t(78, 92, 46)}${t(0, 128, 60)}<path d="M-22 12v-38q22-28 44 0v38q-22 5-44 0z" fill="#2A1408"/><path d="M-12 12v-46M0 14v-52M12 12v-46M-22-8h44" stroke="#8A6A48" stroke-width="4"/><path d="M-92-66h28v34l-14-9-14 9zM64-66h28v34l-14-9-14 9zM-18-104h36v44l-18-11-18 11z" fill="${g('v')}"/>` + skull(0, -86, .52) + flag(0, -144, 1.05, 62) + cannon(-64, -92, .72) + cannon(64, -92, .72, -1) + barrel(-112, 18, .7) + cannon(96, 26, .8) + lamp(-34, -30, .6) + lamp(34, -30, .6); },
+    books: () => land() + `<path class="bem" d="M4-150L176-196V-108z" fill="url(#g_beam)"/>${[[-66, -2, 132, 26, 'r'], [-56, -28, 118, 24, 'b'], [-62, -52, 122, 24, 'g']].map(b => `<path d="M${b[0]} ${b[1]}h${b[2]}v${b[3] - 4}h-${b[2]}q-12-${(b[3] - 4) / 2} 0-${b[3] - 4}z" fill="${g(b[4])}"/><path d="M${b[0] + 6} ${b[1] + 5}h${b[2] - 6}v${b[3] - 14}h-${b[2] - 6}q-6-${(b[3] - 14) / 2} 0-${b[3] - 14}z" fill="#FFF3D6"/>`).join('')}<path d="M-26-52l8-84h34l8 84z" fill="${g('sl')}"/><path d="M-23-80l3-24h38l3 24zM-26-56l1-10h48l1 10z" fill="${g('r')}"/><path d="M-22-136h42v-24h-42z" fill="#FFE27A" stroke="#3A2412" stroke-width="3"/><path d="M-1-136v-24" stroke="#3A2412" stroke-width="3"/><path d="M-28-160L-1-186l27 26z" fill="${g('r')}"/><path d="M-28-134h54" stroke="#3A2412" stroke-width="6"/><circle class="glo" cx="-1" cy="-148" r="34" fill="url(#g_halo)"/>` + palm(98, 8, .7, -1) + G(-128, -44, .42, bare(OBJ.chest())),
+    video: () => land() + `<g transform="rotate(-7)"><path d="M-104-26q14 44 62 44h86q34-2 44-44l-26 6H-70z" fill="url(#g_hull)"/><path d="M-84-10H70M-74 4H58" stroke="#2C1408" stroke-width="3" opacity=".6"/><path d="M-30-14l12 26 16-18 10 20 14-24z" fill="#1A0D06"/><path d="M-104-26l-20-26 34 14z" fill="#7E4520"/><path d="M-10-18V-190" stroke="#4E2C12" stroke-width="13"/><path d="M-12-20V-188" stroke="#A86A34" stroke-width="6"/><path d="M-78-166H66M-74-60H60" stroke="#6B3D1A" stroke-width="8"/><path d="M-74-162q68 14 136 0 12 48-4 98-64 12-128 0-16-50-4-98z" fill="url(#g_sail)"/><circle cx="-6" cy="-110" r="28" fill="${g('r')}"/><path d="M-14-124l24 14-24 14z" fill="#fff"/></g>` + flag(-32, -184, .8, 40) + barrel(92, 20, .82) + barrel(112, 26, .6) + palm(-112, 8, .6) + coins(48, 24, .7)
+  };
+  const sq = (x, y, w, h) => `<path d="M${x} ${y}q${w / 2} 10 ${w} 0q16 ${h / 2} 2 ${h}q-${w / 2} 10-${w + 4} 0q14-${h / 2} 2-${h}z" fill="url(#g_bsail)"/><path d="M${x - 6} ${y}h${w + 12}" stroke="#6B3D1A" stroke-width="6"/>`;
+  const gal = () => `<path d="M-60-40V-214M20-40V-250M96-40V-206" stroke="#5A3416" stroke-width="9"/><path d="M130-60l58-46" stroke="#5A3416" stroke-width="8"/><path d="M96-190l84 86M20-240L-120-70" stroke="#E2C79A" stroke-width="2" opacity=".6"/><path d="M104-176q50 20 72 68-40-4-72 4z" fill="url(#g_bsail)"/>${sq(-98, -196, 70, 54)}${sq(-104, -132, 82, 60)}${sq(-22, -232, 82, 60)}${sq(-30, -160, 98, 84)}${sq(62, -190, 68, 52)}${sq(58, -128, 78, 56)}${bones(20, -122, .8)}${skull(20, -126, .95)}<path d="M-150-84h62l6 36H120l22-26q-6 62-36 92H-96q-44-20-54-102z" fill="url(#g_hull)"/><path d="M-146-62h62M-140-40l256-4M-128-14h240M-112 6h210" stroke="#2C1408" stroke-width="3" opacity=".55"/><path d="M-150-84h62v9h-62zM-86-50H122v8H-86z" fill="${g('gd')}"/>${[-60, -26, 8, 42, 76].map(x => `<rect x="${x - 9}" y="-34" width="18" height="16" rx="3" fill="#160A04" stroke="#D99A14" stroke-width="2.500"/><path d="M${x} -26h12" stroke="#5B6C78" stroke-width="7"/>`).join('')}<path d="M-138-70h12v12h-12zM-114-70h12v12h-12z" fill="#FFD76A"/>${lamp(-152, -100, .8)}${flag(20, -250, .62, 30)}`;
+  const galleon = () => `<svg class="gln" viewBox="-190 -300 390 340" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${gal()}</svg>`;
+  const octo = () => { const t = (d, w, i) => `<g class="tn" style="animation-delay:-${i * 1.3}s"><path d="${d}" stroke="#241A5C" stroke-width="${w + 5}"/><path d="${d}" stroke="#5B4AA8" stroke-width="${w}"/><path d="${d}" stroke="#F2B9D8" stroke-width="${w * .3}" stroke-dasharray="1 ${w * .62}" transform="translate(${w * .2} 1)"/></g>`;
+    return `<svg class="oct" viewBox="-130 -96 260 160" fill="none" stroke-linecap="round" stroke-linejoin="round">${t('M-90 60Q-120-10-80-50-50-80-34-54-26-34-46-30', 20, 0)}${t('M90 60Q130 0 96-52 72-86 50-62 40-42 58-34', 20, 1)}${t('M-40 64Q-58 20-32-6', 22, 2)}${t('M46 64Q64 24 38-4', 22, 3)}<path d="M-44 66Q-58-8 0-18 58-8 44 66z" fill="${g('v')}"/><ellipse cx="-17" cy="22" rx="12" ry="14" fill="#FFE27A"/><ellipse cx="17" cy="22" rx="12" ry="14" fill="#FFE27A"/><path d="M-17 11v22M17 11v22" stroke="#14060F" stroke-width="7"/><path d="M-32 4l22 8M32 4l-22 8" stroke="#2A0E38" stroke-width="6"/></svg>`; };
+  const cliff = c => `<svg class="clf ${c}" viewBox="0 0 330 810" preserveAspectRatio="xMinYMax meet" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0H150q-70 81-60 162t-10 162q80 97 20 211T190 810H0z" fill="url(#g_rock)"/><path d="M60 97l44 26M30 292l58 14M50 502l64-10M30 648l80 14" stroke="#1E0C14" stroke-width="6" opacity=".45"/><path d="M96 118q30 6 46 34" stroke="#3A1A10" stroke-width="5"/>${lamp(142, 184, 1.4)}${G(82, 262, 2.7, `<path d="M-20-6q0-22 20-22t20 22q0 9-7 13v8q0 4-4 4H-9q-4 0-4-4V7q-7-4-7-13z" fill="#7A413C"/><path d="M-17-10q2-15 17-15" stroke="#C98A70" stroke-width="2.500"/><circle cx="-8" cy="-6" r="6" fill="#1E0A10"/><circle cx="8" cy="-6" r="6" fill="#1E0A10"/><g class="glo"><circle cx="-8" cy="-5" r="3" fill="url(#g_lav)"/><circle cx="8" cy="-5" r="3" fill="url(#g_lav)"/></g><path d="M0 0l3 6h-6z" fill="#1E0A10"/><path d="M-6 12v7M0 12v7M6 12v7" stroke="#1E0A10" stroke-width="2.400"/>`)}${palm(120, 740, 2.1)}${cannon(150, 714, 1.5)}${coins(236, 726, 1.3)}</svg>`;
+  const glint = (c, n) => `<svg class="gli" viewBox="-150 0 300 190" preserveAspectRatio="xMidYMin meet" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round">${[.62, .95, .7, 1, .55, .8, .5, .66, .42, .56, .34, .42].slice(0, n).map((w, i) => `<path d="M${-140 * w * (1 - i * .04)} ${8 + i * 14}h${280 * w * (1 - i * .04)}" opacity="${(.85 - i * .065).toFixed(2)}"/>`).join('')}</svg>`;
+  const defs = `<radialGradient id="g_lav"><stop stop-color="#FFF3B0"/><stop offset=".4" stop-color="#FFB02E"/><stop offset="1" stop-color="#E2451A"/></radialGradient><radialGradient id="g_halo"><stop stop-color="#FFE48A" stop-opacity=".8"/><stop offset="1" stop-color="#FFE48A" stop-opacity="0"/></radialGradient><linearGradient id="g_beam"><stop stop-color="#FFF6C2" stop-opacity=".75"/><stop offset="1" stop-color="#FFF6C2" stop-opacity="0"/></linearGradient><linearGradient id="g_hull" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#B8743A"/><stop offset=".5" stop-color="#7E4520"/><stop offset="1" stop-color="#3C1D0C"/></linearGradient><linearGradient id="g_sail" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#FFFBEF"/><stop offset=".6" stop-color="#F0DDB4"/><stop offset="1" stop-color="#C9A873"/></linearGradient><linearGradient id="g_bsail" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#565F6E"/><stop offset=".6" stop-color="#2A313C"/><stop offset="1" stop-color="#10141B"/></linearGradient><linearGradient id="g_rock"><stop stop-color="#2A1018"/><stop offset=".6" stop-color="#5E2C30"/><stop offset="1" stop-color="#A65A44"/></linearGradient>`;
+  const icon = k => `<svg viewBox="-150 -236 300 316" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${isle[k]()}</svg>`;
+  return {isle, icon, gal, galleon, octo, cliff, glint, defs};
+})();
+/* Ночь наступает по часам устройства: восход и закат по месяцам (Ташкент). Посмотреть вручную: ?tema=noch или ?tema=den */
+const SUN_UP = [7.8, 7.3, 6.6, 5.8, 5.1, 4.8, 5, 5.5, 6, 6.5, 7.1, 7.6], SUN_DOWN = [17.3, 17.9, 18.4, 18.9, 19.4, 19.9, 19.9, 19.4, 18.6, 17.8, 17.2, 17];
+const TEMA = (/[?&]tema=(noch|den)/.exec(location.search) || [])[1];
+function isNight(d){ d = d || new Date(); if (TEMA) return TEMA === 'noch'; const h = d.getHours() + d.getMinutes() / 60, m = d.getMonth(); return h < SUN_UP[m] || h >= SUN_DOWN[m]; }
+const mapMir = () => MIR[isNight() ? 'night' : 'cove'];
 /* Мягкий объём для плоских рисунков островов: каждому цвету свой градиент */
 const VOL = {};
 function volDefs(){
   let s = document.getElementById('gdefs'); if (s) return s;
   s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.id = 'gdefs'; s.setAttribute('width', 0); s.setAttribute('height', 0); s.setAttribute('aria-hidden', 'true'); s.style.position = 'absolute';
   s.innerHTML = '<defs>' + Object.entries(GRAD).map(([k, v]) => { const c = v.split(' '); return `<radialGradient id="g_${k}" cx=".36" cy=".26" r=".85"><stop stop-color="#${c[0]}"/><stop offset=".42" stop-color="#${c[1]}"/><stop offset="1" stop-color="#${c[2]}"/></radialGradient>`; }).join('')
-    + '<linearGradient id="g_sh"><stop stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient></defs><defs id="gvol"></defs>';
+    + '<linearGradient id="g_sh"><stop stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>' + PIR.defs + '</defs><defs id="gvol"></defs>';
   document.body.appendChild(s); return s;
 }
 const mixC = (c, t, k) => '#' + [0, 2, 4].map(i => { const a = parseInt(c.substr(i, 2), 16); return Math.round(a + (t - a) * k).toString(16).padStart(2, '0'); }).join('');
@@ -3354,12 +3443,15 @@ function vol(h){
 const MIR = {
   'общая химия': ['chem', '#2B0E26', '#6B1B33', '#A8322B', '#FFB02E', 'flask'], 'неорганическая химия': ['chem', '#2B1309', '#6A2F0F', '#9C4A15', '#FFD05C', 'chest'], 'органическая химия': ['chem', '#1D0B38', '#4B1A73', '#8A2A86', '#FF8FD8', 'coral'],
   'ботаника': ['bio', '#062A20', '#0D4A34', '#1A6B46', '#E9FF8A', 'leaf'], 'зоология': ['bio', '#16260A', '#37501A', '#566A1C', '#FFE27A', 'turtle'], 'анатомия человека': ['bio', '#2A0A1E', '#651538', '#A02A50', '#FFC0A8', 'heart'], 'общая биология': ['bio', '#04252B', '#0A4A52', '#0F7076', '#9CFFE6', 'dna'],
-  chem: ['chem', '#2B0E26', '#6B1B33', '#A8322B', '#FFB02E', 'flask'], bio: ['bio', '#062A20', '#0D4A34', '#1A6B46', '#E9FF8A', 'cell'], al_chem: ['al', '#0D0F36', '#262169', '#4A3BAA', '#FFE9A8', 'crystal'], al_bio: ['al', '#081D38', '#123F70', '#1D6696', '#BFF3FF', 'cell']
+  chem: ['chem', '#2B0E26', '#6B1B33', '#A8322B', '#FFB02E', 'flask'], bio: ['bio', '#062A20', '#0D4A34', '#1A6B46', '#E9FF8A', 'cell'], al_chem: ['al', '#0D0F36', '#262169', '#4A3BAA', '#FFE9A8', 'crystal'], al_bio: ['al', '#081D38', '#123F70', '#1D6696', '#BFF3FF', 'cell'],
+  cove: ['cove', '#2A0F16', '#18768A', '#0A3F56', '#FFC65C', '', '#F98A5B'], night: ['night', '#0A0F24', '#173A6C', '#081A38', '#FFE27A', '', '#0B1030']
 };
 const CALM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), LITE = CALM || (navigator.deviceMemory || 4) <= 2;
 const mirOf = sec => MIR[lc(sec)] || MIR[subjOfSection(sec)];
 function mirOfGame(g){ const t = S.data && (S.data.topics || []).find(x => lc(x.title) === lc(g.topic)); return t ? mirOf(t.section) : S.section ? mirOf(S.section) : MIR[S.subject] || MIR.chem; }
 const MIR_ART = {
+  cove: () => `<svg class="cld" viewBox="0 0 1440 290" preserveAspectRatio="xMidYMid slice" fill="none"><g fill="#FFE3B8" opacity=".75"><path d="M150 96a90 16 0 0 0 180 0 90 16 0 0 0-60-15 36 20 0 0 0-66-6 40 18 0 0 0-54 21zM900 66a100 18 0 0 0 200 0 100 18 0 0 0-62-17 40 24 0 0 0-74-8 44 20 0 0 0-64 25zM560 150a70 12 0 0 0 140 0 70 12 0 0 0-140 0z"/></g><path d="M288 122q8-9 14 0 6-9 14 0M346 164q8-9 14 0 6-9 14 0M250 186q8-9 14 0 6-9 14 0" stroke="#5E2C30" stroke-width="3" stroke-linecap="round"/></svg><div class="sun"></div><div class="shp2">${PIR.galleon()}</div><div class="sea">${PIR.glint('#FFF1BE', 12)}</div>${PIR.cliff('')}${PIR.cliff('r')}`,
+  night: () => `<div class="lun"></div><svg class="hil" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 100L115 42l100 38L345 0l172 100zM1440 100L1340 34l-115 40-100-38-130 64z" fill="#141A44"/></svg><div class="shp2">${PIR.galleon()}</div><div class="sea">${PIR.glint('#FFE9A8', 12)}</div>${PIR.octo()}`,
   chem: () => `<svg class="ms" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 400l130-120 90 70 120-150 140 170 60-40v190H0zM1200 380l-150-140-90 90-110-120-150 170v140h400z" fill="#000" opacity=".2"/>
     <ellipse class="glow" cx="600" cy="140" rx="230" ry="150" fill="url(#g_lava)"/><path d="M330 520l190-350q20-16 40 2 40 14 80-2 20-18 40 0l200 350z" fill="#1A0812" opacity=".82"/><path d="M640 170q20-18 40 0l200 350H700z" fill="#000" opacity=".3"/>
     <g fill="#FF8A2B"><path d="M520 172h160q-2 40 14 70 22 34 14 74-6 26-16 0-2-34-20-58-12 60 0 116 4 34-10 34t-12-34q2-60-14-112-14 24-12 66 0 26-10 26t-12-28q2-40-4-70-26 40-34 96-6 30-16 26t-4-34q8-60 32-96 10-34 4-76z"/></g><path d="M546 174q0 40-14 72M650 176q4 40 20 66" stroke="#FFE08A" stroke-width="7" opacity=".85"/><ellipse cx="600" cy="172" rx="82" ry="17" fill="#FFB02E"/><ellipse cx="600" cy="174" rx="58" ry="9" fill="#FFF6D0" opacity=".9"/>
@@ -3375,8 +3467,8 @@ const MIR_ART = {
 const W = {want: null, cur: null};
 function mirBits(k){
   if (LITE) return '';
-  const R = (a, b) => (a + Math.random() * (b - a)).toFixed(1), n = {chem: 12, bio: 12, al: 26}[k];
-  return Array.from({length: n}, () => `<i style="left:${R(1, 98)}%;--s:${k === 'al' ? R(2, 4.5) : k === 'bio' ? R(5, 9) : R(4, 9)}px;--t:${R(5, 13)}s;--d:-${R(0, 13)}s;--x:${R(-60, 60)}px;--y:${R(4, k === 'al' ? 62 : 86)}%"></i>`).join('');
+  const R = (a, b) => (a + Math.random() * (b - a)).toFixed(1), n = {chem: 12, bio: 12, al: 26, night: 34}[k] || 0;
+  return Array.from({length: n}, () => `<i style="left:${R(1, 98)}%;--s:${k === 'al' || k === 'night' ? R(1.5, 4) : k === 'bio' ? R(5, 9) : R(4, 9)}px;--t:${R(5, 13)}s;--d:-${R(0, 13)}s;--x:${R(-60, 60)}px;--y:${R(4, k === 'al' ? 62 : k === 'night' ? 80 : 86)}%"></i>`).join('');
 }
 /* Экран просит мир через world(); если новый экран ничего не попросил — снова море */
 function world(m){ W.want = m; }
@@ -3385,14 +3477,15 @@ function worldApply(){
   const m = W.want; W.want = null; const key = m ? m.slice(0, 5).join() : null, el = document.documentElement;
   if (key === W.cur) return; W.cur = key;
   let w = document.getElementById('world'); el.classList.toggle('mirw', !!m);
-  const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = m ? m[1] : '#A9E8F2';
+  const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = m ? m[6] || m[1] : '#A9E8F2';
+  if (m) el.dataset.mir = m[0]; else delete el.dataset.mir;
   ['--w1', '--w2', '--w3', '--wa'].forEach((v, i) => m ? el.style.setProperty(v, m[i + 1]) : el.style.removeProperty(v));
   if (!m){ if (w) w.remove(); return; }
   if (!w){ w = document.createElement('div'); w.id = 'world'; w.setAttribute('aria-hidden', 'true'); document.body.prepend(w); }
   w.className = 'k-' + m[0];
   w.innerHTML = `<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="g_lava"><stop stop-color="#FF9A3C" stop-opacity=".8"/><stop offset="1" stop-color="#FF9A3C" stop-opacity="0"/></radialGradient></defs></svg>${MIR_ART[m[0]]()}<div class="bits">${mirBits(m[0])}</div>`;
 }
-if (window.MODE !== 'teacher') new MutationObserver(worldApply).observe(app, {childList: true});
+if (window.MODE !== 'teacher') { volDefs(); new MutationObserver(worldApply).observe(app, {childList: true}); setInterval(() => { if (document.querySelector('.imap')){ world(mapMir()); worldApply(); } }, 60000); }
 /* ---------- Прилив: вода поднимается вместе со временем, в конце шторм ---------- */
 const TIDE = {
   start(limit){
@@ -3507,14 +3600,13 @@ const ISL = (() => {
   const palm = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})">${A.palm}</g>`, chest = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})">${A.chest}</g>`;
   const wave = (x, y) => `<path d="M${x} ${y}q12-9 24 0t24 0" style="stroke:var(--wv,#7FDDEB)" stroke-width="5"/>`;
   const svg = (h, b, cls) => `<svg class="${cls || 'scene'}" viewBox="0 0 390 ${h}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${vol(b)}</svg>`;
-  const KIND = {chem: ['sand', A.volc], bio: ['grass', A.jung], al: ['ice', A.cast], books: ['beach', A.light], video: ['sand', A.kino]};
-  const icon = k => `<svg viewBox="-122 -128 244 216" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${vol(isle(0, 14, 1, KIND[k][0], KIND[k][1]))}</svg>`;
-  const scene = (k, h, dry) => svg(h || 176, wave(22, 120) + wave(326, 96) + isle(195, (h || 176) - 62, .92, KIND[k][0], KIND[k][1]) + (dry ? '' : boat(58, (h || 176) - 40, .72)));
+  const icon = k => PIR.icon(k);
+  const scene = (k, h, dry) => svg(h || 176, wave(22, 120) + wave(326, 96) + `<g transform="translate(195 ${(h || 176) - 40}) scale(${(h || 176) / 330})"><ellipse cy="52" rx="140" ry="24" style="fill:var(--sd,#0B7E9C)" opacity=".4"/>${PIR.isle[k]()}</g>` + (dry ? '' : boat(58, (h || 176) - 40, .72)));
   const treasure = () => svg(166, wave(18, 110) + wave(328, 104) + isle(195, 106, .92, 'sand', palm(-68, 4, 1) + palm(68, 6, .85) + chest(0, -14, 1.15)));
-  const ships = () => svg(150, wave(171, 128) + boat(98, 104, 1.5, '#6B3BD1') + `<g transform="translate(292 104) scale(-1 1)">${boat(0, 0, 1.5, '#FFD447')}</g><path d="M180 52l30 30M210 52l-30 30" stroke="#0B4A5E" stroke-width="9"/>`);
+  const ships = () => svg(150, wave(171, 138) + `<g transform="translate(88 132) scale(.42)">${PIR.gal()}</g><g transform="translate(302 132) scale(-.42 .42)">${PIR.gal()}</g><path d="M180 52l30 30M210 52l-30 30" stroke="#0B4A5E" stroke-width="9"/>`);
   const topic = () => svg(132, wave(20, 88) + wave(330, 66) + isle(150, 76, .72, 'grass', palm(-42, 4, 1) + chest(34, 2, .8)) + boat(300, 92, .88));
   const bottle = () => svg(116, '<g transform="translate(196 50) rotate(-9) scale(.86)"><ellipse cy="56" rx="112" ry="14" style="fill:var(--sd,#0B7E9C)" opacity=".35"/><path d="M-96-34H44q14 0 22 14l34 6v28l-34 6q-8 14-22 14H-96q-16 0-16-18v-32q0-18 16-18z" fill="#D7F5EE" stroke="#fff" stroke-width="5"/><path d="M-78-18h104q12 18 0 36H-78q-12-18 0-36z" fill="#FFF1C9"/><path d="M-62-6h72M-62 6h50" stroke="#B98A4A" stroke-width="5"/><rect x="98" y="-12" width="24" height="24" rx="5" fill="#A5602B"/></g>' + wave(20, 84) + wave(326, 92));
-  const login = () => svg(188, isle(274, 116, .78, 'grass', A.jung) + boat(96, 128, 1.2) + wave(20, 170) + wave(180, 80));
+  const login = () => svg(188, `<g transform="translate(276 140) scale(.52)">${PIR.isle.bio()}</g><g transform="translate(98 150) scale(.42)">${PIR.gal()}</g>` + wave(20, 170) + wave(180, 80));
   const podium = n => svg(178, wave(20, 150) + [[195, 60, .58], [80, 92, .48], [310, 106, .44]].slice(0, n).map(([x, y, k]) => isle(x, y, k, 'sand', `<g transform="scale(1.5)">${A.flag}</g>`)).join(''));
   const islet = st => `<svg class="is" viewBox="-56 -56 112 92" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${vol(`<ellipse cy="14" rx="52" ry="14" style="fill:var(--sd,#0B7E9C)" opacity=".4"/><path d="M-46 0q6 24 46 24t46-24z" fill="${st === 'new' ? '#7F9AA6' : '#C98246'}"/><ellipse rx="46" ry="16" fill="${st === 'new' ? '#D5E3E8' : '#FFD98A'}"/>${st === 'full' ? `<g transform="translate(-6 0)">${A.flag}</g>` : st === 'part' ? palm(0, 4, .72) : ''}${st === 'cur' ? boat(0, -4, .66) : ''}`)}</svg>`;
   const stand = k => `<div class="stand">${obj(k)}</div>`;
