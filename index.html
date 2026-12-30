@@ -1237,6 +1237,73 @@ html.isl.mirw[data-mir=night] .im svg{filter:brightness(.95)}
 @media (min-width:760px) and (max-height:740px){html.isl.mirw .subj-page .hi{margin-top:8px}html.isl.mirw .imap{margin-top:12px;padding-bottom:50px}html.isl.mirw .sail{margin-top:8px}}
 @media (min-width:1160px){html.isl.mirw .imap{margin-left:-40px;margin-right:-40px}html.isl .clf{display:block;position:absolute;bottom:0;left:0;height:100%;width:auto;margin-left:clamp(-110px,calc((100vw - 1440px)/3),0px)}html.isl .clf.r{left:auto;right:0;margin:0 clamp(-110px,calc((100vw - 1440px)/3),0px) 0 0;transform:scaleX(-1)}}
 @media (prefers-reduced-motion:reduce){html.isl .im svg *,html.isl .scene *,html.isl .im .gln{animation:none!important}}
+/* Шахматы */
+.chs{--q:min(calc((100vw - 34px)/8),calc((100dvh - 250px)/8),78px);color:#3A1A08;font:16px/1.45 var(--f-body)}
+.chs button,#xcall button{font:inherit;color:inherit;cursor:pointer}
+.chs h2,.chs h3{font-family:var(--f-display)}
+html.isl .chs .hi{text-align:center;margin-bottom:14px}
+@media (max-width:759px){html.isl .imap{padding-bottom:58px}}
+@media (min-width:760px) and (max-width:999px){html.isl .imap{grid-template-columns:repeat(3,1fr);row-gap:52px}html.isl .imap>.dt.w{display:none}}
+@media (min-width:1000px){html.isl.mirw .imap{grid-template-columns:repeat(6,1fr);margin-top:calc(34px + clamp(0px,(100vh - 600px)*.5,140px))}html.isl.mirw .im .lb{padding:8px 16px 9px}}
+.xpc,.xfc{display:block;width:100%;height:100%;overflow:visible}
+.xhero{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px}.xhero span{width:min(29vw,128px);animation:xbo 3.4s ease-in-out infinite alternate}.xhero span+svg+span{animation-delay:-1.7s}.xhero>svg{width:52px}
+@keyframes xbo{from{transform:translateY(4px) rotate(-3deg)}to{transform:translateY(-5px) rotate(3deg)}}
+.xme{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.xme div,.xpan,.xsay{background:#FFF6E2;border-radius:18px;box-shadow:0 4px 0 rgba(60,20,8,.42)}.xme div{padding:10px 4px;text-align:center}.xme b{display:block;font:800 1.25rem/1.2 var(--f-display)}.xme span{font-size:12.5px;color:#7A4A28;line-height:1.15;display:block}
+.xtl{display:grid;grid-template-columns:1fr 1fr;gap:12px}.xtl button{border:0;border-radius:20px;background:#FFF6E2;box-shadow:0 5px 0 rgba(60,20,8,.42);padding:14px 10px 16px;text-align:center;line-height:1.25}.xtl b{display:block;font:800 1.1rem/1.15 var(--f-display);margin:10px 0 4px}.xtl small{color:#7A4A28;font-size:13px}.xar{display:flex;justify-content:center;gap:2px}.xar .xfc{width:62px;height:62px}.xar .xmo{width:58px;height:58px;font-size:20px}
+.xrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.xbtn{border:0;border-radius:13px;background:#FFF6E2;min-height:46px;padding:9px 17px;font-weight:700;box-shadow:0 4px 0 rgba(60,20,8,.42);display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#3A1A08;line-height:1.2}
+.xbtn:active{transform:translateY(3px);box-shadow:none}.xbtn:disabled{background:#D9CDB4;color:#8A7458;box-shadow:none}
+.xbox .xbtn{background:#F3DDAE}.xbtn.xg,.xbox .xbtn.xg{background:repeating-linear-gradient(178deg,rgba(90,40,8,.14) 0 2px,transparent 2px 10px),linear-gradient(#FFD56A,#E89A22);box-shadow:0 5px 0 #7A3F08;font-weight:800}.xbtn.xg2{background:#1F7A54;color:#fff;box-shadow:0 5px 0 #0B4A31}.xbtn.xw{width:100%;min-height:54px;margin-bottom:14px;font-size:1.05rem}
+.xnote{background:rgba(58,22,10,.8);color:#FFF1D8;border-radius:14px;padding:10px 14px;margin:14px 0 0;font-size:14.5px;text-align:center}
+.xbots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.xbots button{border:0;border-radius:20px;background:#FFF6E2;box-shadow:0 5px 0 rgba(60,20,8,.42);padding:12px 8px 11px;display:grid;justify-items:center;gap:3px}.xbots .xfc{width:92px;height:92px}.xbots b{font:800 1rem/1.15 var(--f-display);margin-top:5px}.xbots em{font:800 1.05rem/1 var(--f-display);color:#B0392B}
+.xst{display:inline-flex;gap:3px}.xst svg{width:21px;height:21px;fill:#E2CFA4}.xst .xo{fill:#F2A81D}.xend .xst svg{width:42px;height:42px}
+.xl{display:block;text-align:left;margin:10px 0 6px}
+.xseg{display:flex;gap:4px;background:#5A2A14;border-radius:14px;padding:4px}.xseg button{flex:1 1 0;border:0;border-radius:11px;background:none;color:#FFE9C8;min-height:44px;padding:6px 8px;font-weight:700;font-size:15px;line-height:1.15}.xseg .xo{background:#FFD56A;color:#3A1A08}
+.xpan{padding:14px 16px;margin-bottom:12px}.xpan .xbtn{margin:14px 0 4px}.xmy{display:flex;align-items:baseline;gap:8px}.xmy b{font:900 1.7rem/1 var(--f-display)}
+.xmo{flex:none;position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:hsl(var(--h) 48% 38%);color:#fff;font:800 16px/1 var(--f-body);font-style:normal}.xmo u{position:absolute;right:0;bottom:0;width:13px;height:13px;border-radius:50%;background:#2FD06C;border:2.5px solid #FFF6E2}
+.xpl{display:grid;gap:8px;margin-top:12px}.xpl>div{display:flex;align-items:center;gap:11px;background:#FFF6E2;border-radius:16px;padding:9px 12px;box-shadow:0 3px 0 rgba(60,20,8,.35)}.xpl span{flex:1;min-width:0}.xpl b{display:block;line-height:1.2}.xpl small{color:#7A4A28;font-size:13px;line-height:1.25;display:block}.xpl small u{white-space:nowrap;text-decoration:none;color:#0B6B3A;font-weight:700}.xpl .xbtn{background:#FFD56A;box-shadow:0 3px 0 #A9660F;min-height:44px;padding:8px 14px}.xpl em{font:800 1.15rem/1 var(--f-display)}.xpl .xn{font:800 1rem/1 var(--f-display);min-width:20px;text-align:center}.xpl .xo{background:#FFE39A}
+.xgm{max-width:1080px;margin:0 auto;padding:10px 8px 26px;display:grid;gap:12px}
+.xmain{width:calc(var(--q)*8 + 18px);margin:0 auto;display:grid;gap:7px;grid-template-columns:minmax(0,1fr)}
+.xwd{padding:9px;border-radius:14px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 2px,transparent 2px 44px),linear-gradient(#A8652E,#5E3214);box-shadow:0 10px 26px rgba(20,8,2,.5),inset 0 0 0 2px rgba(255,214,150,.35)}
+.xbd{display:grid;grid-template-columns:repeat(8,var(--q));border-radius:6px;overflow:hidden}
+.xq{position:relative;width:var(--q);height:var(--q);border:0;padding:0;background:#E8C48A;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.xq.xd{background:#A06A36}.xq span{position:absolute;inset:3%;display:block}
+.xr,.xf{position:absolute;font:700 10px/1 var(--f-body);opacity:.62;z-index:1}.xr{left:3px;top:3px}.xf{right:3px;bottom:2px}.xq.xd>i{color:#FFE9C8}
+.xq.xt{box-shadow:inset 0 0 0 99px rgba(255,220,70,.36)}.xq.xs{box-shadow:inset 0 0 0 99px rgba(255,212,71,.75)}.xq.xh{box-shadow:inset 0 0 0 4px #17A567,inset 0 0 0 99px rgba(60,220,140,.45)}.xq.xk{animation:xck .7s ease-in-out infinite alternate}
+@keyframes xck{from{box-shadow:inset 0 0 0 99px rgba(230,40,50,.35)}to{box-shadow:inset 0 0 0 99px rgba(230,40,50,.85)}}
+.xq.xm::after{content:"";position:absolute;left:50%;top:50%;width:32%;height:32%;margin:-16%;border-radius:50%;background:#0F8FA8;box-shadow:0 0 0 3px rgba(255,255,255,.75)}
+.xq.xc::after{content:"";position:absolute;inset:1px;border-radius:50%;border:4px solid #E02A3A;box-shadow:inset 0 0 0 2px #fff;z-index:3}.xq.xc::before{content:"?";position:absolute;right:0;top:0;width:18px;height:18px;border-radius:50%;background:#E02A3A;color:#fff;font:900 12px/18px var(--f-body);z-index:4}
+.xbm{position:absolute;inset:0;z-index:6;pointer-events:none}.xbm i{position:absolute;left:44%;top:44%;width:12%;height:12%;border-radius:50%;animation:xbm .65s ease-out forwards}
+@keyframes xbm{from{transform:rotate(var(--a)) translateX(0)}to{transform:rotate(var(--a)) translateX(calc(var(--q)*.95)) scale(.3);opacity:0}}
+.xsd{display:flex;align-items:center;gap:9px;background:rgba(58,22,10,.84);color:#FFF1D8;border-radius:14px;padding:5px 10px 5px 6px;min-height:50px;border:2px solid transparent}.xsd.xn1{border-color:#FFD447;background:#4A1C0C}.xsd>div{flex:1;min-width:0}.xsd b{font-size:14.5px;line-height:1.15;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.xsd b small{color:#FFD447;font-size:13px}
+.xav{width:38px;height:38px;flex:none}.xav .xmo{width:38px;height:38px;font-size:14px}
+.xcw{display:flex;flex-wrap:wrap;align-items:center;min-height:19px;margin-top:2px}.xcw .xpc{width:19px;height:19px;margin-right:-3px}.xcw small{opacity:.75;font-size:12.5px}.xcw em{font:700 13px/1 var(--f-body);margin-left:8px;color:#FFD447}
+.xck{flex:none;font:800 1.2rem/1 var(--f-body);font-variant-numeric:tabular-nums;background:#FFF6E2;color:#3A1A08;border-radius:10px;padding:8px 10px;min-width:68px;text-align:center}.xck.xw1{background:#D9303E;color:#fff}
+.xth i{display:inline-block;width:8px;height:8px;margin:0 2px;border-radius:50%;background:#FFD447;animation:xth .9s infinite alternate}.xth i:nth-child(2){animation-delay:.3s}.xth i:nth-child(3){animation-delay:.6s}.xth[hidden]{display:none}
+@keyframes xth{from{opacity:.2;transform:translateY(3px)}to{opacity:1;transform:translateY(-3px)}}
+.xinf{width:min(100%,calc(var(--q)*8 + 18px));margin:0 auto}.xsay{padding:12px 15px;min-height:72px}.xinf .xrow{margin-top:12px;gap:8px}.xinf .xrow .xbtn{flex:1 1 30%;padding:8px 9px;font-size:14.5px}
+.xofr{background:#FFE39A;border-radius:16px;padding:11px 14px;margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.xofr b{flex:1 1 100%}
+.xsh{position:fixed;inset:0;z-index:60;background:rgba(30,8,4,.62);display:grid;place-items:center;padding:12px;overflow:auto;animation:xfd .18s}@keyframes xfd{from{opacity:0}}
+.xbox{background:#FFF6E2;border-radius:24px;padding:18px;width:min(100%,560px);max-height:calc(100dvh - 24px);overflow:auto;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.45)}.xbox h2{margin:8px 0 10px;font-weight:800;font-size:1.28rem;line-height:1.25;text-wrap:balance}.xbox h3{margin:18px 0 8px;font-weight:800}.xbox p{margin:0 0 10px}.xbox .xseg{margin-bottom:4px}
+.xbig{width:118px;height:118px;margin:0 auto}.xbig .xmo,.xwt .xmo{width:100%;height:100%;font-size:38px}.xwin{animation:xbo 1.6s ease-in-out infinite alternate}.xwt{width:84px;height:84px;margin:0 auto}.xwt .xmo{font-size:28px;animation:xpu 1.4s infinite}@keyframes xpu{0%{box-shadow:0 0 0 0 rgba(47,208,108,.7)}100%{box-shadow:0 0 0 18px rgba(47,208,108,0)}}
+.xsp{display:inline-block;background:#F6E3BC;border-radius:16px;padding:9px 16px;font-weight:600}.xtm{margin-top:14px!important;color:#7A4A28;font-variant-numeric:tabular-nums}
+.xlv{display:grid;gap:9px}.xlv button{display:grid;grid-template-columns:1fr auto;text-align:left;border:3px solid #E6CB98;background:#fff;border-radius:16px;padding:11px 15px;align-items:center}.xlv small{grid-row:2;color:#7A4A28}.xlv em{grid-row:1/3;grid-column:2;font:800 1.3rem/1 var(--f-display)}.xlv button:disabled{opacity:.6}
+.xduel{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;color:#7A4A28}.xduel .xpc{width:74px;height:74px}
+.xtime{height:9px;border-radius:9px;background:#EBD3A6;overflow:hidden;margin:12px 0}.xtime i{display:block;height:100%;width:100%;background:#1C93AD;border-radius:9px;transition:width .25s linear}.xtime .xw1{background:#D9303E}
+.xops{display:grid;gap:9px}.xops button{display:flex;align-items:center;gap:11px;border:3px solid #E6CB98;background:#fff;border-radius:15px;padding:9px 12px;min-height:54px;font-weight:600;text-align:left;line-height:1.25}.xops b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#F6E3BC}.xops .xy{border-color:#0F7A45;background:#C9F2D8}.xops .xy b{background:#0F7A45;color:#fff}.xops .xz{border-color:#C2243A;background:#FFDCE0}.xops .xz b{background:#C2243A;color:#fff}
+.xres{margin-top:13px;min-height:46px;color:#6B4223}.xgr{color:#0B6B3A;font-size:1.12rem}.xre{color:#B01A2E}.xres .xbtn{margin-left:8px}
+.xprom{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.xprom button{border:0;background:#F6E3BC;border-radius:15px;padding:8px 4px}.xprom .xpc{height:auto;aspect-ratio:1}.xprom b{display:block;font-size:14.5px;margin-top:4px}
+.xstat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.xstat span{background:#F6E3BC;border-radius:14px;padding:10px 4px;font-size:13px}.xstat b{display:block;font-size:1.3rem}
+.xrt{display:flex;align-items:baseline;justify-content:center;gap:9px;flex-wrap:wrap}.xrt b{font:900 2.3rem/1 var(--f-display)}.xrt em{font:800 1.3rem/1 var(--f-display);color:#0B6B3A}.xrt.xdn em{color:#B01A2E}.xrt small{flex:1 1 100%;color:#7A4A28}
+.xmiss{text-align:left;display:grid;gap:8px}.xmiss p{background:#fff;border-radius:12px;padding:10px 12px;margin:0;font-size:15px}.xmiss b{display:block;color:#0B6B3A}
+.xrul{text-align:left;padding-left:1.3em;margin:0;display:grid;gap:7px}.xhw{display:grid;gap:12px;text-align:left}.xhw>div{display:flex;gap:12px;align-items:center}.xhw p{margin:0;font-size:15px;line-height:1.35}.xhw small{display:block;color:#7A4A28}
+.xmin{flex:none;display:grid;grid-template-columns:repeat(5,24px);border-radius:6px;overflow:hidden}.xmin i{height:24px;position:relative;background:#E8C48A}.xmin .xd{background:#A06A36}.xmin .x1::after,.xmin .x2::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#0F8FA8;box-shadow:0 0 0 2px #fff}.xmin .x2::after{background:#E02A3A}
+.xnt{margin-top:14px!important;background:#F6E3BC;border-radius:14px;padding:11px 13px;text-align:left;font-size:15px}
+#xcall{position:fixed;z-index:70;top:calc(10px + var(--sat,0px));left:50%;transform:translateX(-50%);width:min(calc(100vw - 20px),440px);background:#FFF6E2;color:#3A1A08;border-radius:20px;padding:13px;box-shadow:0 12px 36px rgba(20,6,2,.55),0 0 0 3px #E89A22;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;animation:xcl .35s cubic-bezier(.3,1.5,.5,1)}#xcall span{flex:1;min-width:0;line-height:1.25}#xcall small{display:block;color:#6B4223}#xcall div{flex:1 1 100%;display:flex;gap:9px}#xcall .xbtn{flex:1}@keyframes xcl{from{transform:translate(-50%,-120%)}}
+@media (min-width:760px){.xbots{grid-template-columns:repeat(5,1fr)}.xpl{grid-template-columns:1fr 1fr}#xR{max-width:760px;margin:0 auto}#xR .xpl{grid-template-columns:1fr}.xhero span{width:110px}.xme,.xtl{max-width:640px;margin-left:auto;margin-right:auto}.xar .xfc{width:84px;height:84px}.xar .xmo{width:74px;height:74px}#xLive,#xOld{display:flex;max-width:640px;margin-left:auto;margin-right:auto}}
+@media (min-width:900px){.xgm{--q:min(calc((100dvh - 190px)/8),calc((100vw - 430px)/8),84px);grid-template-columns:auto minmax(280px,340px);justify-content:center;align-items:center;gap:26px;padding-top:14px}.xinf{width:auto;margin:0}.xinf .xrow{flex-direction:column;flex-wrap:nowrap}.xinf .xrow .xbtn{flex:none;font-size:16px}.xsay{min-height:130px;font-size:17px}.xhw{grid-template-columns:1fr 1fr}.xhow .xbox{width:min(100%,820px)}}
+@media (prefers-reduced-motion:reduce){.chs *,#xcall{animation:none!important}}
+.xlock{text-align:center;max-width:560px;margin:10px auto}.xlock h2{font:800 1.35rem/1.2 var(--f-display);margin:12px 0 8px}.xlock p{margin:0 0 6px}.xrowf{display:flex;justify-content:center;gap:4px;filter:grayscale(.85) opacity(.75)}.xrowf .xfc{width:70px;height:70px}.im .xlk{position:absolute;left:50%;top:34%;width:46px;margin-left:-23px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.45))}html.isl.mirw .im .xlk svg{width:46px;margin:0}
+body:has(.xgm) #calcTab{display:none}
 </style>
 </head>
 <body>
@@ -1286,9 +1353,9 @@ const IN_GAS = !!(window.google && google.script && google.script.run);
   if (v < 20 && /iPhone|iPad|iPod/.test(navigator.userAgent)) document.documentElement.style.setProperty('--sat', '50px');
 } catch(e){} })();
 /* Устойчивость при большой нагрузке: если Google-сервер занят, запрос сам повторяется (до 3 раз, с паузой). */
-const API_NO_RETRY = {askHelper: 1, duelCreate: 1, sendFeedback: 1, registerStudent: 1, teacherCoinsChange: 1, importPackJson: 1, saveGame: 1, deleteGame: 1, savePrizes: 1};
+const API_NO_RETRY = {askHelper: 1, duelCreate: 1, chessInvite: 1, chessAnswer: 1, sendFeedback: 1, registerStudent: 1, teacherCoinsChange: 1, importPackJson: 1, saveGame: 1, deleteGame: 1, savePrizes: 1};
 const BUSY_RE = /too many|simultaneous|invoked too many|try again|timed out|timeout|lock|занят|перегруж|Service|internal|Сервер ответил с ошибкой|Нет связи/i;
-const T_READ = {teacherGroups: 1, teacherCoins: 1, teacherPay: 1, teacherFeedback: 1}; // вкладки учителя: повторное открытие в течение 90 с — без ожидания
+const T_READ = {teacherGroups: 1, teacherChess: 1, teacherCoins: 1, teacherPay: 1, teacherFeedback: 1}; // вкладки учителя: повторное открытие в течение 90 с — без ожидания
 async function api(fn, ...args){
   if (window.MODE !== 'teacher') return api2(fn, ...args);
   if (!T_READ[fn]){ if (!/^teacher/.test(fn)) T.memo = {}; const v = await api2(fn, ...args); if (!/^teacher/.test(fn)) T.memo = {}; return v; }
@@ -2988,6 +3055,7 @@ async function renderVideoChapter(k, sec, ch){
   app.querySelectorAll('.vframe video').forEach(el => el.addEventListener('contextmenu', e => e.preventDefault()));
   document.getElementById('vdone').onclick = () => goBack();
 }
+const LOCK_IC = '<span class="xlk"><svg viewBox="0 0 48 56" aria-hidden="true"><path d="M13 26v-8a11 11 0 0 1 22 0v8" fill="none" stroke="#E9EEF2" stroke-width="6"/><rect x="5" y="24" width="38" height="29" rx="7" fill="#FFC93A" stroke="#8A5A00" stroke-width="2.500"/><circle cx="24" cy="36" r="4.500" fill="#5A3400"/><path d="M24 37v8" stroke="#5A3400" stroke-width="4" stroke-linecap="round"/></svg></span>';
 function renderSubjects(){
   S.subject = null; sstore('chem_subj', null);
   const firstName = S.student.name.split(' ')[1] || S.student.name;
@@ -2999,9 +3067,8 @@ function renderSubjects(){
   app.innerHTML = `<div class="wrap subj-page">${topBar(false)}
     <h1 class="hi">Куда плывём, ${esc(firstName)}?</h1>
     ${S.data && S.data.prem && S.data.prem.open ? '' : `<button class="premban ${isPrem() ? 'on' : ''}" id="premBan"><span class="star">⭐</span><span class="grow"><b>${isPrem() ? 'Premium активен до ' + esc(fmtDay(S.data.prem.until)) : 'Открой всё с Premium'}</b><small>${isPrem() ? 'Все темы, A Level, библиотека и помощники открыты' : 'Все темы химии и биологии, A Level, библиотека, видео и помощники'}</small></span><span class="go">${isPrem() ? 'Продлить' : 'Подробнее →'}</span></button>`}
-    <div class="imap"><svg class="dt" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M25 15C62 8 75 18 75 28C75 42 25 36 25 48C25 62 75 54 75 64C75 78 25 72 25 84C40 96 60 92 72 90" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14" vector-effect="non-scaling-stroke"/></svg><svg class="dt w" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M10 40Q20 80 30 66T50 40T70 66T90 40" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14" vector-effect="non-scaling-stroke"/></svg>
-      ${isl('sChem', 'chem', 'Химия', cnt('chem'), '#D9363A', '#A02028')}${isl('sBio', 'bio', 'Биология', cnt('bio'), '#0F7A45', '#085230')}${isl('sAL', 'al', 'A Level', cnt('al'), '#6B3BD1', '#43208C')}${isl('sBooks', 'books', 'Библиотека', open ? 'книги' : 'скоро', '#8A4A12', '#5E3008', !open)}${isl('sVideo', 'video', 'Видео', open ? 'уроки и опыты' : 'скоро', '#17324A', '#081B2B', !open)}
-      <div class="im boat">${PIR.galleon()}</div></div>
+    <div class="imap"><svg class="dt" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M25 15C62 8 75 18 75 28C75 42 25 36 25 48C25 62 75 54 75 64C75 78 25 72 25 84C40 96 60 92 72 90" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14" vector-effect="non-scaling-stroke"/></svg><svg class="dt w" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M8 40Q17 80 25 66T42 40T58 66T75 40T92 66" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14" vector-effect="non-scaling-stroke"/></svg>
+      ${isl('sChem', 'chem', 'Химия', cnt('chem'), '#D9363A', '#A02028')}${isl('sBio', 'bio', 'Биология', cnt('bio'), '#0F7A45', '#085230')}${isl('sAL', 'al', 'A Level', cnt('al'), '#6B3BD1', '#43208C')}${isl('sBooks', 'books', 'Библиотека', open ? 'книги' : 'скоро', '#8A4A12', '#5E3008', !open)}${isl('sVideo', 'video', 'Видео', open ? 'уроки и опыты' : 'скоро', '#17324A', '#081B2B', !open)}${isl('sChess', 'chess', 'Шахматы', CHX.can() ? 'боты и друзья' : 'по подписке', '#B4571B', '#6E2F0A', !CHX.can()).replace('<span class="lb">', CHX.can() ? '<span class="lb">' : LOCK_IC + '<span class="lb">')}</div>
     <button class="btn primary big sail" id="sail">${lastOk ? 'Плыть дальше: ' + esc(last.t) : 'Отправиться в путь'}</button></div>`;
   world(mapMir());
   if (document.getElementById('sail')) document.getElementById('sail').onclick = () => {
@@ -3011,6 +3078,7 @@ function renderSubjects(){
   bindTop();
   document.querySelectorAll('.inst-slot').forEach(fillInstall);
   document.getElementById('sChem').onclick = () => { sfx('tap'); S.subject = 'chem'; S.view = 'topics'; lsSet('lastsubj', 'chem'); sstore('chem_subj', 'chem'); navPush(); renderHome(); window.scrollTo(0, 0); };
+  document.getElementById('sChess').onclick = () => CHX.open();
   document.getElementById('sBio').onclick = () => { sfx('tap'); S.subject = 'bio'; S.view = 'topics'; lsSet('lastsubj', 'bio'); sstore('chem_subj', 'bio'); navPush(); renderHome(); window.scrollTo(0, 0); };
   const pb = document.getElementById('premBan'); if (pb) pb.onclick = () => { sfx('tap'); navPush(); renderPremium(); window.scrollTo(0, 0); };
   document.getElementById('sAL').onclick = () => { sfx('tap'); navPush(); renderALevel(); window.scrollTo(0, 0); };
@@ -3154,7 +3222,7 @@ const isLocked = g => !!(g && g.lock && !g.unl);
 async function renderPremium(){
   NAV.game = () => renderStudentView();
   const prem = S.data && S.data.prem || {}, noTok = !S.student.email || !S.student.tok || prem.login;
-  libPage('Назад', `<section class="ihead">${ISL.treasure()}<h1>Ramossitto Premium</h1><p>Все темы химии и биологии, A Level, пробные экзамены, библиотека, видеоролики и помощники mini-Ramossitto и Toirbek.</p></section>
+  libPage('Назад', `<section class="ihead">${ISL.treasure()}<h1>Ramossitto Premium</h1><p>Все темы химии и биологии, A Level, пробные экзамены, библиотека, видеоролики, шахматы и помощники mini-Ramossitto и Toirbek.</p></section>
     <div id="premBox"><div class="loading" style="min-height:120px">Загружаем…</div></div>`);
   const box = document.getElementById('premBox');
   if (noTok){
@@ -3166,17 +3234,20 @@ async function renderPremium(){
   try { [info, my] = await Promise.all([api('payInfo'), api('myPremium', S.student.email, S.student.tok)]); }
   catch (e){ if (document.getElementById('premBox')) box.innerHTML = `<div class="panel" style="margin-top:14px">Не удалось загрузить: ${esc(e.message)}</div>`; return; }
   if (!document.getElementById('premBox')) return;
-  if (S.data){ const was = isPrem(); S.data.prem = {until: my.until, active: my.active}; if (my.active && !was){ toast('Premium активен! Открываем все задания…'); await unlockPaid(S.data); saveDataCache(S.data, true); } }
+  const chOk = info.chess === 'all' || (info.chess === 'prem' && my.active);
+  if (S.data && info.open) S.data.prem = Object.assign({}, S.data.prem, {ch: chOk});
+  else if (S.data){ const was = isPrem(); S.data.prem = {until: my.until, active: my.active, ch: chOk}; if (my.active && !was){ toast('Premium активен! Открываем все задания…'); await unlockPaid(S.data); saveDataCache(S.data, true); } }
   const status = my.active ? `<div class="panel prem-ok" style="margin-top:14px"><b>✅ Premium активен до ${esc(fmtDay(my.until))}</b><p class="small muted" style="margin:6px 0 0">Можно продлить заранее — дни добавятся к текущему сроку.</p></div>`
     : my.until ? `<div class="panel" style="margin-top:14px">Подписка закончилась ${esc(fmtDay(my.until))}. Продлите, чтобы снова открыть все задания.</div>` : '';
   const pend = my.pending ? `<div class="panel prem-wait" style="margin-top:14px"><b>⏳ Заявка на проверке</b><p class="small" style="margin:6px 0 0">Тариф: ${esc((PLANS.find(x => x[0] === my.pending.plan) || [])[1] || my.pending.plan)} · отправлена ${esc(my.pending.time)}. Как только учитель сверит перевод, Premium откроется сам — просто зайдите в приложение позже.</p></div>`
     : my.last && my.last.status === 'no' ? `<div class="panel" style="margin-top:14px">Последняя заявка не подтверждена. Если вы оплатили — напишите учителю через ✉ или отправьте заявку ещё раз с точным временем перевода.</div>` : '';
-  if (info.open){ box.innerHTML = `<div class="panel prem-ok" style="margin-top:14px"><b>🎁 Сейчас всё открыто бесплатно!</b><p class="small" style="margin:6px 0 0">Пользуйся всеми темами, A Level, библиотекой, видео и помощниками.</p></div>`; return; }
-  if (!info.ready){ box.innerHTML = status + `<div class="panel" style="margin-top:14px">Оплата скоро будет доступна. Следите за новостями!</div>`; return; }
+  if (info.open){ box.innerHTML = `<div class="panel prem-ok" style="margin-top:14px"><b>${info.chess === 'all' ? '🎁 Сейчас всё открыто бесплатно!' : '🎁 Учёба сейчас бесплатна, шахматы по подписке'}</b><p class="small" style="margin:6px 0 0">Пользуйся всеми темами, A Level, библиотекой, видео и помощниками.${info.chess === 'all' ? '' : ' По подписке работают только шахматы.'}</p></div>` + status; if (info.chess !== 'prem' || my.active) return; }
+  const free = info.open ? box.innerHTML : '';
+  if (!info.ready){ box.innerHTML = (free || status) + `<div class="panel" style="margin-top:14px">Оплата скоро будет доступна. Если хотите доступ сейчас, напишите учителю.</div>`; return; }
   const plans = PLANS.filter(x => info.prices[x[0]] > 0);
   const per = x => Math.round(info.prices[x[0]] / x[2]);
   const base = plans.length ? per(plans[0]) : 0;
-  box.innerHTML = status + pend + `
+  box.innerHTML = (free || status) + pend + `
     <h3 style="margin:20px 0 10px">1. Выберите тариф</h3>
     <div class="plans">${plans.map((x, i) => `<button class="plan ${i === 0 ? 'on' : ''}" data-plan="${x[0]}"><b>${x[1]}</b><span class="pr">${(info.prices[x[0]]).toLocaleString('ru-RU')} сум</span>${x[2] > 1 ? `<small>${per(x).toLocaleString('ru-RU')} сум/мес${base && per(x) < base ? ` · выгода ${Math.round((1 - per(x) / base) * 100)}%` : ''}</small>` : '<small>&nbsp;</small>'}</button>`).join('')}</div>
     <h3 style="margin:20px 0 10px">2. Переведите сумму на карту</h3>
@@ -3190,7 +3261,7 @@ async function renderPremium(){
       <input class="field" id="payCm" maxlength="200" placeholder="Например: Каримов А., 14:35, карта *1234" style="margin-top:6px">
       <button class="btn primary big" id="paySend" style="margin-top:12px; width:100%" ${my.pending ? 'disabled' : ''}>${my.pending ? 'Заявка уже отправлена' : 'Я оплатил(а)'}</button>
       <p class="small muted" style="margin:10px 0 0">Учитель сверит перевод и подтвердит заявку — Premium откроется автоматически. Обычно это занимает до нескольких часов.${info.contact ? ' Вопросы: ' + esc(info.contact) : ''}</p></div>
-    <p class="small muted" style="margin-top:14px">Бесплатно навсегда: первые ${info.free} темы каждого раздела химии и биологии, рейтинг, таблица Менделеева и калькулятор.</p>`;
+    <p class="small muted" style="margin-top:14px" ${info.open ? 'hidden' : ''}>Бесплатно навсегда: первые ${info.free} темы каждого раздела химии и биологии, рейтинг, таблица Менделеева и калькулятор.</p>`;
   let plan = plans.length ? plans[0][0] : '';
   const setSum = () => { const e = document.getElementById('sumTxt'); if (e) e.textContent = plan ? info.prices[plan].toLocaleString('ru-RU') + ' сум' : '—'; };
   setSum();
@@ -3232,7 +3303,7 @@ async function studentHome(){
   if (pendingList().length) setTimeout(flushPending, 1500);
   if (!S.data) S.data = loadDataCache();
   const had = !!S.data;
-  if (had) renderStudentView(); else app.innerHTML = '<div class="loading">Загружаем задания…</div>';
+  if (had){ renderStudentView(); setTimeout(CHX.link, 400); } else app.innerHTML = '<div class="loading">Загружаем задания…</div>';
   let fresh, catChanged = false;
   try {
     fresh = await api('getStudentData', S.student.name, S.student.cls, had ? S.data.ver || '' : '', {lite: true, email: S.student.email || '', tok: S.student.tok || ''});
@@ -3255,16 +3326,17 @@ async function studentHome(){
   if (same) { saveDataCache(fresh, false); return; }
   S.data = fresh; saveDataCache(fresh, catChanged);
   if (!same && (!had || viewIsIdle())) renderStudentView();
+  if (!had) CHX.link();
 }
 
 /* ================= Отметка «в сети» для учителя =================
-   Пока приложение открыто на экране, раз в минуту сообщаем серверу. Свернули или 10 минут ничего не трогали — отметки прекращаются. */
+   Пока приложение открыто на экране, раз в полминуты сообщаем серверу (в ответ приходят вызовы на шахматы). Свернули или 10 минут ничего не трогали — отметки прекращаются. */
 const PING = {t: 0, act: Date.now(), on: false, tm: null};
 function pingArgs(off){ return [S.student.name, S.student.cls, S.student.email || '', S.student.tok || '', off ? 1 : 0]; }
 function pingSend(){
   if (!S.student || document.hidden || Date.now() - PING.act > 600000 || Date.now() - PING.t < 20000) return;
   PING.t = Date.now(); PING.on = true;
-  try { api1('ping', ...pingArgs(false)).catch(() => {}); } catch(e){}
+  try { api1('ping', ...pingArgs(false)).then(r => CHX.calls(r && r.inv)).catch(() => {}); } catch(e){}
 }
 function pingOff(){
   if (!S.student || !PING.on) return;
@@ -3280,7 +3352,7 @@ function pingInit(){
   ['pointerdown', 'keydown', 'scroll'].forEach(ev => addEventListener(ev, act, {passive: true, capture: true}));
   document.addEventListener('visibilitychange', () => { if (document.hidden) pingOff(); else { PING.act = Date.now(); pingSend(); } });
   addEventListener('pagehide', pingOff);
-  PING.tm = setInterval(pingSend, 60000); setTimeout(pingSend, 1500);
+  PING.tm = setInterval(pingSend, 30000); setTimeout(pingSend, 1500);
 }
 
 const TYPE_ORDER = ['test', 'tf', 'quiz', 'million', 'chain', 'balance', 'punnett', 'error', 'odd', 'sort', 'order', 'guess', 'match', 'build', 'cross'];
@@ -3406,6 +3478,9 @@ const PIR = (() => {
     books: () => land() + `<path class="bem" d="M4-150L176-196V-108z" fill="url(#g_beam)"/>${[[-66, -2, 132, 26, 'r'], [-56, -28, 118, 24, 'b'], [-62, -52, 122, 24, 'g']].map(b => `<path d="M${b[0]} ${b[1]}h${b[2]}v${b[3] - 4}h-${b[2]}q-12-${(b[3] - 4) / 2} 0-${b[3] - 4}z" fill="${g(b[4])}"/><path d="M${b[0] + 6} ${b[1] + 5}h${b[2] - 6}v${b[3] - 14}h-${b[2] - 6}q-6-${(b[3] - 14) / 2} 0-${b[3] - 14}z" fill="#FFF3D6"/>`).join('')}<path d="M-26-52l8-84h34l8 84z" fill="${g('sl')}"/><path d="M-23-80l3-24h38l3 24zM-26-56l1-10h48l1 10z" fill="${g('r')}"/><path d="M-22-136h42v-24h-42z" fill="#FFE27A" stroke="#3A2412" stroke-width="3"/><path d="M-1-136v-24" stroke="#3A2412" stroke-width="3"/><path d="M-28-160L-1-186l27 26z" fill="${g('r')}"/><path d="M-28-134h54" stroke="#3A2412" stroke-width="6"/><circle class="glo" cx="-1" cy="-148" r="34" fill="url(#g_halo)"/>` + palm(98, 8, .7, -1) + G(-128, -44, .42, bare(OBJ.chest())),
     video: () => land() + `<g transform="rotate(-7)"><path d="M-104-26q14 44 62 44h86q34-2 44-44l-26 6H-70z" fill="url(#g_hull)"/><path d="M-84-10H70M-74 4H58" stroke="#2C1408" stroke-width="3" opacity=".6"/><path d="M-30-14l12 26 16-18 10 20 14-24z" fill="#1A0D06"/><path d="M-104-26l-20-26 34 14z" fill="#7E4520"/><path d="M-10-18V-190" stroke="#4E2C12" stroke-width="13"/><path d="M-12-20V-188" stroke="#A86A34" stroke-width="6"/><path d="M-78-166H66M-74-60H60" stroke="#6B3D1A" stroke-width="8"/><path d="M-74-162q68 14 136 0 12 48-4 98-64 12-128 0-16-50-4-98z" fill="url(#g_sail)"/><circle cx="-6" cy="-110" r="28" fill="${g('r')}"/><path d="M-14-124l24 14-24 14z" fill="#fff"/></g>` + flag(-32, -184, .8, 40) + barrel(92, 20, .82) + barrel(112, 26, .6) + palm(-112, 8, .6) + coins(48, 24, .7)
   };
+  isle.chess = () => { const cell = Array.from({length: 16}, (_, i) => (i % 4 + (i >> 2)) % 2 ? '' : `<path d="M${i % 4 * 25 - 50} ${(i >> 2) * 25 - 50}h25v25h-25z" fill="#F3D9A6"/>`).join('');
+    const pc = (x, y, k, d, a, b) => `<g transform="translate(${x} ${y})"><ellipse rx="${k * 10}" ry="${k * 3}" fill="#000" opacity=".28"/><g transform="translate(${-12 * k} ${-21 * k}) scale(${k})"><path d="${d}" fill="${g(a)}" stroke="${b}" stroke-width=".9"/></g></g>`;
+    return land() + `<g transform="matrix(1.02 .26 -1.02 .26 6 2)"><path d="M-54-54H54V54H-54z" fill="#4A220E"/><path d="M-50-50H50V50H-50z" fill="#8A4A1E"/>${cell}</g>` + pc(-38, 2, 7.2, 'M10.900 1.500h2.200v1.900h1.900v2.100h-1.900v1.900c3.200-1.400 6.200-.3 6.200 2.800 0 2.700-2 4.500-3 6.800H7.700c-1-2.300-3-4.100-3-6.800 0-3.100 3-4.200 6.200-2.800V5.500H9V3.400h1.900zM6.300 18.300h11.400v2.900H6.300z', 'r', '#5E0F1C') + pc(48, 12, 6, 'M6.800 17.200c0-4 3.400-5 3.400-7.700L7.300 11.300 5.500 9l4.300-4.800.9-2.200 1.900 2c3.800.9 5.900 4.400 5.900 9.200v4zM5.500 18.300h13.500v2.900H5.500z', 'g', '#083D28') + pc(4, 24, 3, 'M12 3.500a3.700 3.700 0 0 1 2.300 6.600L16.200 17H7.800l1.900-6.900A3.700 3.700 0 0 1 12 3.500zM6 18h12v3H6z', 'y', '#8A5A00') + palm(-104, 10, .7) + coins(98, 14, .6) + flag(-38, -148, .8, 50) + lamp(108, -26, .7); };
   const sq = (x, y, w, h) => `<path d="M${x} ${y}q${w / 2} 10 ${w} 0q16 ${h / 2} 2 ${h}q-${w / 2} 10-${w + 4} 0q14-${h / 2} 2-${h}z" fill="url(#g_bsail)"/><path d="M${x - 6} ${y}h${w + 12}" stroke="#6B3D1A" stroke-width="6"/>`;
   const gal = () => `<path d="M-60-40V-214M20-40V-250M96-40V-206" stroke="#5A3416" stroke-width="9"/><path d="M130-60l58-46" stroke="#5A3416" stroke-width="8"/><path d="M96-190l84 86M20-240L-120-70" stroke="#E2C79A" stroke-width="2" opacity=".6"/><path d="M104-176q50 20 72 68-40-4-72 4z" fill="url(#g_bsail)"/>${sq(-98, -196, 70, 54)}${sq(-104, -132, 82, 60)}${sq(-22, -232, 82, 60)}${sq(-30, -160, 98, 84)}${sq(62, -190, 68, 52)}${sq(58, -128, 78, 56)}${bones(20, -122, .8)}${skull(20, -126, .95)}<path d="M-150-84h62l6 36H120l22-26q-6 62-36 92H-96q-44-20-54-102z" fill="url(#g_hull)"/><path d="M-146-62h62M-140-40l256-4M-128-14h240M-112 6h210" stroke="#2C1408" stroke-width="3" opacity=".55"/><path d="M-150-84h62v9h-62zM-86-50H122v8H-86z" fill="${g('gd')}"/>${[-60, -26, 8, 42, 76].map(x => `<rect x="${x - 9}" y="-34" width="18" height="16" rx="3" fill="#160A04" stroke="#D99A14" stroke-width="2.500"/><path d="M${x} -26h12" stroke="#5B6C78" stroke-width="7"/>`).join('')}<path d="M-138-70h12v12h-12zM-114-70h12v12h-12z" fill="#FFD76A"/>${lamp(-152, -100, .8)}${flag(20, -250, .62, 30)}`;
   const galleon = () => `<svg class="gln" viewBox="-190 -300 390 340" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${gal()}</svg>`;
@@ -3413,7 +3488,7 @@ const PIR = (() => {
     return `<svg class="oct" viewBox="-130 -96 260 160" fill="none" stroke-linecap="round" stroke-linejoin="round">${t('M-90 60Q-120-10-80-50-50-80-34-54-26-34-46-30', 20, 0)}${t('M90 60Q130 0 96-52 72-86 50-62 40-42 58-34', 20, 1)}${t('M-40 64Q-58 20-32-6', 22, 2)}${t('M46 64Q64 24 38-4', 22, 3)}<path d="M-44 66Q-58-8 0-18 58-8 44 66z" fill="${g('v')}"/><ellipse cx="-17" cy="22" rx="12" ry="14" fill="#FFE27A"/><ellipse cx="17" cy="22" rx="12" ry="14" fill="#FFE27A"/><path d="M-17 11v22M17 11v22" stroke="#14060F" stroke-width="7"/><path d="M-32 4l22 8M32 4l-22 8" stroke="#2A0E38" stroke-width="6"/></svg>`; };
   const cliff = c => `<svg class="clf ${c}" viewBox="0 0 330 810" preserveAspectRatio="xMinYMax meet" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0H150q-70 81-60 162t-10 162q80 97 20 211T190 810H0z" fill="url(#g_rock)"/><path d="M60 97l44 26M30 292l58 14M50 502l64-10M30 648l80 14" stroke="#1E0C14" stroke-width="6" opacity=".45"/><path d="M96 118q30 6 46 34" stroke="#3A1A10" stroke-width="5"/>${lamp(142, 184, 1.4)}${G(82, 262, 2.7, `<path d="M-20-6q0-22 20-22t20 22q0 9-7 13v8q0 4-4 4H-9q-4 0-4-4V7q-7-4-7-13z" fill="#7A413C"/><path d="M-17-10q2-15 17-15" stroke="#C98A70" stroke-width="2.500"/><circle cx="-8" cy="-6" r="6" fill="#1E0A10"/><circle cx="8" cy="-6" r="6" fill="#1E0A10"/><g class="glo"><circle cx="-8" cy="-5" r="3" fill="url(#g_lav)"/><circle cx="8" cy="-5" r="3" fill="url(#g_lav)"/></g><path d="M0 0l3 6h-6z" fill="#1E0A10"/><path d="M-6 12v7M0 12v7M6 12v7" stroke="#1E0A10" stroke-width="2.400"/>`)}${palm(120, 740, 2.1)}${cannon(150, 714, 1.5)}${coins(236, 726, 1.3)}</svg>`;
   const glint = (c, n) => `<svg class="gli" viewBox="-150 0 300 190" preserveAspectRatio="xMidYMin meet" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round">${[.62, .95, .7, 1, .55, .8, .5, .66, .42, .56, .34, .42].slice(0, n).map((w, i) => `<path d="M${-140 * w * (1 - i * .04)} ${8 + i * 14}h${280 * w * (1 - i * .04)}" opacity="${(.85 - i * .065).toFixed(2)}"/>`).join('')}</svg>`;
-  const defs = `<radialGradient id="g_lav"><stop stop-color="#FFF3B0"/><stop offset=".4" stop-color="#FFB02E"/><stop offset="1" stop-color="#E2451A"/></radialGradient><radialGradient id="g_halo"><stop stop-color="#FFE48A" stop-opacity=".8"/><stop offset="1" stop-color="#FFE48A" stop-opacity="0"/></radialGradient><linearGradient id="g_beam"><stop stop-color="#FFF6C2" stop-opacity=".75"/><stop offset="1" stop-color="#FFF6C2" stop-opacity="0"/></linearGradient><linearGradient id="g_hull" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#B8743A"/><stop offset=".5" stop-color="#7E4520"/><stop offset="1" stop-color="#3C1D0C"/></linearGradient><linearGradient id="g_sail" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#FFFBEF"/><stop offset=".6" stop-color="#F0DDB4"/><stop offset="1" stop-color="#C9A873"/></linearGradient><linearGradient id="g_bsail" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#565F6E"/><stop offset=".6" stop-color="#2A313C"/><stop offset="1" stop-color="#10141B"/></linearGradient><linearGradient id="g_rock"><stop stop-color="#2A1018"/><stop offset=".6" stop-color="#5E2C30"/><stop offset="1" stop-color="#A65A44"/></linearGradient>`;
+  const defs = `<radialGradient id="g_chw" cx=".4" cy=".3" r=".9"><stop stop-color="#FFFDF4"/><stop offset=".6" stop-color="#FBE8BE"/><stop offset="1" stop-color="#D9AE66"/></radialGradient><radialGradient id="g_chb" cx=".4" cy=".3" r=".9"><stop stop-color="#2F8F68"/><stop offset=".6" stop-color="#0F5440"/><stop offset="1" stop-color="#052A20"/></radialGradient><radialGradient id="g_lav"><stop stop-color="#FFF3B0"/><stop offset=".4" stop-color="#FFB02E"/><stop offset="1" stop-color="#E2451A"/></radialGradient><radialGradient id="g_halo"><stop stop-color="#FFE48A" stop-opacity=".8"/><stop offset="1" stop-color="#FFE48A" stop-opacity="0"/></radialGradient><linearGradient id="g_beam"><stop stop-color="#FFF6C2" stop-opacity=".75"/><stop offset="1" stop-color="#FFF6C2" stop-opacity="0"/></linearGradient><linearGradient id="g_hull" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#B8743A"/><stop offset=".5" stop-color="#7E4520"/><stop offset="1" stop-color="#3C1D0C"/></linearGradient><linearGradient id="g_sail" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#FFFBEF"/><stop offset=".6" stop-color="#F0DDB4"/><stop offset="1" stop-color="#C9A873"/></linearGradient><linearGradient id="g_bsail" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#565F6E"/><stop offset=".6" stop-color="#2A313C"/><stop offset="1" stop-color="#10141B"/></linearGradient><linearGradient id="g_rock"><stop stop-color="#2A1018"/><stop offset=".6" stop-color="#5E2C30"/><stop offset="1" stop-color="#A65A44"/></linearGradient>`;
   const icon = k => `<svg viewBox="-150 -236 300 316" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${isle[k]()}</svg>`;
   return {isle, icon, gal, galleon, octo, cliff, glint, defs};
 })();
@@ -3620,7 +3695,7 @@ function dock(show){
   let d = document.getElementById('dock');
   const on = !!(show && window.MODE !== 'teacher' && S.student && S.data);
   document.body.classList.toggle('hasnav', on); document.body.classList.toggle('sky', on);
-  if (!on){ if (d) d.remove(); return; }
+  if (!on){ if (d) d.remove(); const c = document.getElementById('xcall'); if (c) c.remove(); return; }
   if (!d){ d = document.createElement('nav'); d.id = 'dock'; d.className = 'dock'; d.setAttribute('aria-label', 'Разделы'); document.body.appendChild(d); }
   const inSubj = S.subject === 'chem' || S.subject === 'bio' || (S.subject && isAL(S.subject));
   const cur = inSubj && S.topic == null && S.section == null && ['duels', 'awards', 'rating'].includes(S.view) ? S.view : 'home';
@@ -4025,6 +4100,509 @@ function ptQuiz(){
   show(); window.scrollTo(0, 0);
 }
 
+/* ================= Шахматы: правила (те же, что на сервере) ================= */
+const chRules = () => {
+  const VAL = {p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000};
+  const DIR = {n: [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]], b: [[1, 1], [1, -1], [-1, 1], [-1, -1]], r: [[1, 0], [-1, 0], [0, 1], [0, -1]]};
+  DIR.q = DIR.k = DIR.b.concat(DIR.r);
+  const low = p => p.toLowerCase(), white = p => p < 'a', side = p => p ? (white(p) ? 'w' : 'b') : '', opp = s => s === 'w' ? 'b' : 'w';
+  // клетка 0 — a8, 63 — h1
+  function fromFen(f){
+    const [pl, t, c, ep, h] = f.split(' '), b = [];
+    pl.replace(/\//g, '').split('').forEach(x => { if (/\d/.test(x)) for (let i = 0; i < +x; i++) b.push(''); else b.push(x); });
+    return {b, t, c: c === '-' ? '' : c, ep: ep && ep !== '-' ? sq(ep) : -1, h: +h || 0};
+  }
+  const sq = s => (8 - +s[1]) * 8 + 'abcdefgh'.indexOf(s[0]), name = i => 'abcdefgh'[i % 8] + (8 - (i >> 3));
+  const start = () => fromFen('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0');
+  function attacked(b, i, by){
+    const x = i % 8, y = i >> 3, at = (dx, dy) => { const X = x + dx, Y = y + dy; return X < 0 || X > 7 || Y < 0 || Y > 7 ? null : b[Y * 8 + X]; }, is = (p, k) => p && side(p) === by && low(p) === k;
+    const d = by === 'w' ? 1 : -1; if (is(at(-1, d), 'p') || is(at(1, d), 'p')) return true;
+    if (DIR.n.some(v => is(at(v[0], v[1]), 'n')) || DIR.k.some(v => is(at(v[0], v[1]), 'k'))) return true;
+    for (const k of ['b', 'r']) for (const v of DIR[k]) for (let n = 1; n < 8; n++){ const p = at(v[0] * n, v[1] * n); if (p === null) break; if (p){ if (is(p, k) || is(p, 'q')) return true; break; } }
+    return false;
+  }
+  const inCheck = (s, who) => { who = who || s.t; const k = s.b.indexOf(who === 'w' ? 'K' : 'k'); return k >= 0 && attacked(s.b, k, opp(who)); };
+  function pseudo(s, capOnly){
+    const out = [], b = s.b, me = s.t;
+    for (let i = 0; i < 64; i++){
+      const p = b[i]; if (!p || side(p) !== me) continue;
+      const k = low(p), x = i % 8, y = i >> 3;
+      if (k === 'p'){
+        const d = me === 'w' ? -1 : 1, last = me === 'w' ? 0 : 7, add = (to, o) => { if (to >> 3 === last) ['q', 'r', 'b', 'n'].forEach(pr => out.push({f: i, to, pr, ...o})); else out.push({f: i, to, ...o}); };
+        if (!capOnly && !b[i + 8 * d]){ add(i + 8 * d); if (y === (me === 'w' ? 6 : 1) && !b[i + 16 * d]) out.push({f: i, to: i + 16 * d, dbl: 1}); }
+        for (const dx of [-1, 1]){ const X = x + dx; if (X < 0 || X > 7) continue; const to = i + 8 * d + dx; if (b[to] && side(b[to]) !== me) add(to, {cap: b[to]}); else if (to === s.ep && !b[to]) out.push({f: i, to, cap: b[to - 8 * d], en: 1}); }
+        continue;
+      }
+      for (const v of DIR[k]) for (let n = 1; n < 8; n++){
+        const X = x + v[0] * n, Y = y + v[1] * n; if (X < 0 || X > 7 || Y < 0 || Y > 7) break;
+        const to = Y * 8 + X, q = b[to];
+        if (q){ if (side(q) !== me) out.push({f: i, to, cap: q}); break; }
+        if (!capOnly) out.push({f: i, to}); if (k === 'n' || k === 'k') break;
+      }
+      if (k === 'k' && !capOnly){
+        const r = me === 'w' ? 56 : 0, K = me === 'w' ? 'K' : 'k', Q = me === 'w' ? 'Q' : 'q', o = opp(me);
+        if (i === r + 4 && !attacked(b, i, o)){
+          if (s.c.includes(K) && !b[r + 5] && !b[r + 6] && !attacked(b, r + 5, o)) out.push({f: i, to: r + 6, cs: 1});
+          if (s.c.includes(Q) && !b[r + 3] && !b[r + 2] && !b[r + 1] && !attacked(b, r + 3, o)) out.push({f: i, to: r + 2, cs: 1});
+        }
+      }
+    }
+    return out;
+  }
+  const LOSE = {60: 'KQ', 56: 'Q', 63: 'K', 4: 'kq', 0: 'q', 7: 'k'};
+  function make(s, m){
+    const b = s.b.slice(), p = b[m.f]; b[m.f] = ''; b[m.to] = m.pr ? (s.t === 'w' ? m.pr.toUpperCase() : m.pr) : p;
+    if (m.en) b[m.to + (s.t === 'w' ? 8 : -8)] = '';
+    if (m.cs){ const r = m.to > m.f ? m.to + 1 : m.to - 2, t = m.to > m.f ? m.to - 1 : m.to + 1; b[t] = b[r]; b[r] = ''; }
+    let c = s.c; [m.f, m.to].forEach(i => { if (LOSE[i]) LOSE[i].split('').forEach(x => { c = c.replace(x, ''); }); });
+    return {b, t: opp(s.t), c, ep: m.dbl ? (m.f + m.to) / 2 : -1, h: m.cap || low(p) === 'p' ? 0 : s.h + 1};
+  }
+  const legal = (s, capOnly) => pseudo(s, capOnly).filter(m => !inCheck(make(s, m), s.t));
+  const pass = s => ({b: s.b.slice(), t: opp(s.t), c: s.c, ep: -1, h: s.h + 1}); // ход пропал
+  const key = s => s.b.map(x => x || '.').join('') + s.t + s.c + s.ep;
+  function status(s, hist){
+    if (!legal(s).length) return inCheck(s) ? 'mate' : 'pat';
+    if (s.h >= 100) return '50';
+    if (hist && hist.filter(k => k === key(s)).length >= 3) return 'rep';
+    const m = s.b.filter(x => x && low(x) !== 'k').map(low); if (!m.length || (m.length === 1 && 'nb'.includes(m[0]))) return 'mat0';
+    return '';
+  }
+  /* Не ответил на вопрос: ход пропал. Если сопернику после этого некуда ходить, ход остаётся */
+  const skip = s => { const n = pass(s); return legal(n).length ? n : s; };
+  /* ход словами: e2e4, e7e8q */
+  const find = (s, x) => { const f = sq(x.slice(0, 2)), to = sq(x.slice(2, 4)), pr = x[4]; return legal(s).find(m => m.f === f && m.to === to && (m.pr || '') === (pr || '')); };
+  const text = m => name(m.f) + name(m.to) + (m.pr || '');
+  return {start, find, text, fromFen, legal, make, pass, status, inCheck, skip, key, name, sq, side, low, opp, VAL};
+};
+const CH = chRules();
+/* Быстрый поиск хода: доска 16×8, ходы вперёд и назад на одной доске, память позиций, углубление по времени */
+function chCore(){
+  const B = new Int8Array(128), PV = [[0, 90, 325, 345, 490, 980, 0], [0, 115, 300, 320, 530, 960, 0]], PH = [0, 0, 1, 1, 2, 4, 0];
+  const N = [33, 31, 18, 14, -33, -31, -18, -14], D = [17, 15, -17, -15], O = [16, -16, 1, -1], Q = D.concat(O), DIR = [0, 0, N, D, O, Q, Q];
+  const P0 = [], P1 = []; // место фигуры: начало и конец партии
+  for (let k = 0; k < 7; k++) for (let c = 0; c < 2; c++){ const a = new Int16Array(128), e = new Int16Array(128); for (let i = 0; i < 128; i++) if (!(i & 0x88)){
+    const x = i & 7, y = c ? 7 - (i >> 4) : i >> 4, z = 3.5 - Math.max(Math.abs(x - 3.5), Math.abs(y - 3.5)), f = 3.5 - Math.abs(x - 3.5); let m = 0, n = 0;
+    if (k === 1){ m = y * 3 + (x > 1 && x < 6 ? [0, 0, 8, 18, 14, 10, 0, 0][y] : 0) - (y === 1 && (x === 3 || x === 4) ? 14 : 0); n = y * y * 2; }
+    if (k === 2){ m = z * 13 - 20 - (y ? 0 : 12); n = z * 10 - 12; } if (k === 3){ m = z * 6 + (x === y || x === 7 - y ? 5 : 0) - (y ? 0 : 12); n = z * 5; }
+    if (k === 4){ m = (y === 6 ? 18 : 0) + (y ? 0 : f * 4); n = y === 6 ? 14 : 0; } if (k === 5){ m = z * 2; n = z * 7; }
+    if (k === 6){ m = y ? -y * 22 - 10 : [18, 32, 30, -4, 0, -6, 34, 18][x]; n = z * 14 - 15; }
+    a[i] = (PV[0][k] + m) * (c ? -1 : 1); e[i] = (PV[1][k] + n) * (c ? -1 : 1); } P0[k + c * 8] = a; P1[k + c * 8] = e; }
+  let sd = 88172645; const R = () => { sd ^= sd << 13; sd ^= sd >>> 17; sd ^= sd << 5; return sd | 0; };
+  const Z = Array.from({length: 15}, () => Int32Array.from({length: 256}, R)), ZS = [R(), R()], ZC = Int32Array.from({length: 32}, R), ZE = Int32Array.from({length: 256}, R);
+  const SZ = 1 << 17, TK = new Int32Array(SZ), TM = new Int32Array(SZ), TV = new Int16Array(SZ), TD = new Int8Array(SZ), TF = new Int8Array(SZ);
+  const CR = new Uint8Array(128).fill(15); CR[4] = 12; CR[0] = 13; CR[7] = 14; CR[116] = 3; CR[112] = 7; CR[119] = 11;
+  let T, C, E, K, a0, a1, ph, h1, h2, stop, nodes, KL, HI; const ST = [], RP = [];
+  const put = (i, p) => { B[i] = p; a0 += P0[p][i]; a1 += P1[p][i]; ph += PH[p & 7]; h1 ^= Z[p][i]; h2 ^= Z[p][i + 128]; if ((p & 7) === 6) K[p >> 3] = i; };
+  const rem = i => { const p = B[i]; B[i] = 0; a0 -= P0[p][i]; a1 -= P1[p][i]; ph -= PH[p & 7]; h1 ^= Z[p][i]; h2 ^= Z[p][i + 128]; return p; };
+  const i88 = i => (7 - (i >> 3)) * 16 + (i & 7), i64 = i => (7 - (i >> 4)) * 8 + (i & 7);
+  function load(s){
+    B.fill(0); K = [0, 0]; a0 = a1 = ph = h1 = h2 = 0; for (let i = 0; i < 64; i++) if (s.b[i]) put(i88(i), 'pnbrqk'.indexOf(s.b[i].toLowerCase()) + 1 + (s.b[i] < 'a' ? 0 : 8));
+    T = s.t === 'w' ? 0 : 1; C = (s.c.includes('K') ? 1 : 0) | (s.c.includes('Q') ? 2 : 0) | (s.c.includes('k') ? 4 : 0) | (s.c.includes('q') ? 8 : 0); E = s.ep >= 0 ? i88(s.ep) : 127;
+    if (T){ h1 ^= ZS[0]; h2 ^= ZS[1]; } h1 ^= ZC[C] ^ ZE[E]; h2 ^= ZC[C + 16] ^ ZE[E + 128]; ST.length = RP.length = 0;
+  }
+  function hit(i, by){ // бьёт ли сторона by клетку i
+    const c = by << 3, d = by ? 16 : -16; let j = i + d - 1; if (!(j & 0x88) && B[j] === 1 + c) return true; j = i + d + 1; if (!(j & 0x88) && B[j] === 1 + c) return true;
+    for (let n = 0; n < 8; n++){ j = i + N[n]; if (!(j & 0x88) && B[j] === 2 + c) return true; }
+    for (let n = 0; n < 8; n++){ const q = Q[n]; j = i + q; if (j & 0x88) continue; if (B[j] === 6 + c) return true; while (!(j & 0x88)){ const p = B[j]; if (p){ if (p === 5 + c || p === (n < 4 ? 3 : 4) + c) return true; break; } j += q; } }
+    return false;
+  }
+  // ход: откуда | куда<<7 | превращение<<14 | съедено<<17 | вид<<21 (1 взятие на проходе, 2 рокировка, 3 на две клетки)
+  function gen(cap){
+    const o = [], me = T << 3, up = T ? -16 : 16;
+    for (let i = 0; i < 120; i++){
+      if (i & 0x88){ i += 7; continue; } const p = B[i]; if (!p || (p & 8) !== me) continue; const k = p & 7;
+      if (k === 1){
+        const y = T ? 7 - (i >> 4) : i >> 4, pr = (m, q) => { if (y === 6){ o.push(m | 5 << 14); if (!q) o.push(m | 2 << 14, m | 4 << 14, m | 3 << 14); } else o.push(m); };
+        let j = i + up; if (!B[j] && (!cap || y === 6)){ pr(i | j << 7, cap); if (y === 1 && !cap && !B[j + up]) o.push(i | (j + up) << 7 | 3 << 21); }
+        for (let d = -1; d < 2; d += 2){ j = i + up + d; if (j & 0x88) continue; const q = B[j]; if (q && (q & 8) !== me) pr(i | j << 7 | q << 17, cap); else if (j === E) o.push(i | j << 7 | (1 + (me ^ 8)) << 17 | 1 << 21); }
+        continue;
+      }
+      const V = DIR[k]; for (let n = 0; n < V.length; n++){ let j = i + V[n]; while (!(j & 0x88)){ const q = B[j]; if (q){ if ((q & 8) !== me) o.push(i | j << 7 | q << 17); break; } if (!cap) o.push(i | j << 7); if (k === 2 || k === 6) break; j += V[n]; } }
+      if (k === 6 && !cap){ const w = T ? C >> 2 : C; if (w & 3 && !hit(i, 1 - T)){ if (w & 1 && !B[i + 1] && !B[i + 2] && !hit(i + 1, 1 - T)) o.push(i | (i + 2) << 7 | 2 << 21); if (w & 2 && !B[i - 1] && !B[i - 2] && !B[i - 3] && !hit(i - 1, 1 - T)) o.push(i | (i - 2) << 7 | 2 << 21); } }
+    }
+    return o;
+  }
+  function make(m){
+    const f = m & 127, t = m >> 7 & 127, pr = m >> 14 & 7, cp = m >> 17 & 15, fl = m >> 21; ST.push(m, C, E, h1, h2, a0, a1, ph); RP.push(h1);
+    h1 ^= ZC[C] ^ ZE[E]; h2 ^= ZC[C + 16] ^ ZE[E + 128]; E = 127; if (cp) rem(fl === 1 ? t + (T ? 16 : -16) : t); const p = rem(f); put(t, pr ? pr + (T << 3) : p);
+    if (fl === 2){ const a = t > f ? t + 1 : t - 2; put(t > f ? t - 1 : t + 1, rem(a)); } if (fl === 3) E = f + t >> 1; C &= CR[f] & CR[t]; T ^= 1; h1 ^= ZC[C] ^ ZE[E] ^ ZS[0]; h2 ^= ZC[C + 16] ^ ZE[E + 128] ^ ZS[1];
+    if (hit(K[1 - T], T)){ back(); return false; } return true;
+  }
+  function back(){
+    const n = ST.length - 8, m = ST[n], f = m & 127, t = m >> 7 & 127, cp = m >> 17 & 15, fl = m >> 21; T ^= 1; const p = m >> 14 & 7 ? 1 + (T << 3) : B[t]; B[f] = p; B[t] = 0; if ((p & 7) === 6) K[T] = f;
+    if (cp) B[fl === 1 ? t + (T ? 16 : -16) : t] = cp; if (fl === 2){ const a = t > f ? t + 1 : t - 2, r = t > f ? t - 1 : t + 1; B[a] = B[r]; B[r] = 0; }
+    C = ST[n + 1]; E = ST[n + 2]; h1 = ST[n + 3]; h2 = ST[n + 4]; a0 = ST[n + 5]; a1 = ST[n + 6]; ph = ST[n + 7]; ST.length = n; RP.pop();
+  }
+  const mx = new Int8Array(20), mn = new Int8Array(20), F0 = 1; // крайние пешки по вертикалям
+  function evalu(){
+    let v = 0, bw = 0, bb = 0; mx.fill(0); mn.fill(7);
+    for (let i = 16; i < 112; i++){ if (i & 0x88){ i += 7; continue; } const p = B[i]; if (p === 1){ const x = (i & 7) + F0, y = i >> 4; if (mn[x] > y) mn[x] = y; } else if (p === 9){ const x = (i & 7) + F0 + 10, y = i >> 4; if (mx[x] < y) mx[x] = y; } }
+    for (let i = 0; i < 120; i++){ if (i & 0x88){ i += 7; continue; } const p = B[i]; if (!p) continue; const x = (i & 7) + F0, y = i >> 4;
+      if (p === 1){ if (mx[x + 10] <= y && mx[x + 9] <= y && mx[x + 11] <= y) v += y * y * 3; if (mn[x - 1] === 7 && mn[x + 1] === 7) v -= 12; if (mn[x] < y) v -= 10; }
+      else if (p === 9){ if (mn[x] >= y && mn[x - 1] >= y && mn[x + 1] >= y) v -= (7 - y) * (7 - y) * 3; if (!mx[x + 9] && !mx[x + 11]) v += 12; if (mx[x + 10] > y) v += 10; }
+      else if (p === 3) bw++; else if (p === 11) bb++; else if (p === 4){ if (mn[x] === 7) v += mx[x + 10] ? 10 : 20; } else if (p === 12){ if (!mx[x + 10]) v -= mn[x] < 7 ? 10 : 20; }
+    }
+    if (bw > 1) v += 28; if (bb > 1) v -= 28; const g = ph > 24 ? 24 : ph; v += (a0 * g + a1 * (24 - g)) / 24 | 0; return (T ? -v : v) + 8;
+  }
+  const VV = [0, 1, 3, 3, 5, 9, 20];
+  function sort(o, tm, ply){ const s = o.map(m => m === tm ? 1e9 : m >> 17 & 15 ? 1e7 + VV[m >> 17 & 7] * 100 - VV[B[m & 127] & 7] : m >> 14 & 7 ? 9e6 : m === KL[ply * 2] ? 8e6 : m === KL[ply * 2 + 1] ? 7e6 : HI[(m & 127) * 128 + (m >> 7 & 127)]); const ix = o.map((_, i) => i).sort((a, b) => s[b] - s[a]); return ix.map(i => o[i]); }
+  function qs(a, b){
+    if ((++nodes & 1023) === 0 && Date.now() > stop) throw 0; const e = evalu(); if (e >= b) return e; if (e > a) a = e;
+    for (const m of sort(gen(true), 0, 0)){ if (e + PV[1][m >> 17 & 7] + 180 < a && !(m >> 14 & 7)) continue; if (!make(m)) continue; const v = -qs(-b, -a); back(); if (v >= b) return v; if (v > a) a = v; } return a;
+  }
+  function ab(d, a, b, ply, nul){
+    if ((++nodes & 1023) === 0 && Date.now() > stop) throw 0;
+    for (let i = RP.length - 2; i >= 0 && i > RP.length - 14; i -= 2) if (RP[i] === h1) return 0;
+    const chk = hit(K[T], 1 - T); if (chk && ply < 24) d++; if (d <= 0) return qs(a, b);
+    const ix = h2 & SZ - 1, pv = b - a > 1; let tm = 0; if (TK[ix] === h1){ tm = TM[ix]; if (!pv && TD[ix] >= d){ const v = TV[ix], f = TF[ix]; if (f === 0 || (f === 1 && v >= b) || (f === 2 && v <= a)) return v; } }
+    if (nul && !chk && !pv && d > 2 && ph > 2 && evalu() >= b){ const e = E, x = h1, y = h2; h1 ^= ZE[E] ^ ZE[127] ^ ZS[0]; h2 ^= ZE[E + 128] ^ ZE[255] ^ ZS[1]; E = 127; T ^= 1; RP.push(x); const v = -ab(d - 3, -b, 1 - b, ply + 1, 0); RP.pop(); T ^= 1; E = e; h1 = x; h2 = y; if (v >= b) return v > 29000 ? b : v; }
+    let n = 0, bm = 0, bv = -31000; const a00 = a;
+    for (const m of sort(gen(false), tm, ply)){
+      if (!make(m)) continue; n++; const qt = !(m >> 14 & 127); let v;
+      if (n === 1) v = -ab(d - 1, -b, -a, ply + 1, 1);
+      else { const r = d > 2 && n > 4 && qt && !chk ? (n > 12 ? 2 : 1) : 0; v = -ab(d - 1 - r, -a - 1, -a, ply + 1, 1); if (v > a && r) v = -ab(d - 1, -a - 1, -a, ply + 1, 1); if (v > a && v < b) v = -ab(d - 1, -b, -a, ply + 1, 1); }
+      back(); if (v > bv){ bv = v; bm = m; } if (v > a) a = v; if (a >= b){ if (qt){ if (KL[ply * 2] !== m){ KL[ply * 2 + 1] = KL[ply * 2]; KL[ply * 2] = m; } HI[(m & 127) * 128 + (m >> 7 & 127)] += d * d; } break; }
+    }
+    if (!n) return chk ? ply - 30000 : 0; if (Math.abs(bv) < 29000){ TK[ix] = h1; TM[ix] = bm; TV[ix] = bv; TD[ix] = d; TF[ix] = bv >= b ? 1 : bv > a00 ? 0 : 2; } return bv;
+  }
+  /* o: d глубина, ms время, w разброс (в сотых пешки), z вероятность зевка; bad(ход) — ход повторяет позицию */
+  function think(s, o, bad){
+    load(s); KL = new Int32Array(256); HI = new Int32Array(16384); stop = Date.now() + (o.ms || 500); nodes = 0; let L = [];
+    for (const m of sort(gen(false), 0, 0)) if (make(m)){ back(); L.push({m, v: 0}); } if (!L.length) return null;
+    const out = m => ({f: i64(m & 127), to: i64(m >> 7 & 127), pr: m >> 14 & 7 ? ' pnbrqk'[m >> 14 & 7] : undefined}), rnd = l => l[Math.floor(Math.random() * l.length)], pn = L.map(x => bad && bad(out(x.m)) ? 45 : 0); L.forEach((x, i) => { x.p = pn[i]; });
+    if (o.z && Math.random() < o.z) return out(rnd(L).m); let dep = 0;
+    for (let d = 1; d <= (o.d || 30); d++){
+      const r = []; let a = -31000; try { for (const x of L){ make(x.m); let v; if (o.w || !r.length) v = -ab(d - 1, -31000, 31000, 1, 1); else { v = -ab(d - 1, -a - 1, -a, 1, 1); if (v > a) v = -ab(d - 1, -31000, -a, 1, 1); } back(); v -= x.p; r.push({m: x.m, v, p: x.p}); if (v > a) a = v; } }
+      catch (e){ if (e !== 0) throw e; if (!o.w && r.length){ const t = r.reduce((p, q) => q.v > p.v ? q : p); if (r[0].v <= t.v) L = [t].concat(L.filter(x => x.m !== t.m)); } break; }
+      L = r.map((x, i) => [x, i]).sort((p, q) => q[0].v - p[0].v || p[1] - q[1]).map(x => x[0]); dep = d; if (Math.abs(L[0].v) > 29000 && d > 2) break; if (Date.now() > stop - (o.ms || 500) * .45 && !o.w) break;
+    }
+    think.info = [dep, nodes, L[0].v]; return out(o.w && L[0].v < 29000 ? rnd(L.filter(x => x.v >= L[0].v - o.w)).m : L[0].m);
+  }
+  const perft = (s, d) => { load(s); const go = d => { let n = 0; for (const m of gen(false)) if (make(m)){ n += d > 1 ? go(d - 1) : 1; back(); } return n; }; return go(d); };
+  return {think, perft};
+}
+/* ================= Шахматы «Химия против Биологии»: боты, друзья, рейтинг ================= */
+/* Боты: имя, рейтинг, глубина, разброс, зевки, время мс, доля верных ответов, три фразы: начало, победа, поражение */
+const CHB = [
+  ['Амёба', 250, 1, 300, .35, 200, .5, 'Я только учусь. Не спеши, ладно?', 'Ого, я выиграла? Вот это деление!', 'Ты меня переварил. Ещё разок?'],
+  ['Инфузория', 400, 1, 180, .24, 200, .54, 'Реснички готовы, поплыли!', 'Проплыла прямо к победе!', 'Туфелька потеряла равновесие.'],
+  ['Рачок', 600, 1, 150, .19, 200, .57, 'Осторожно, у меня клешни!', 'Щёлк! И партия моя.', 'Придётся пятиться назад.'],
+  ['Лягушка', 800, 2, 175, .13, 300, .61, 'Прыгаю конём лучше всех.', 'Ква! Вот так прыжок!', 'Допрыгалась я сегодня.'],
+  ['Черепаха', 1000, 2, 130, .1, 300, .65, 'Тише едешь, дальше будешь.', 'Медленно, но верно.', 'Спрячусь в панцирь и подумаю.'],
+  ['Попугай', 1200, 2, 90, .07, 400, .69, 'Шах и мат! Шах и мат!', 'Повтор-ряю: я выиграл!', 'Кар-рамба! Как ты это сделал?'],
+  ['Осьминог', 1400, 3, 110, .05, 500, .74, 'Держу восемь планов сразу.', 'Все восемь планов сработали.', 'Ты распутал все мои щупальца.'],
+  ['Акула', 1600, 3, 70, .03, 600, .79, 'Чую каждую ошибку.', 'Ошибся один раз, и хватит.', 'Редко кто уплывает от меня с победой.'],
+  ['Кракен', 1800, 4, 45, .01, 900, .86, 'Из глубины видно всю доску.', 'Глубина не прощает.', 'Буря утихла. Победа твоя.'],
+  ['Капитан Углерод', 2000, 7, 8, 0, 1500, .95, 'Четыре связи, ноль ошибок.', 'Твёрдый как алмаз.', 'Впервые я превратился в графит.']];
+const CHX = (() => {
+  const g = gr, NM = {k: 'Король', q: 'Ферзь', r: 'Ладья', b: 'Слон', n: 'Конь', p: 'Пешка'}, TEAM = {w: 'Химия', b: 'Биология'}, SUB = {mix: 'Всё вместе', chem: 'Химия', bio: 'Биология'};
+  const WHO = {w: {k: 'Колба', q: 'Кристалл', r: 'Сундук реактивов', b: 'Пробирка', n: 'Молекула', p: 'Атом'}, b: {k: 'Сердце', q: 'ДНК', r: 'Черепаха', b: 'Росток', n: 'Лягушка', p: 'Клетка'}};
+  const HOW = {k: 'ходит на одну клетку в любую сторону. Его надо беречь: потеряли короля, проиграли.', q: 'самый сильный: ходит по прямой и наискосок на любое расстояние.', r: 'ходит только по прямой, вперёд, назад и вбок, на любое расстояние.', b: 'ходит только наискосок на любое расстояние.', n: 'прыгает буквой «Г»: две клетки прямо и одна вбок. Может перепрыгивать фигуры.', p: 'ходит вперёд на одну клетку, с начала можно на две. Ест наискосок. Дойдёт до края и станет любой фигурой.'};
+  const GL = {p: 'M12 3.500a3.700 3.700 0 0 1 2.300 6.600L16.200 17H7.800l1.900-6.900A3.700 3.700 0 0 1 12 3.500zM6 18h12v3H6z', r: 'M5.500 3.500h3.200v2.200h1.700V3.500h3.200v2.200h1.700V3.500h3.200v5.300l-2 1.700v5l1.600 1.700H5.900l1.600-1.700v-5l-2-1.700zM5 18.300h14v2.900H5z', b: 'M12 2.500a1.700 1.700 0 0 1 1.200 2.900c2.600 1.900 4.200 4.100 4.200 6.600 0 1.900-1 3.200-2.600 4V17H9.200v-1c-1.600-.8-2.600-2.100-2.600-4 0-2.500 1.600-4.700 4.200-6.600A1.700 1.700 0 0 1 12 2.500zM6 18.300h12v2.900H6z', n: 'M6.800 17.200c0-4 3.400-5 3.400-7.700L7.300 11.300 5.500 9l4.300-4.800.9-2.200 1.900 2c3.800.9 5.900 4.400 5.900 9.200v4zM5.500 18.300h13.500v2.900H5.500z', q: 'M4.500 6.500l3.300 4.300L9.300 4 12 9.600 14.700 4l1.500 6.800 3.300-4.300L17.600 17H6.400zM6 18.300h12v2.900H6z', k: 'M10.900 1.500h2.200v1.900h1.900v2.100h-1.900v1.900c3.200-1.400 6.200-.3 6.200 2.800 0 2.700-2 4.500-3 6.800H7.700c-1-2.300-3-4.100-3-6.800 0-3.100 3-4.200 6.200-2.800V5.500H9V3.400h1.900zM6.300 18.300h11.400v2.900H6.300z'};
+  const frog = () => `<path d="M28 150q-22 26-8 32 26 6 44-14zM172 150q22 26 8 32-26 6-44-14z" fill="${g('g')}"/><path d="M100 60q66 0 70 66 0 52-70 52t-70-52q4-66 70-66z" fill="${g('g')}"/><path d="M100 118q42 0 44 30-8 26-44 26t-44-26q2-30 44-30z" fill="#EFFFC2"/>${ball(62, 56, 27, 'g')}${ball(138, 56, 27, 'g')}${eyes(62, 138, 55, 17)}<path d="M68 106q32 22 64 0" stroke="#0E5B3A" stroke-width="7"/>`;
+  const eyes = (a, b, y, r, c = '#10202A') => [a, b].map(x => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x + (a + b > 2 * x ? 3 : -3)}" cy="${y + 2}" r="${r * .56}" fill="${c}"/><circle cx="${x - r * .1}" cy="${y - r * .24}" r="${r * .2}" fill="#fff"/>`).join('');
+  const hat = (y, k = 1) => `<g transform="translate(100 ${y}) scale(${k})"><path d="M-76 6Q-60-22-40-20-34-60 0-60T40-20Q60-22 76 6 40-6 0-6T-76 6z" fill="#1B2330"/><path d="M-76 6Q-40-10 0-10T76 6Q40-2 0-2T-76 6z" fill="#FFD447"/><circle cy="-34" r="11" fill="#FFF8E8"/><circle cx="-4" cy="-35" r="3" fill="#1B2330"/><circle cx="4" cy="-35" r="3" fill="#1B2330"/><path d="M-5-25h10v5H-5z" fill="#FFF8E8"/></g>`;
+  const FACE = [
+    () => `<path d="M62 32q40-22 62 8 46-4 48 38 22 34-14 54-4 44-48 38-40 24-60-12-42-10-26-52-16-46 38-74z" fill="${g('t')}" opacity=".95"/><path d="M62 32q40-22 62 8 46-4 48 38 22 34-14 54-4 44-48 38-40 24-60-12-42-10-26-52-16-46 38-74z" stroke="#D8FFF6" stroke-width="7" opacity=".8"/>${ball(134, 136, 17, 'v')}${ball(58, 140, 10, 'o')}${ball(150, 88, 8, 'y')}${eyes(76, 118, 84, 17)}<path d="M80 114q18 16 36 0" stroke="#08505A" stroke-width="7"/>`,
+    () => `<g stroke="#8DE8FF" stroke-width="6">${Array.from({length: 26}, (_, i) => { const a = i / 26 * 6.283; return `<path d="M${(100 + 52 * Math.cos(a)).toFixed()} ${(100 + 80 * Math.sin(a)).toFixed()}L${(100 + 72 * Math.cos(a)).toFixed()} ${(100 + 97 * Math.sin(a)).toFixed()}"/>`; }).join('')}</g><path d="M100 14q56 6 54 66t-26 90q-26 26-52 0-32-30-30-90t54-66z" fill="${g('b')}"/><path d="M62 118q34 22 58-8 6 34-22 48-26-4-36-40z" fill="#BFF3FF" opacity=".5"/>${ball(104, 144, 13, 'p')}${eyes(80, 120, 70, 17)}<path d="M84 100q16 14 32 0" stroke="#0E3C6E" stroke-width="7"/>`,
+    () => `<path d="M44 96Q10 84 14 46 30 20 52 34L38 54l24 0q-2 26-10 38zM156 96q34-12 30-50-16-26-38-12l14 20-24 0q2 26 10 38z" fill="${g('r')}"/><path d="M50 150l-26 22M58 162l-18 24M150 150l26 22M142 162l18 24" stroke="#A3222E" stroke-width="9"/><path d="M100 62q58 0 60 56 0 56-60 60-60-4-60-60 2-56 60-56z" fill="${g('r')}"/><path d="M78 68V40M122 68V40" stroke="#A3222E" stroke-width="9"/>${eyes(78, 122, 40, 19)}<path d="M74 122q26 24 52 0" stroke="#7A0E1A" stroke-width="7"/><path d="M58 146q42 24 84 0" stroke="#FFB0A8" stroke-width="5" opacity=".7"/>`,
+    frog,
+    () => OBJ.turtle(),
+    () => `<path d="M64 176q-10-66 4-98Q82 22 122 30q46 10 40 70-4 50-24 76z" fill="${g('r')}"/><path d="M64 176q-6-34 0-60 40 2 52 60z" fill="${g('y')}"/><path d="M112 176q8-40 40-52-4 32-14 52z" fill="${g('b')}"/><path d="M70 78Q26 74 24 112q10 14 22 2 10-10 32-6z" fill="#FFC23A" stroke="#8A5A00" stroke-width="4"/><path d="M30 100q18-8 40-4" stroke="#8A5A00" stroke-width="4"/><circle cx="104" cy="78" r="22" fill="#fff"/><circle cx="99" cy="80" r="11" fill="#10202A"/><circle cx="95" cy="75" r="4" fill="#fff"/>${hat(42, .8)}`,
+    () => `<g stroke-width="25" stroke="#7D3BC8">${['M60 128Q28 128 26 162 40 182 54 166', 'M80 138Q66 170 78 184', 'M120 138Q134 170 122 184', 'M140 128Q172 128 174 162 160 182 146 166'].map(d => `<path d="${d}"/>`).join('')}</g><path d="M100 22q62 2 60 66 0 52-60 54-60-2-60-54-2-64 60-66z" fill="${g('v')}"/><g fill="#F6C9E6" opacity=".9"><circle cx="64" cy="48" r="7"/><circle cx="82" cy="36" r="5"/><circle cx="136" cy="44" r="8"/></g>${eyes(76, 124, 82, 19)}<path d="M82 116q18 14 36 0" stroke="#3B1470" stroke-width="7"/>`,
+    () => `<path d="M100 26Q86 6 66 2q0 22 8 38zM34 150Q14 90 58 50t84 0 24 100q-66 36-132 0z" fill="${g('s')}"/><path d="M34 150Q14 90 58 50t84 0 24 100q-66 36-132 0z" fill="#2B5F8A" opacity=".45"/><path d="M44 154q-2-40 56-42 58 2 56 42-56 28-112 0z" fill="#F4F9FC"/><path d="M52 128q48-24 96 0-10 34-48 34t-48-34z" fill="#7A0E1A"/><path d="M54 127l10 14 9-19 10 16 9-19 8 18 9-18 9 19 10-16 9 19 10-14q-47-22-93 0z" fill="#fff"/><path d="M50 66l26 12M150 66l-26 12" stroke="#17324A" stroke-width="8"/>${eyes(66, 134, 88, 13)}`,
+    () => `<g stroke="#17405E" stroke-width="23">${['M58 130Q20 120 16 74', 'M142 130Q180 120 184 74', 'M70 142Q36 158 40 188', 'M130 142q34 16 30 46', 'M100 146v42'].map(d => `<path d="${d}"/>`).join('')}</g><g fill="#8DE8FF"><circle cx="16" cy="80" r="6"/><circle cx="26" cy="104" r="6"/><circle cx="184" cy="80" r="6"/><circle cx="174" cy="104" r="6"/><circle cx="100" cy="176" r="5"/></g><path d="M100 6q34 22 46 66 14 60-46 78-60-18-46-78 12-44 46-66z" fill="#1F5F86"/><path d="M100 6q34 22 46 66 14 60-46 78 34-60 0-144z" fill="#000" opacity=".22"/><path d="M54 78l36 18M146 78l-36 18" stroke="#06202F" stroke-width="9"/><circle cx="76" cy="102" r="17" fill="#FFE27A"/><circle cx="124" cy="102" r="17" fill="#FFE27A"/><path d="M76 90v24M124 90v24" stroke="#06202F" stroke-width="8"/><path d="M80 132q20-12 40 0" stroke="#06202F" stroke-width="7"/>`,
+    () => `<path d="M34 186q8-50 66-50t66 50z" fill="#1B2330"/><path d="M80 138l20 26 20-26v48H80z" fill="#D9303E"/><g fill="#FFD447"><circle cx="66" cy="170" r="6"/><circle cx="134" cy="170" r="6"/></g><path d="M50 80l22-34h56l22 34-50 70z" fill="${g('t')}"/><path d="M50 80h100L100 150z" fill="#fff" opacity=".28"/><path d="M72 46l10 34 18 70 18-70 10-34M50 80h100" stroke="#fff" stroke-width="4" opacity=".75"/>${eyes(82, 118, 88, 12)}<path d="M84 112q16 12 32 0" stroke="#08505A" stroke-width="6"/>${hat(56, .95)}`];
+  const ART = {
+    wk: () => `<path d="M84 30h32v48l44 72q10 28-22 30H62q-32-2-22-30l44-72z" fill="#D8F1FF" stroke="#1D5E9C" stroke-width="9"/><path d="M66 116h68l22 38q6 18-16 20H60q-22-2-16-20z" fill="${g('r')}"/><path d="M66 116h68" stroke="#FFC9C9" stroke-width="8"/><rect x="72" y="18" width="56" height="18" rx="9" fill="${g('b')}"/>${ball(86, 146, 11, 'y')}${ball(118, 154, 8, 'y')}<path d="M94 48v32l-22 36" stroke="#fff" stroke-width="8" opacity=".9"/>`,
+    wq: () => OBJ.crystal(), wr: () => OBJ.chest(), wn: () => OBJ.coral(), bk: () => OBJ.heart(), br: () => OBJ.turtle(), bn: frog,
+    wb: () => `<g transform="rotate(24 100 100)"><path d="M72 22h56v110a28 30 0 0 1-56 0z" fill="#CFEFFA" opacity=".85"/><path d="M76 84q24-10 48 0v48a24 26 0 0 1-48 0z" fill="${g('g')}"/><rect x="64" y="12" width="72" height="16" rx="8" fill="${g('s')}"/><path d="M84 40v86" stroke="#fff" stroke-width="9" opacity=".85"/><circle cx="108" cy="108" r="6" fill="#fff" opacity=".7"/><circle cx="98" cy="132" r="4.500" fill="#fff" opacity=".7"/></g>`,
+    wp: () => `<g stroke="#3D6FD0" stroke-width="9"><ellipse cx="100" cy="100" rx="84" ry="32" transform="rotate(32 100 100)"/><ellipse cx="100" cy="100" rx="84" ry="32" transform="rotate(-32 100 100)"/></g>${ball(100, 100, 27, 'r')}${ball(30, 57, 14, 'y')}${ball(170, 57, 14, 'y')}${ball(100, 141, 14, 'y')}`,
+    bb: () => `<path d="M100 146q-4-44 2-78" stroke="#9BE564" stroke-width="12"/><path d="M102 92Q92 28 172 22q6 68-70 70z" fill="#B6F26B"/><path d="M98 118Q90 58 22 62q4 60 76 56z" fill="#7DDC5A"/><path d="M108 86q22-30 48-48M90 112Q64 88 38 74" stroke="#EFFFC8" stroke-width="6"/><path d="M52 140h96l-13 42q-3 8-12 8H77q-9 0-12-8z" fill="${g('o')}"/><rect x="44" y="130" width="112" height="20" rx="10" fill="#FFC27A"/>`,
+    bq: () => Array.from({length: 9}, (_, i) => { const y = 14 + i * 21.5, a = Math.cos(i * .82) * 52, x = Math.round(100 + a), z = Math.round(100 - a), c = ['#FF8A7A', '#FFD75E', '#6FE3D6', '#C9A8FF'][i % 4], l = ball(x, y, 14, 'b'), r = ball(z, y, 14, 'p'); return `<path d="M${x} ${y}H${z}" stroke="${c}" stroke-width="9"/>${Math.sin(i * .82) > 0 ? r + l : l + r}`; }).join(''),
+    bp: () => `<circle cx="100" cy="100" r="78" fill="${g('t')}"/><circle cx="100" cy="100" r="78" stroke="#D8FFF6" stroke-width="9" opacity=".85"/>${ball(106, 104, 34, 'v')}${ball(62, 74, 13, 'o')}${ball(140, 146, 12, 'y')}${ball(142, 62, 10, 'p')}<path d="M46 74q12-26 38-34" stroke="#fff" stroke-width="11" opacity=".85"/>`
+  };
+  const cut = o => o.replace(/<ellipse[^>]*opacity="\.2\d?"\/>/, ''), MEM = {};
+  let classic = lsGet('chxcl', false);
+  function piece(p){
+    const id = p + classic; if (MEM[id]) return MEM[id];
+    const w = p < 'a', k = p.toLowerCase(), s = w ? 'w' : 'b', gl = (x, y, z, f) => `<path transform="translate(${x} ${y}) scale(${z})" d="${GL[k]}" fill="${f}"/>`;
+    return MEM[id] = `<svg class="xpc" viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="50" cy="92" rx="34" ry="6" fill="#000" opacity=".3"/><circle cx="50" cy="51" r="44" fill="${w ? '#8C1A26' : '#04251C'}"/><circle cx="50" cy="48" r="44" fill="${w ? '#D9303E' : '#7FD069'}"/><circle cx="50" cy="48" r="37.500" fill="url(#g_ch${s})"/>`
+      + (classic ? gl(18.500, 16, 2.65, w ? '#8C1A26' : '#E9FFD0') : `<g transform="translate(${k === 'p' ? 19 : 16} ${k === 'k' || k === 'p' ? 17 : 14}) scale(${k === 'p' ? .31 : k === 'k' ? .33 : .34})">${cut(ART[s + k]())}</g>${k === 'k' ? `<path d="M35 17l-3-14 10 6 8-9 8 9 10-6-3 14z" fill="${g('y')}" stroke="#8A5A00" stroke-width="1.500"/>` : ''}<circle cx="80" cy="79" r="17" fill="${w ? '#8C1A26' : '#04251C'}" stroke="${w ? '#FFE9C4' : '#C8F5B0'}" stroke-width="3"/>${gl(68.500, 67, .96, '#fff')}`) + '</svg>';
+  }
+  const face = i => `<svg class="xfc" viewBox="0 0 200 200" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="${['#FFE9B8', '#FFD9C2', '#CDEFF3', '#FFE3A8', '#D6F3D0', '#BFE9F5', '#FFE1EC', '#CFE6F5', '#FFD9A0', '#FFC9B0'][i]}"/><g transform="translate(20 21) scale(.8)">${cut(FACE[i]())}</g></svg>`;
+  const mono = (n, k = 0) => `<i class="xmo" style="--h:${[...String(n)].reduce((a, c) => a + c.charCodeAt(0) * 7, 0) % 360}">${esc(String(n).trim().split(/\s+/).slice(0, 2).map(x => x[0]).join('').toUpperCase())}${k ? '<u></u>' : ''}</i>`;
+  const star = n => `<span class="xst" aria-label="Звёзд: ${n} из 3">${[1, 2, 3].map(i => `<svg viewBox="0 0 24 24" class="${i <= n ? 'xo' : ''}"><path d="M12 2l3 6.600 7.200.800-5.300 4.900 1.400 7.100L12 17.800l-6.300 3.600 1.400-7.100L1.800 9.400 9 8.600z"/></svg>`).join('')}</span>`;
+
+  /* ---------- Сила бота считается в отдельном потоке, чтобы экран не замирал ---------- */
+  let WK = null, core = null, jobs = {}, jid = 0;
+  const avoid = (s, keys) => CH.legal(s).filter(m => keys.includes(CH.key(CH.make(s, m)))).map(CH.text);
+  function here(s, o, bad){ core = core || chCore(); const m = core.think(s, o, m => bad.includes(CH.text(m))); return m && CH.text(m); }
+  function think(s, o, keys){
+    const bad = avoid(s, keys), fin = t => t && CH.find(s, t);
+    if (WK === null) try { WK = new Worker(URL.createObjectURL(new Blob([`const CH=(${chRules})(),C=(${chCore})();onmessage=e=>{const d=e.data,m=C.think(d.s,d.o,m=>d.bad.includes(CH.text(m)));postMessage({i:d.i,t:m&&CH.text(m)})}`], {type: 'text/javascript'}))); WK.onmessage = e => { const j = jobs[e.data.i]; if (j){ delete jobs[e.data.i]; j(e.data.t); } }; WK.onerror = () => { WK = false; }; } catch (e){ WK = false; }
+    if (!WK) return new Promise(r => setTimeout(() => r(fin(here(s, o, bad))), 30));
+    return new Promise(r => { const i = ++jid; jobs[i] = t => r(fin(t)); WK.postMessage({i, s, o, bad}); setTimeout(() => { if (jobs[i]){ delete jobs[i]; WK = false; r(fin(here(s, o, bad))); } }, (o.ms || 500) + 4000); });
+  }
+
+  /* ---------- Общее ---------- */
+  const auth = () => [S.student.email || '', S.student.tok || ''], $ = s => document.querySelector('#chs ' + s), on = (s, f) => { const b = $(s); if (b) b.onclick = f; }, err = e => String(e && e.message || e).replace(/^(Exception|Error):\s*/, '');
+  const P = Object.assign({me: 'r', q: 'mix'}, lsGet('chxp', {})), keep = () => lsSet('chxp', P);
+  let ME = lsGet('chxme', null), G = null, NET = null, tick = 0, seenInv = {}, qTimer = null;
+  const stars = () => Object.assign({}, lsGet('chxb', {}), (ME && ME.b) || {});
+  const alive = t => t === tick && document.getElementById('chs');
+  function page(html, back, bare){ // новый экран: старые таймеры гаснут по счётчику tick
+    tick++; clearInterval(qTimer); app.innerHTML = `<div class="chs ${bare ? 'xgm' : 'wrap'}" id="chs">${bare ? '' : topBar(back)}${html}</div>`; world(mapMir()); helperFab(!bare); if (!bare){ bindTop(); on('#backCat', () => goBack()); } window.scrollTo(0, 0); return tick;
+  }
+  function sheet(html, cls){ const d = document.createElement('div'); d.className = 'xsh ' + (cls || ''); d.innerHTML = `<div class="xbox" role="dialog" aria-modal="true">${html}</div>`; document.getElementById('chs').appendChild(d); return d; }
+  const seg = (n, l) => `<div class="xseg">${l.map(x => `<button data-n="${n}" data-v="${x[0]}" class="${P[n] === x[0] ? 'xo' : ''}">${x[1]}</button>`).join('')}</div>`;
+  const segOn = d => d.querySelectorAll('.xseg button').forEach(b => b.onclick = () => { P[b.dataset.n] = b.dataset.v; keep(); sfx('tap'); b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('xo', x === b)); });
+  const subSeg = () => `<b class="xl">Вопросы</b>${seg('q', [['mix', 'Всё вместе'], ['chem', 'Химия'], ['bio', 'Биология']])}`;
+  async function loadMe(){ ME = await api('chessMe', ...auth()); lsSet('chxme', {r: ME.r, g: ME.g, w: ME.w, l: ME.l, d: ME.d, b: ME.b}); if (ME.inv) calls(ME.inv); return ME; }
+
+  function relog(b){ b.innerHTML = `<div class="xpan"><b>Подтвердите, что это вы</b><br>Чтобы играть с друзьями и получить рейтинг, войдите один раз по своей почте и PIN. Если забыли PIN, учитель даст новый.<br><button class="xbtn xg">Войти</button></div>`; b.querySelector('button').onclick = () => { sfx('tap'); NAV.game = null; studentLogin('in'); }; }
+  /* ---------- Доступ: шахматы работают по подписке, проверяет сервер ---------- */
+  const can = () => !!(S.data && S.data.prem && S.data.prem.ch), setCan = v => { if (S.data) S.data.prem = Object.assign({}, S.data.prem, {ch: v}); };
+  const shut = e => /по подписке/.test(err(e)), lockBox = () => `<div class="xpan xlock"><div class="xrowf">${[3, 6, 5, 9].map(face).join('')}</div><h2>Шахматы открыты по подписке</h2><p>10 ботов, партии с друзьями на рейтинг и вопросы по химии и биологии за каждую фигуру.</p><button class="xbtn xg xw" data-prem="1">Получить доступ</button></div>`;
+  const lockOn = b => { b.innerHTML = lockBox(); b.querySelector('[data-prem]').onclick = () => { sfx('tap'); navPush(); renderPremium(); window.scrollTo(0, 0); }; };
+  function locked(){
+    NAV.game = () => renderSubjects(); const t = page('<h1 class="hi">Шахматы</h1><div id="xLk0"></div>', 'На карту'); lockOn($('#xLk0'));
+    api('chessMe', ...auth()).then(r => { setCan(true); if (alive(t)){ ME = r; menu(); } }).catch(e => { if (alive(t) && /Войдите/.test(err(e))){ $('.xlock').insertAdjacentHTML('beforeend', '<button class="xbtn xw" id="xIn">Доступ уже есть? Войти по почте и PIN</button>'); on('#xIn', () => { sfx('tap'); NAV.game = null; studentLogin('in'); }); } }); // доступ могли открыть только что
+  }
+  function gate(b, e){ if (shut(e)){ setCan(false); lockOn(b); } else if (/Войдите/.test(err(e))) relog(b); else b.innerHTML = `<div class="xpan">${esc(err(e))}</div>`; }
+  /* ---------- Меню ---------- */
+  function open(){ sfx('tap'); navPush(); can() ? menu() : locked(); }
+  function menu(){
+    NAV.game = () => renderSubjects(); G = null; NET = null; const old = lsGet('chxg', null), t = page(`<div class="xhero"><span>${piece('K')}</span><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M22 18l50 56M78 18L28 74" stroke="#5A3416" stroke-width="13"/><path d="M22 18l50 56M78 18L28 74" stroke="#F4F8FA" stroke-width="8"/><path d="M62 82l20-20M38 82L18 62" stroke="#D9A33A" stroke-width="9"/><path d="M74 76l12 12M26 76L14 88" stroke="#6B3D1A" stroke-width="10"/></svg><span>${piece('k')}</span></div><h1 class="hi">Шахматы</h1>
+      <div class="xme" id="xMe"></div><div id="xLive"></div>${old ? `<button class="xbtn xg2 xw" id="xOld">Продолжить партию: ${esc(CHB[old.bot][0])}</button>` : ''}
+      <div class="xtl"><button id="xB"><span class="xar">${face(3)}${face(6)}</span><b>Играть с ботом</b><small>10 соперников: от 250 до 2000</small></button><button id="xF"><span class="xar">${mono('Азиз Б', 1)}${mono('Мадина К', 1)}</span><b>Вызвать друга</b><small>партия на рейтинг, по 10 минут</small></button></div>
+      <div class="xrow"><button class="xbtn" id="xT">Рейтинг</button><button class="xbtn" id="xH">Как играть</button></div>`, 'На карту');
+    const me = () => { const st = Object.values(stars()).reduce((a, x) => a + x, 0); $('#xMe').innerHTML = `<div><b>${ME && ME.r ? ME.r : '—'}</b><span>рейтинг</span></div><div><b>${ME ? `${ME.w || 0} / ${ME.l || 0}` : '—'}</b><span>победы / поражения</span></div><div><b>${st} из 30</b><span>звёзд за ботов</span></div>`; };
+    me(); on('#xB', () => { sfx('tap'); navPush(); bots(); }); on('#xF', () => { sfx('tap'); navPush(); friends(); }); on('#xT', () => { sfx('tap'); navPush(); top(); }); on('#xH', how); on('#xOld', () => { sfx('tap'); navPush(); G = old; classic = lsGet('chxcl', false); board(); resume(); });
+    loadMe().then(() => { if (!alive(t)) return; me(); live(ME.live); }).catch(e => { if (!alive(t)) return; if (shut(e)){ setCan(false); return locked(); } if (/Войдите/.test(err(e))) relog($('#xLive')); }); inbox(t); syncQ();
+  }
+  const live = l => { const b = $('#xLive'); if (!b) return; b.innerHTML = l ? '<button class="xbtn xg xw">Вернуться к партии с другом</button>' : ''; if (l) b.firstChild.onclick = () => { sfx('tap'); navPush(); netOpen(l.id, l.tk); }; };
+  function inbox(t){ setTimeout(async () => { if (!alive(t)) return; if (!document.hidden) try { const r = await api1('chessInbox', ...auth()); calls(r.inv); if (alive(t)) live(r.live); } catch (e){} inbox(t); }, 7000); }
+
+  /* ---------- Боты ---------- */
+  function bots(){
+    NAV.game = menu; const st = stars(); page(`<h1 class="hi">Кто твой соперник?</h1><div class="xbots">${CHB.map((b, i) => `<button data-i="${i}">${face(i)}<b>${b[0]}</b><em>${b[1]}</em>${star(st[i] || 0)}</button>`).join('')}</div><p class="xnote">Число показывает силу. За победу даётся до трёх звёзд: победил, без подсказок, без возврата хода. На твой рейтинг боты не влияют.</p>`, 'Шахматы');
+    document.querySelectorAll('.xbots button').forEach(b => b.onclick = () => { sfx('tap'); const i = +b.dataset.i, B = CHB[i], d = sheet(`<div class="xbig">${face(i)}</div><h2>${B[0]}, ${B[1]}</h2><p class="xsp">${B[7]}</p><b class="xl">За кого играешь</b>${seg('me', [['w', 'Химия'], ['b', 'Биология'], ['r', 'Случайно']])}${subSeg()}<div class="xrow"><button class="xbtn xg" id="xGo">Играть</button><button class="xbtn" id="xNo">Назад</button></div>`); segOn(d); d.onclick = e => { if (e.target === d) d.remove(); }; on('#xNo', () => d.remove()); on('#xGo', () => { sfx('tap'); navPush(); start(i); }); });
+  }
+  function start(i){ const s = CH.start(); G = {s, keys: [CH.key(s)], me: P.me === 'r' ? (Math.random() < .5 ? 'w' : 'b') : P.me, bot: i, q: P.q, cap: {w: [], b: []}, undo: [], undos: 3, hints: CHB[i][1] <= 600 ? 99 : 3, uh: 0, uu: 0, good: 0, asked: 0, miss: [], used: [], last: null, sel: -1, hint: null, over: '', msg: ''}; board(); resume(CHB[i][7]); }
+  function resume(hi){ G.busy = false; if (G.s.t === G.me) say(hi ? `<b>${CHB[G.bot][0]}:</b> ${hi} <b>Ваш ход.</b>` : ''); else { if (hi) say(`<b>${CHB[G.bot][0]}:</b> ${hi}`); ai(); } }
+
+  /* ---------- Друзья ---------- */
+  function level(then){
+    const d = sheet(`<h2>Как ты играешь в шахматы?</h2><p>От этого зависит первый рейтинг. Потом он сам станет точным.</p><div class="xlv">${[[400, 'Только учусь', 'знаю не все ходы'], [800, 'Знаю правила', 'играл несколько раз'], [1200, 'Играю хорошо', 'часто выигрываю']].map(x => `<button data-r="${x[0]}"><b>${x[1]}</b><small>${x[2]}</small><em>${x[0]}</em></button>`).join('')}</div>`);
+    d.querySelectorAll('[data-r]').forEach(b => b.onclick = async () => { sfx('tap'); d.querySelectorAll('button').forEach(x => { x.disabled = true; }); try { ME = await api('chessLevel', ...auth(), +b.dataset.r); d.remove(); then(); } catch (e){ d.remove(); toast(err(e)); } });
+  }
+  let PL = null;
+  async function friends(){
+    NAV.game = menu; const t = page('<h1 class="hi">Кого вызовешь?</h1><div id="xL"><div class="loading" style="min-height:140px">Ищем игроков…</div></div>', 'Шахматы');
+    try { await loadMe(); if (!alive(t)) return; if (!ME.r) return level(() => { if (alive(t)) friends(); }); PL = await api('chessPlayers', ...auth()); } catch (e){ if (alive(t)) gate($('#xL'), e); return; }
+    if (!alive(t)) return; $('#xL').innerHTML = `<div class="xpan"><div class="xmy"><b>${ME.r}</b><span>твой рейтинг</span></div>${subSeg()}<button class="xbtn xg xw" id="xLk">Позвать друга по ссылке</button></div><input class="field" id="xQ" placeholder="Найти по имени или классу" aria-label="Найти по имени или классу"><div class="xpl" id="xP"></div>`;
+    segOn($('#xL')); on('#xLk', () => invite(null)); const q = $('#xQ'); q.oninput = () => list(q.value); list(''); inbox(t);
+    (function again(){ setTimeout(async () => { if (!alive(t)) return; if (!document.hidden) try { PL = await api1('chessPlayers', ...auth()); if (alive(t)) list(q.value); } catch (e){} again(); }, 30000); })();
+  }
+  function list(q){
+    const my = lc(S.student.cls), f = lc(q || '').trim(), l = PL.filter(x => !f || lc(x.n + ' ' + x.c).includes(f)).sort((a, b) => b.on - a.on || (lc(b.c) === my) - (lc(a.c) === my) || a.n.localeCompare(b.n, 'ru')), box = $('#xP'); if (!box) return;
+    box.innerHTML = (l.length ? '' : '<p class="xnote">Никого не нашли. Здесь видны только ученики, у которых открыты шахматы.</p>') + l.slice(0, 60).map(x => `<div>${mono(x.n, x.on)}<span><b>${esc(x.n)}</b><small>${esc(x.c)} · ${x.r ? 'рейтинг ' + x.r : 'ещё не играл(а)'}${x.on ? ' · <u>в сети</u>' : ''}</small></span><button class="xbtn" data-k="${esc(x.k)}">Вызвать</button></div>`).join('') + (l.length > 60 ? '<p class="xnote">Показаны первые 60. Найди друга по имени.</p>' : '');
+    box.querySelectorAll('[data-k]').forEach(b => b.onclick = () => invite(PL.find(x => x.k === b.dataset.k)));
+  }
+  async function invite(x){ // x — ученик из списка, null — по ссылке
+    sfx('tap'); let id; try { id = (await api('chessInvite', ...auth(), x ? x.k : '', P.q)).id; } catch (e){ return toast(err(e)); } if (!document.getElementById('chs')) return;
+    const url = (IN_GAS ? 'https://daminovotabek785-byte.github.io/' : location.origin + location.pathname) + '?shah=' + id, tx = 'Сыграем в шахматы «Химия против Биологии»? Нажми на ссылку, я жду тебя в игре.', T0 = Date.now(), max = x ? 180 : 900;
+    const d = sheet(`<div class="xwt">${x ? mono(x.n, x.on) : piece('N')}</div><h2>${x ? 'Ждём ответа: ' + esc(x.n) : 'Отправь ссылку другу'}</h2><p>${x ? (x.on ? 'Вызов уже появился у друга на экране или появится в течение минуты.' : 'Друга сейчас нет в сети. Отправь ему ссылку, так быстрее.') : 'Друг откроет ссылку, и партия начнётся сама. Не закрывай эту страницу.'}</p><div class="xrow"><a class="xbtn xg" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(tx)}">Отправить в Telegram</a><button class="xbtn" id="xCp">Скопировать ссылку</button></div><p class="xtm" id="xTm"></p><button class="xbtn" id="xCn">Отменить вызов</button>`);
+    on('#xCp', async () => { try { await navigator.clipboard.writeText(url); } catch (e){ const a = document.createElement('textarea'); a.value = url; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (_){} a.remove(); } toast('Ссылка скопирована'); });
+    let done = false; const stop = () => { done = true; document.removeEventListener('visibilitychange', vis); d.remove(); }; on('#xCn', () => { stop(); api('chessCancel', ...auth(), id).catch(() => {}); });
+    const look = async () => { if (done || !d.isConnected) return stop(); try { const r = await api1('chessWait', ...auth(), id); if (done) return; if (r.st === 'yes'){ stop(); sfx('win'); navPush(); return netOpen(r.id, r.tk); } if (r.st !== 'wait'){ stop(); return toast(r.st === 'no' ? 'Друг сейчас не может играть' : 'Друг не ответил на вызов'); } } catch (e){} };
+    const vis = () => { if (!document.hidden) look(); }; document.addEventListener('visibilitychange', vis);
+    (function sec(){ if (done) return; if (!d.isConnected) return stop(); const l = Math.max(0, max - Math.round((Date.now() - T0) / 1000)); $('#xTm').textContent = `Вызов действует ещё ${l / 60 | 0}:${String(l % 60).padStart(2, '0')}`; setTimeout(sec, 1000); })(); (async function loop(){ while (!done && d.isConnected){ await new Promise(r => setTimeout(r, 3000)); await look(); } })();
+  }
+  /* Вызов пришёл: карточка сверху на любом экране, кроме заданий и партий */
+  function calls(l, any){
+    (l || []).forEach(v => { if (seenInv[v.id] || document.getElementById('xcall') || !(any || document.getElementById('dock'))) return; seenInv[v.id] = 1; sfx('good'); call(v, 170000); });
+  }
+  function call(v, ms){
+    const d = document.createElement('div'); d.id = 'xcall'; d.setAttribute('role', 'alertdialog'); d.innerHTML = `${mono(v.n, 1)}<span><b>${esc(v.n)}</b><small>${esc(v.c)}, рейтинг ${v.r}: зовёт на шахматы. Вопросы: ${SUB[v.sub].toLowerCase()}</small></span><div><button class="xbtn xg">Играть</button><button class="xbtn">Не сейчас</button></div>`; document.body.appendChild(d);
+    const b = d.querySelectorAll('button'), off = () => d.remove(), tm = setTimeout(off, ms); b[1].onclick = () => { clearTimeout(tm); off(); api('chessAnswer', ...auth(), v.id, false).catch(() => {}); }; b[0].onclick = () => { clearTimeout(tm); off(); accept(v.id); };
+  }
+  async function accept(id){
+    sfx('tap'); navPush(); NAV.game = menu; const t = page('<div class="loading" style="min-height:240px">Садимся за доску…</div>', 'Шахматы');
+    try { await loadMe(); if (!alive(t)) return; if (!ME.r) return level(() => accept2(id, t)); accept2(id, t); } catch (e){ if (alive(t)){ toast(err(e)); menu(); } }
+  }
+  async function accept2(id, t){ try { const r = await api('chessAnswer', ...auth(), id, true); if (alive(t)) netOpen(r.id, r.tk); } catch (e){ if (alive(t)){ toast(err(e)); menu(); } } }
+  /* Пришли по ссылке ?shah=… */
+  let LINK = (/[?&]shah=(v\w+)/.exec(location.search) || [])[1];
+  async function link(){ if (!LINK || !S.student || !S.data) return; if (!S.student.tok) return toast('Чтобы сыграть с другом, войдите по почте и PIN'), studentLogin('in'); const id = LINK; LINK = null; try { const v = await api('chessCall', ...auth(), id); if (!v) return toast('Эта ссылка на партию уже устарела'); if (v.mine) return toast('Это ваша ссылка. Отправьте её другу'); seenInv[id] = 1; call(v, 600000); } catch (e){ if (shut(e)){ navPush(); setCan(false); locked(); } else toast(err(e)); } }
+
+  /* ---------- Рейтинг ---------- */
+  const rows = l => l.map((x, i) => `<div class="${x.me ? 'xo' : ''}"><i class="xn">${i + 1}</i>${mono(x.n)}<span><b>${esc(x.n)}</b><small>${esc(x.c)}${x.g ? ` · побед ${x.w}, поражений ${x.l}, ничьих ${x.d}` : ''}${x.b >= 0 ? ` · победил(а) бота: ${CHB[x.b][0]}` : ''}</small></span><em>${x.r || '—'}</em></div>`).join('');
+  async function ratingInto(box){
+    box.innerHTML = '<div class="loading" style="min-height:120px">Загружаем рейтинг…</div>'; let d; try { d = await api('chessTop', ...auth()); } catch (e){ if (box.isConnected) gate(box, e); return; } if (!box.isConnected) return;
+    const draw = m => { const l = d[m]; box.innerHTML = `<div class="xseg"><button data-m="cls" class="${m === 'cls' ? 'xo' : ''}">Мой класс</button><button data-m="all" class="${m === 'all' ? 'xo' : ''}">Все ученики</button></div>${l.length ? `<div class="xpl">${rows(l)}</div>` : '<div class="xpan">Пока никто не играл. Стань первым!</div>'}${d.rank ? `<p class="xnote">Твоё место среди всех: ${d.rank} из ${d.total}</p>` : ''}`; box.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { sfx('tap'); draw(b.dataset.m); }); }; draw(d.cls.length > 1 ? 'cls' : 'all');
+  }
+  function top(){ NAV.game = menu; page('<h1 class="hi">Рейтинг шахмат</h1><div id="xR"></div>', 'Шахматы'); ratingInto($('#xR')); }
+
+  /* ---------- Вопросы: короткие, из тестов, викторин и «Миллионера» ----------
+   Каждый вопрос ученик видит один раз, даже в разных партиях: отпечатки заданных вопросов хранятся на устройстве и на сервере. */
+  const QX = {}, HARD = /Δ|p[HНОO]+\b|kkal|kJ|°|Aᵣ|A_r|Ar\(|\[|\{|\d\s*(г|кг|g|л|мл|моля?|mol|sek|litr)([^а-яa-z]|$)|mol\/|процент|масс|объ[её]м|концентрац|рассчит|вычисл|растворимост|рисун|изображ|^Отметьте/i;
+  const QC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  function qh(t){ let h = 2166136261; for (const c of lc(t).replace(/[^а-яёa-z0-9₀-₉⁰-⁹]/g, '')) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; return QC[h & 63] + QC[h >> 6 & 63] + QC[h >> 12 & 63] + QC[h >> 18 & 63]; }
+  const cut4 = t => String(t || '').match(/.{4}/g) || [];
+  let UQ = null, UK = '', SV = null, syncing = false;
+  const used = () => { const k = lsKey('chxu'); if (UK !== k){ UK = k; UQ = new Set(cut4(lsGet('chxu', ''))); SV = null; } return UQ; }, keepQ = () => lsSet('chxu', [...used()].join(''));
+  async function syncQ(){ // список общий для телефона и компьютера ученика
+    const u = used(); if (syncing) return; syncing = true;
+    try { if (!SV){ SV = new Set(cut4((await api1('chessUsed', ...auth(), '')).u)); if (u === UQ){ SV.forEach(x => u.add(x)); keepQ(); } } const add = [...u].filter(x => !SV.has(x)); if (add.length && u === UQ){ await api1('chessUsed', ...auth(), add.join('')); add.forEach(x => SV && SV.add(x)); } } catch (e){} syncing = false;
+  }
+  function pool(k){
+    const key = k + (S.data.ver || ''); if (QX[key] && QX[key].length) return QX[key]; const a = [], seen = {};
+    subjGames(k).filter(x => (x.type === 'test' || x.type === 'quiz' || x.type === 'million') && x.source).forEach(x => PARSE.quiz(x.source).items.forEach(t => { const h = qh(t.q); if (!seen[h] && t.options.length > 2 && t.options.length < 6 && t.q.length < 130 && t.options.every(o => o.length < 60) && !HARD.test(t.q)){ seen[h] = 1; a.push({q: t.q, options: t.options, correct: t.correct, h}); } })); return QX[key] = a;
+  }
+  function pickQ(){
+    const u = used(), P2 = G.q === 'mix' ? ['chem', 'bio'] : [G.q], free = () => P2.map(k => pool(k).filter(t => !u.has(t.h) && !G.used.includes(t.h))).filter(a => a.length); let f = free();
+    if (!f.length){ // все вопросы уже были: новый круг
+      const all = P2.flatMap(pool); if (!all.length) return null; all.forEach(t => u.delete(t.h)); SV = new Set(u); syncing = true; api('chessUsed', ...auth(), [...u].join(''), 1).catch(() => {}).then(() => { syncing = false; }); f = free(); if (!f.length){ G.used = []; f = free(); } toast('Ты ответил на все вопросы! Начинаем новый круг');
+    }
+    const a = f[Math.floor(Math.random() * f.length)], q = a[Math.floor(Math.random() * a.length)]; u.add(q.h); G.used.push(q.h); keepQ(); if (G.used.length % 5 === 0) syncQ(); return q;
+  }
+
+  /* ---------- Доска ---------- */
+  const EM = {w: 'K', b: 'k'}, op = () => CH.opp(G.me), foe = () => NET ? NET[op()].n : CHB[G.bot][0], sv = () => { if (!NET) lsSet('chxg', G && !G.over ? {...G, sel: -1, hint: null, busy: false} : null); };
+  function board(){
+    if (!NET) NAV.game = () => { sv(); menu(); }; else NAV.game = menu; const me = G.me, idx = Array.from({length: 64}, (_, i) => me === 'w' ? i : 63 - i);
+    const t = page(`<div class="xmain"><div class="xsd" id="sO"></div><div class="xwd"><div class="xbd" id="cB">${idx.map((i, n) => `<button class="xq ${(i % 8 + (i >> 3)) % 2 ? 'xd' : ''}" data-i="${i}">${n % 8 === 0 ? `<i class="xr">${8 - (i >> 3)}</i>` : ''}${n > 55 ? `<i class="xf">${'abcdefgh'[i % 8]}</i>` : ''}<span></span></button>`).join('')}</div></div><div class="xsd" id="sM"></div></div>
+      <div class="xinf"><div class="xsay" id="cSay" aria-live="polite"></div><div id="xOf"></div><div class="xrow">${NET ? '<button class="xbtn" id="bD">Ничья</button><button class="xbtn" id="bG">Сдаться</button>' : '<button class="xbtn" id="bH"></button><button class="xbtn" id="bU"></button>'}<button class="xbtn" id="bV">${classic ? 'Научные фигуры' : 'Обычные фигуры'}</button><button class="xbtn" id="bR">Как играть</button><button class="xbtn" id="bQ">Выйти</button></div></div>`, '', 1);
+    document.querySelectorAll('.xq').forEach(b => b.onclick = () => tap(+b.dataset.i)); on('#bH', hint); on('#bU', undo); on('#bR', how); on('#bQ', () => goBack());
+    on('#bV', () => { classic = !classic; lsSet('chxcl', classic); sfx('tap'); document.querySelectorAll('.xq span').forEach(x => { x.dataset.p = ''; }); $('#bV').textContent = classic ? 'Научные фигуры' : 'Обычные фигуры'; draw(); });
+    on('#bD', e => { sfx('tap'); netEnd('draw'); toast('Предложение ничьей отправлено'); }); on('#bG', () => { const b = $('#bG'); if (b.dataset.a) return netEnd('resign'); b.dataset.a = 1; b.textContent = 'Точно сдаться?'; setTimeout(() => { if (b.isConnected){ b.dataset.a = ''; b.textContent = 'Сдаться'; } }, 3000); });
+    draw(); return t;
+  }
+  function side(el, s){
+    const won = G.cap[s], V = {p: 1, n: 3, b: 3, r: 5, q: 9}, v = l => l.reduce((a, p) => a + V[CH.low(p)], 0), d = v(won) - v(G.cap[CH.opp(s)]), mine = s === G.me;
+    el.className = 'xsd ' + (G.s.t === s && !G.over ? 'xn1' : ''); el.innerHTML = `<span class="xav">${NET ? (mine ? piece(EM[s]) : mono(NET[s].n, 1)) : mine ? piece(EM[s]) : face(G.bot)}</span><div><b>${mine ? 'Вы' : esc(foe())}${NET ? ` <small>${NET[s].r}</small>` : mine ? '' : ` <small>${CHB[G.bot][1]}</small>`} · ${TEAM[s]}</b><div class="xcw">${won.length ? won.map(p => piece(p)).join('') : '<small>пока никого не съели</small>'}${d > 0 ? `<em>+${d}</em>` : ''}</div></div>${NET ? `<span class="xck" data-s="${s}"></span>` : `<span class="xth" ${!mine && G.busy ? '' : 'hidden'}><i></i><i></i><i></i></span>`}`;
+  }
+  function draw(anim){
+    const s = G.s, mv = G.sel >= 0 ? CH.legal(s).filter(m => m.f === G.sel) : [], chk = CH.inCheck(s) ? s.b.indexOf(EM[s.t]) : -1; if (!$('#cB')) return;
+    document.querySelectorAll('#cB .xq').forEach(b => {
+      const i = +b.dataset.i, p = s.b[i], sp = b.querySelector('span'), k = p + classic; if (sp.dataset.p !== k){ sp.dataset.p = k; sp.innerHTML = p ? piece(p) : ''; }
+      const m = mv.find(x => x.to === i), c = b.classList; c.toggle('xs', i === G.sel); c.toggle('xm', !!m && !m.cap); c.toggle('xc', !!m && !!m.cap); c.toggle('xt', !!G.last && (G.last.f === i || G.last.to === i)); c.toggle('xk', i === chk); c.toggle('xh', !!G.hint && (G.hint.f === i || G.hint.to === i));
+      b.setAttribute('aria-label', CH.name(i) + (p ? `, ${NM[CH.low(p)]}, ${WHO[CH.side(p)][CH.low(p)]}, ${TEAM[CH.side(p)]}` : ', пусто') + (m ? ', можно сходить' : ''));
+    });
+    if (anim){ const a = $(`.xq[data-i="${anim.f}"]`), z = $(`.xq[data-i="${anim.to}"] span`), A = a.getBoundingClientRect(), Z = z.parentNode.getBoundingClientRect(); z.style.cssText = `transition:none;transform:translate(${A.left - Z.left}px,${A.top - Z.top}px);z-index:5`; z.getBoundingClientRect(); z.style.transition = 'transform .26s ease-out'; z.style.transform = ''; setTimeout(() => { z.style.cssText = ''; }, 300); }
+    side($('#sO'), op()); side($('#sM'), G.me); if (NET) clock();
+    const off = G.s.t !== G.me || G.busy || !!G.over; if ($('#bH')){ $('#bH').textContent = G.hints > 50 ? 'Подсказка' : `Подсказка: ${G.hints}`; $('#bH').disabled = off || !G.hints; $('#bU').textContent = `Вернуть ход: ${G.undos}`; $('#bU').disabled = off || !G.undos || !G.undo.length; }
+  }
+  function say(t){ G.msg = t || (CH.inCheck(G.s) ? '<b>Шах!</b> На вашего короля напали. Спасите его: уйдите, закройтесь или съешьте нападающего (сейчас без вопроса).' : '<b>Ваш ход.</b> Нажмите на свою фигуру, и доска покажет, куда ей можно.'); const e = $('#cSay'); if (e) e.innerHTML = G.msg; }
+  function boom(i, good){ const b = $(`.xq[data-i="${i}"]`); if (!b) return; const e = document.createElement('div'); e.className = 'xbm'; e.innerHTML = Array.from({length: 12}, (_, n) => `<i style="--a:${n * 30}deg;background:${good ? ['#FFD447', '#FF8A5B', '#fff', '#6FE3D6'][n % 4] : ['#9FB4BD', '#5B6C78'][n % 2]}"></i>`).join(''); b.appendChild(e); setTimeout(() => e.remove(), 700); }
+  function tap(i){
+    if (G.over || G.busy || G.s.t !== G.me) return; const p = G.s.b[i], ms = CH.legal(G.s);
+    if (G.sel >= 0){ const c = ms.filter(m => m.f === G.sel && m.to === i); if (c.length) return c.length > 1 ? promote(c) : want(c[0]); }
+    G.hint = null; if (p && CH.side(p) === G.me){ sfx('tap'); const same = G.sel === i; G.sel = same ? -1 : i; draw(); if (same) return say(); const k = CH.low(p); return say(`<b>${NM[k]} · ${WHO[G.me][k]}</b>: ${HOW[k]}${ms.some(m => m.f === i) ? '' : ' <u>Сейчас этой фигуре некуда ходить.</u>'}`); }
+    G.sel = -1; draw(); say(p ? `<b>${NM[CH.low(p)]} · ${WHO[CH.side(p)][CH.low(p)]}</b>: чужая фигура. Чтобы её съесть, сначала выберите свою.` : '');
+  }
+  function promote(c){ const d = sheet(`<h2>Пешка дошла до края!</h2><p>Кем она станет?</p><div class="xprom">${c.map((m, i) => `<button data-i="${i}">${piece(G.me === 'w' ? m.pr.toUpperCase() : m.pr)}<b>${NM[m.pr]}</b></button>`).join('')}</div>`); d.querySelectorAll('button').forEach(b => b.onclick = () => { d.remove(); want(c[+b.dataset.i]); }); }
+  /* Взятие: сначала вопрос. Если королю шах, вопроса нет: пропускать ход нельзя */
+  function want(m){ const q = m.cap && !CH.inCheck(G.s) && pickQ(); q ? ask(m, q) : play(m); }
+  function ask(m, q){
+    const g0 = G, os = shuffle(q.options.map((t, i) => ({t, ok: i === q.correct}))), SEC = 60; G.busy = true; draw();
+    const d = sheet(`<div class="xduel">${piece(G.s.b[m.f])}<span>хочет съесть</span>${piece(m.cap)}</div><div class="xtime"><i></i></div><h2>${fmt(q.q)}</h2><div class="xops">${os.map((o, i) => `<button data-i="${i}"><b>${'АБВГД'[i]}</b><span>${fmt(o.t)}</span></button>`).join('')}</div><div class="xres" id="cRes" aria-live="polite">Верный ответ: фигура ваша. Ошибка: ход пропадёт.</div>`, 'xask');
+    const T0 = Date.now(), bar = d.querySelector('.xtime i'); let done = false; clearInterval(qTimer); qTimer = setInterval(() => { const l = SEC - (Date.now() - T0) / 1000; bar.style.width = Math.max(0, l * 100 / SEC) + '%'; bar.classList.toggle('xw1', l < 12); if (G !== g0 || G.over){ clearInterval(qTimer); return d.remove(); } if (l <= 0) end(-1); }, 250);
+    const end = i => {
+      if (done) return; done = true; clearInterval(qTimer); const ok = i >= 0 && os[i].ok; G.asked++; d.querySelectorAll('.xops button').forEach((b, n) => { b.disabled = true; if (os[n].ok) b.classList.add('xy'); else if (n === i) b.classList.add('xz'); }); sfx(ok ? 'good' : 'bad'); const go = f => { if (!d.isConnected || G !== g0) return; d.remove(); if (G.over) return; G.busy = false; f(m); };
+      if (ok){ G.good++; d.querySelector('#cRes').innerHTML = '<b class="xgr">Верно! Фигура ваша.</b>'; return setTimeout(() => go(play), 900); }
+      G.miss.push({q: q.q, a: os.find(o => o.ok).t}); d.querySelector('#cRes').innerHTML = `<b class="xre">${i < 0 ? 'Время вышло.' : 'Неверно.'} Ход пропал.</b> <button class="xbtn xg" id="cOk">Понятно</button>`; d.querySelector('#cOk').onclick = () => go(skip); d.querySelector('#cOk').focus(); if (NET) setTimeout(() => go(skip), 6000);
+    };
+    d.querySelectorAll('.xops button').forEach(b => b.onclick = () => end(+b.dataset.i));
+  }
+  function skip(m){ // ход пропал
+    const mine = G.s.t === G.me, n = CH.skip(G.s), same = n === G.s; G.sel = -1; G.hint = null; boom(m.to, false); if (mine) G.undo = []; G.s = n; if (!same) G.last = null; if (NET && mine) send('-' + CH.text(m)); sv(); draw();
+    if (same) return mine ? say('Сопернику некуда ходить, поэтому ход снова ваш.') : NET ? 0 : ai();
+    if (mine){ if (NET) say(`Ход пропал. Теперь думает ${esc(foe())}.`); else ai(); } else say(`<b>${esc(foe())}: ошибка в ответе!</b> Ваша фигура «${WHO[G.me][CH.low(m.cap)]}» спасена. Ваш ход!`);
+  }
+  function play(m){
+    const mine = G.s.t === G.me, k = CH.low(G.s.b[m.f]), w = WHO[G.s.t][k]; if (mine && !NET){ G.undo.push({s: G.s, cap: {w: G.cap.w.slice(), b: G.cap.b.slice()}, keys: G.keys.slice(), last: G.last}); if (G.undo.length > 12) G.undo.shift(); }
+    if (m.cap) G.cap[G.s.t].push(m.cap); G.s = CH.make(G.s, m); G.keys.push(CH.key(G.s)); G.last = {f: m.f, to: m.to}; G.sel = -1; G.hint = null; if (NET && mine) send(CH.text(m));
+    draw(m); if (m.cap) boom(m.to, true); sfx(m.cap && !mine ? 'bad' : 'tap'); const st = CH.status(G.s, G.keys);
+    if (st) return NET ? say('Партия окончена, считаем рейтинг…') : finish(st); sv();
+    if (mine){ say(CH.inCheck(G.s) ? 'Вы объявили <b>шах</b>! Соперник спасает короля…' : `Думает ${esc(foe())}…`); if (!NET) ai(); }
+    else if (CH.inCheck(G.s)) say(); else say(`${esc(foe())}: ${m.cap ? `верный ответ, и ваша фигура «${WHO[G.me][CH.low(m.cap)]}» съедена` : m.cs ? 'рокировка' : `${NM[k].toLowerCase()} «${w}» на ${CH.name(m.to)}`}. <b>Ваш ход.</b>`);
+  }
+  async function ai(){
+    const g0 = G, B = CHB[G.bot], T0 = Date.now(), ok = () => G === g0 && !NET && $('#cB') && !G.over, wait = ms => new Promise(r => setTimeout(r, ms)); G.busy = true; draw();
+    const m = await think(G.s, {d: B[2], w: B[3], z: B[4], ms: B[5]}, G.keys); if (!ok() || !m) return; await wait(Math.max(0, 650 - (Date.now() - T0))); if (!ok()) return;
+    if (m.cap && !CH.inCheck(G.s)){ say(`${B[0]} хочет съесть вашу фигуру «${WHO[G.me][CH.low(m.cap)]}» и отвечает на вопрос…`); G.last = {f: m.f, to: m.to}; draw(); await wait(1500); if (!ok()) return; G.busy = false; return Math.random() < B[6] ? play(m) : skip(m); }
+    G.busy = false; play(m);
+  }
+  async function hint(){
+    if (G.busy || G.s.t !== G.me || !G.hints) return; const g0 = G; G.busy = true; draw(); say('Ищу хороший ход…'); const m = await think(G.s, {ms: 700}, G.keys); if (G !== g0 || !$('#cB')) return; G.busy = false; if (G.hints < 50) G.hints--; G.uh++; G.hint = m; G.sel = m.f; sfx('tap'); draw(); const k = CH.low(G.s.b[m.f]);
+    say(`<b>Совет:</b> ${NM[k].toLowerCase()} «${WHO[G.me][k]}» на ${CH.name(m.to)}${m.cap ? `, чтобы съесть «${WHO[op()][CH.low(m.cap)]}»` : ''}. Нажмите на подсвеченную клетку.`); sv();
+  }
+  function undo(){ if (!G.undo.length || !G.undos || G.busy) return; const u = G.undo.pop(); G.undos--; G.uu++; Object.assign(G, u, {sel: -1, hint: null}); sfx('tap'); draw(); sv(); say('Ход возвращён. Подумайте ещё раз.'); }
+  const WHY = {pat: 'Пат: ходить некуда, но шаха нет.', rep: 'Одна и та же позиция повторилась три раза.', 50: 'Пятьдесят ходов подряд никто не съел фигуру и не двигал пешку.', mat0: 'Фигур осталось слишком мало, чтобы поставить мат.'};
+  function finish(st){
+    const win = st === 'mate' && G.s.t !== G.me, lose = st === 'mate' && !win, i = G.bot; G.over = st; sv(); draw(); sfx(win ? 'win' : lose ? 'bad' : 'good'); let n = 0;
+    if (win){ n = 1 + !G.uh + !G.uu; const b = lsGet('chxb', {}); b[i] = Math.max(b[i] || 0, n); lsSet('chxb', b); api('chessBot', ...auth(), i, n).then(r => { if (ME) ME.b = r.b; }).catch(() => {}); }
+    say(win ? '<b>Мат! Вы победили.</b>' : lose ? '<b>Мат.</b> На этот раз победил соперник.' : '<b>Ничья.</b>');
+    ending(win, lose, win ? 'Мат! Вы победили' : lose ? CHB[i][0] + ' ставит мат' : 'Ничья', win ? star(n) + `<p class="xsp">${CHB[i][9]}</p>${n < 3 ? '<p>Три звезды дают за победу без подсказок и без возврата хода.</p>' : ''}` : lose ? `<p class="xsp">${CHB[i][8]}</p>` : `<p>${WHY[st]}</p>`, face(i), 'Ещё партия', () => start(i));
+  }
+  function ending(win, lose, t, mid, art, again, f){
+    const g0 = G; syncQ(); setTimeout(() => { if (G !== g0 || !$('#cB') || $('.xend')) return; const d = sheet(`<div class="xbig ${win ? 'xwin' : ''}">${art}</div><h2>${t}</h2>${mid}<div class="xstat"><span><b>${G.good} из ${G.asked}</b>верных ответов</span><span><b>${G.cap[G.me].length}</b>съедено фигур</span><span><b>${Math.ceil(G.keys.length / 2)}</b>всего ходов</span></div>${G.miss.length ? `<h3>Повторите</h3><div class="xmiss">${G.miss.map(x => `<p>${fmt(x.q)}<b>${fmt(x.a)}</b></p>`).join('')}</div>` : ''}<div class="xrow"><button class="xbtn xg" id="eA">${again}</button><button class="xbtn" id="eM">В меню шахмат</button></div>`, 'xend'); on('#eA', f); on('#eM', () => { goBack(); }); }, 1000);
+  }
+
+  /* ---------- Партия с другом: ходы идут через сервер ---------- */
+  async function netOpen(id, tk){
+    NAV.game = menu; const t = page('<div class="loading" style="min-height:240px">Садимся за доску…</div>', 'Шахматы'); let r; try { r = await api('chessPoll', id, tk, 0); } catch (e){ if (alive(t)){ toast(err(e)); menu(); } return; } if (!alive(t)) return;
+    NET = {id, tk, w: r.w, b: r.b, n: 0, wait: 0, q: Promise.resolve()}; G = {s: CH.start(), keys: [], me: r.side, bot: -1, q: r.sub, cap: {w: [], b: []}, undo: [], undos: 0, hints: 0, good: 0, asked: 0, miss: [], used: [], last: null, sel: -1, hint: null, over: '', msg: ''}; G.keys.push(CH.key(G.s));
+    r.m.forEach(x => step(x)); NET.n = r.n; take(r); const t2 = board(); say(G.s.t === G.me ? '' : `Ждём ход: ${esc(foe())}.`); if (r.over) return netOver(r.over); loop(t2);
+  }
+  function step(x){ // ход с сервера без анимации
+    const s = G.s; if (x[0] === '-'){ G.s = CH.skip(s); G.last = null; return; } const m = CH.find(s, x); if (m.cap) G.cap[s.t].push(m.cap); G.s = CH.make(s, m); G.keys.push(CH.key(G.s)); G.last = {f: m.f, to: m.to};
+  }
+  function take(r){ Object.assign(NET, {left: r.left, run: r.run, rx: Date.now(), t: r.t, dr: r.dr, away: r.away}); }
+  function loop(t){
+    const again = () => { if (alive(t) && NET && !G.over){ clearTimeout(NET.tm); NET.tm = setTimeout(go, G.s.t === G.me ? 5000 : 1500); } };
+    const go = async () => { if (!alive(t) || !NET || G.over) return; if (NET.wait || document.hidden) return again(); const from = NET.n; try { got(await api1('chessPoll', NET.id, NET.tk, from), from); NET.bad = 0; } catch (e){ if (alive(t) && NET && ++NET.bad === 4) toast('Плохая связь. Пробуем снова…'); } again(); };
+    const vis = () => { if (!alive(t)) return document.removeEventListener('visibilitychange', vis); if (!document.hidden && NET && !NET.wait) go(); }; document.addEventListener('visibilitychange', vis); NET.bad = 0; again();
+    (function sec(){ if (!alive(t) || !NET) return; clock(); setTimeout(sec, 500); })();
+  }
+  function got(r, from){ // ответ сервера: новые ходы соперника, часы, конец партии
+    if (!NET || r.id !== NET.id || G.over) return; if (from !== NET.n) return r.over && netOver(r.over); const m = r.m; if (m.length && G.s.t === G.me && !NET.wait) return netOpen(NET.id, NET.tk); take(r); offer();
+    if (m.length && !NET.wait){ NET.n = r.n; m.forEach((x, i) => { const mv = CH.find(G.s, x.replace('-', '')); if (!mv) return netOpen(NET.id, NET.tk); if (i < m.length - 1) step(x); else x[0] === '-' ? skip(mv) : play(mv); }); } if (r.over) netOver(r.over);
+  }
+  function send(x){ // свой ход: на доске сразу, на сервер следом
+    const N = NET, n = N.n++; N.wait++; N.left[G.me] = left(G.me); N.t = CH.opp(G.me); N.rx = Date.now(); N.run = 0; if (G.s.t === G.me) N.t = G.me;
+    N.q = N.q.then(() => api('chessMove', N.id, N.tk, n, x)).then(r => { N.wait--; if (NET === N && n + 1 === N.n && r.n >= n + 1){ take(r); if (r.n > n + 1) got({...r, m: r.m.slice(1)}, N.n); } if (NET === N && r.over) netOver(r.over); }).catch(e => { N.wait--; if (NET === N && !G.over){ toast('Связь прервалась, обновляем партию'); netOpen(N.id, N.tk); } });
+  }
+  const left = s => { const N = NET; return Math.max(0, N.left[s] - (N.t === s && N.n > 1 && !G.over ? Date.now() - N.rx + N.run : 0)); };
+  function clock(){
+    document.querySelectorAll('.xck').forEach(e => { const l = left(e.dataset.s), s = Math.ceil(l / 1000); e.textContent = `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; e.classList.toggle('xw1', l < 60000); }); offer();
+  }
+  function offer(){ // ничья или соперник пропал
+    const b = $('#xOf'); if (!b || G.over) return; const aw = NET.away + Math.round((Date.now() - NET.rx) / 1000), k = NET.dr === op() ? 'dr' : aw > 60 && NET.t === op() ? 'cl' : aw > 25 && NET.t === op() ? 'aw' : ''; if (b.dataset.k === k) return; b.dataset.k = k;
+    b.innerHTML = k === 'dr' ? '<div class="xofr"><b>Соперник предлагает ничью</b><button class="xbtn xg" data-w="draw">Согласиться</button><button class="xbtn" data-w="nodraw">Играть дальше</button></div>' : k === 'cl' ? '<div class="xofr"><b>Соперник вышел из игры</b><button class="xbtn xg" data-w="claim">Забрать победу</button></div>' : k === 'aw' ? '<div class="xofr"><b>Похоже, у соперника пропала связь. Подождите немного…</b></div>' : '';
+    b.querySelectorAll('[data-w]').forEach(x => x.onclick = () => { b.innerHTML = ''; netEnd(x.dataset.w); });
+  }
+  async function netEnd(w){ const N = NET; try { const r = await api('chessEnd', N.id, N.tk, w); if (NET !== N) return; take({...r, n: N.n}); if (r.over) netOver(r.over); } catch (e){ toast(err(e)); } }
+  function netOver(o){
+    if (G.over) return; G.over = o.y; const me = G.me, win = o.r === me, lose = o.r && o.r !== 'd' && !win, d = me === 'w' ? o.dw : o.db, r = me === 'w' ? o.rw : o.rb, f = NET[op()], w = {'мат': win ? 'Королю соперника некуда бежать.' : 'Вашему королю некуда бежать.', 'время': win ? 'У соперника кончилось время.' : 'У вас кончилось время.', 'сдался': win ? 'Соперник сдался.' : 'Вы сдались.', 'соперник вышел': win ? 'Соперник вышел из игры.' : 'Вы долго не возвращались в партию.', 'по согласию': 'Вы договорились о ничьей.', 'пат': WHY.pat, 'повторение': WHY.rep, '50 ходов': WHY[50], 'мало фигур': WHY.mat0, 'нет первого хода': 'Первый ход не сделан за две минуты. Рейтинг не изменился.', 'отмена': 'Партия отменена до начала. Рейтинг не изменился.'}[o.y] || '';
+    clearInterval(qTimer); const s = $('.xask'); if (s) s.remove(); const of = $('#xOf'); if (of) of.innerHTML = ''; draw(); sfx(win ? 'win' : lose ? 'bad' : 'good'); if (ME && o.rated) ME.r = r; const t = win ? 'Победа!' : lose ? 'В этот раз победил соперник' : o.r ? 'Ничья' : 'Партия отменена'; say(`<b>${t}</b> ${w}`);
+    ending(win, lose, t, `<p>${w}</p>${o.rated ? `<div class="xrt ${d < 0 ? 'xdn' : ''}"><b>${r}</b><em>${d > 0 ? '+' : ''}${d}</em><small>ваш рейтинг</small></div>` : o.r ? '<p>Это уже больше трёх партий с этим другом за день, поэтому рейтинг не изменился.</p>' : ''}`, mono(f.n), 'Реванш', () => { invite({k: f.k, n: f.n, on: 1}); });
+    const tk = tick; let n = 0; (function again(){ setTimeout(async () => { if (!alive(tk) || ++n > 60) return; try { calls((await api1('chessInbox', ...auth())).inv, 1); } catch (e){} again(); }, 5000); })(); // вдруг друг хочет реванш
+  }
+
+  /* ---------- Как играть ---------- */
+  function how(){
+    sfx('tap'); const mini = k => { const at = (x, y) => { const a = Math.abs(x - 2), b = Math.abs(y - 2); return !(a || b) ? 'x' : k === 'k' ? a < 2 && b < 2 : k === 'n' ? a * b === 2 : k === 'r' ? !a || !b : k === 'b' ? a === b : k === 'q' ? !a || !b || a === b : y === 1 && (a ? a === 1 && 'c' : true); };
+      return `<div class="xmin">${Array.from({length: 25}, (_, i) => { const x = i % 5, y = i / 5 | 0, o = at(x, y); return `<i class="${(x + y) % 2 ? 'xd' : ''} ${o === true ? 'x1' : o === 'c' ? 'x2' : ''}">${o === 'x' ? piece(k.toUpperCase()) : ''}</i>`; }).join('')}</div>`; };
+    const d = sheet(`<h2>Как играть</h2><ol class="xrul"><li><b>Цель.</b> Напасть на короля соперника так, чтобы ему некуда было уйти. Это мат, и вы победили.</li><li><b>Ход.</b> Ходите по очереди. Нажмите на свою фигуру: точки покажут, куда можно, а красное кольцо покажет, кого можно съесть.</li><li><b>Вопрос.</b> Хотите съесть фигуру, ответьте на вопрос за минуту. Верно: она ваша. Ошиблись: ход пропал. Соперник тоже отвечает и тоже ошибается.</li><li><b>Шах.</b> Напали на вашего короля, его надо спасать сразу. В этот момент вопросов нет.</li><li><b>Рейтинг.</b> Меняется только за партии с друзьями: победа над сильным даёт больше очков. У каждого 10 минут на всю партию.</li></ol>
+      <h3>Как ходят фигуры</h3><div class="xhw">${['p', 'n', 'b', 'r', 'q', 'k'].map(k => `<div>${mini(k)}<p><b>${NM[k]}</b> <small>${WHO.w[k]} или ${WHO.b[k]}</small>${HOW[k][0].toUpperCase() + HOW[k].slice(1)}</p></div>`).join('')}</div><p class="xnt"><b>Рокировка:</b> если король и ладья ещё не ходили и между ними пусто, король может шагнуть на две клетки к ладье, и она перепрыгнет через него.</p><div class="xrow"><button class="xbtn xg" id="hX">Понятно</button></div>`, 'xhow');
+    d.querySelector('#hX').onclick = () => d.remove(); d.onclick = e => { if (e.target === d) d.remove(); };
+  }
+  return {open, menu, calls, link, ratingInto, piece, face, get G(){ return G; }, get NET(){ return NET; }, think, can, _: {play, draw, ask, bots, start, pool, netOpen, qh, used, syncQ}};
+})();
 /* ================= Дуэли ================= */
 const DU = {list: null, roster: null};
 /* ================= Виртуальная лаборатория ================= */
@@ -4594,6 +5172,10 @@ async function renderOnline(){
   }, 30000);
 }
 function onlSet(d){ ONL.d = d; ONL.shift = d.now - Date.now(); }
+async function onlChess(){
+  let d; try { d = await api('teacherChess', T.pw); } catch (e){ d = null; } const b = document.getElementById('onlCh'); if (!b) return; if (!d){ b.textContent = 'Не удалось загрузить'; return; }
+  b.innerHTML = !d.top.length && !d.games.length ? '<p class="muted">Пока никто не играл.</p>' : `<div class="tscroll"><table><thead><tr><th>Ученик</th><th>Класс</th><th>Рейтинг</th><th>Побед</th><th>Поражений</th><th>Ничьих</th><th>Сильнейший бот</th></tr></thead><tbody>${d.top.map(x => `<tr><td><b>${esc(x.n)}</b></td><td>${esc(x.c)}</td><td class="num">${x.r || '—'}</td><td class="num">${x.w}</td><td class="num">${x.l}</td><td class="num">${x.d}</td><td>${x.b >= 0 ? `${CHB[x.b][0]}, ${CHB[x.b][1]}` : '—'}</td></tr>`).join('')}</tbody></table></div>${d.games.length ? `<h4 style="margin:14px 0 6px">Последние партии</h4>${d.games.map(g => `<div class="small" style="padding:4px 0; border-top:1px solid var(--line)">${esc(g[0])} · ${esc(g[1])} (${esc(g[2])}) — ${esc(g[3])} (${esc(g[4])}): <b>${esc(g[5])}</b>${g[6] ? ', ' + esc(g[6]) : ''}</div>`).join('')}` : ''}`;
+}
 function drawOnline(){
   const box = document.getElementById('tbody'); if (!box) return;
   const classes = [...new Set(ONL.d.students.map(x => x.cls).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ru', {numeric: true}));
@@ -4603,7 +5185,8 @@ function drawOnline(){
       <input class="field" id="onlQ" placeholder="Поиск по имени" value="${esc(ONL.q)}" style="flex:1; min-width:170px; width:auto">
       <label class="small row" style="gap:6px; flex-wrap:nowrap"><input type="checkbox" id="onlOnly" ${ONL.only ? 'checked' : ''}> только кто в сети</label></div>
     <div class="onlgrid"><section class="panel"><h3>По рейтингу</h3><p class="small muted" style="margin:2px 0 10px">Опыт за всё время, от большего к меньшему</p><div id="onlXp"></div></section>
-      <section class="panel"><h3>По монетам</h3><p class="small muted" style="margin:2px 0 10px">Сколько монет сейчас, от большего к меньшему</p><div id="onlCoins"></div></section></div></div>`;
+      <section class="panel"><h3>По монетам</h3><p class="small muted" style="margin:2px 0 10px">Сколько монет сейчас, от большего к меньшему</p><div id="onlCoins"></div></section></div><section class="panel" style="margin-top:14px"><h3>Шахматы</h3><p class="small muted" style="margin:2px 0 10px">Рейтинг меняют только партии учеников друг с другом</p><div id="onlCh"></div></section></div>`;
+  onlChess();
   document.getElementById('onlCls').onchange = e => { ONL.cls = e.target.value; onlLists(); };
   document.getElementById('onlQ').oninput = e => { ONL.q = e.target.value; onlLists(); };
   document.getElementById('onlOnly').onchange = e => { ONL.only = e.target.checked; onlLists(); };
@@ -4635,6 +5218,7 @@ async function renderPayAdmin(){
     <div class="panel openmode ${c.open ? 'on' : ''}" style="margin-bottom:14px"><div class="row" style="justify-content:space-between; gap:10px; flex-wrap:wrap">
       <div class="grow"><b>${c.open ? '🎁 Сейчас всё открыто бесплатно' : '⭐ Платный режим включён'}</b><div class="small muted" style="margin-top:4px">${c.open ? 'Все ученики видят все задания, A Level, библиотеку, видео и помощников. Когда будете готовы брать оплату — включите платный режим.' : 'Бесплатно открыты только первые 2 темы каждого раздела. Остальное — по подписке.'}</div></div>
       <button class="btn ${c.open ? 'primary' : ''}" id="openTg">${c.open ? 'Включить платный режим' : 'Снова открыть всё бесплатно'}</button></div></div>
+    <div class="panel" style="margin-bottom:14px"><div class="row" style="justify-content:space-between; gap:10px; flex-wrap:wrap"><div class="grow"><b>Шахматы: ${{prem: 'только по подписке', all: 'открыты всем', off: 'закрыты для всех'}[c.chess]}</b><div class="small muted" style="margin-top:4px">По подписке играют только ученики с активным Premium: после оплаты или если вы выдали его вручную ниже.</div></div><div class="row" style="gap:6px" id="chMode">${[['prem', 'По подписке'], ['all', 'Всем'], ['off', 'Никому']].map(x => `<button class="btn sm ${c.chess === x[0] ? 'primary' : ''}" data-m="${x[0]}">${x[1]}</button>`).join('')}</div></div></div>
     <div class="panel" style="margin-bottom:14px"><h3 style="margin-top:0">Новые заявки на оплату ${pend.length ? `<span class="navbadge">${pend.length}</span>` : ''}</h3>
       ${pend.length ? pend.map(r => `<div class="payreq"><div class="grow"><b>${esc(r.name)}</b> · ${esc(r.cls)} · <span class="muted">${esc(r.email)}</span><br>
           <span class="pill warn">${esc(PLAN_NAMES[r.plan] || r.plan)} — ${Number(r.sum).toLocaleString('ru-RU')} сум</span> <span class="small muted">${esc(r.time)}</span>
@@ -4664,6 +5248,7 @@ async function renderPayAdmin(){
       </div>
     </div>
     ${done.length ? `<div class="panel" style="margin-top:14px"><h3 style="margin-top:0">История заявок</h3>${done.map(r => `<div class="chist"><span>${esc(r.time)} · ${esc(r.name)} (${esc(r.cls)}) · ${esc(PLAN_NAMES[r.plan] || r.plan)} · ${Number(r.sum).toLocaleString('ru-RU')} сум</span><b class="${r.status === 'ok' ? 'good' : 'bad'}">${r.status === 'ok' ? 'подтверждена' : 'отклонена'}</b></div>`).join('')}</div>` : ''}`;
+  document.querySelectorAll('#chMode [data-m]').forEach(b => b.onclick = async () => { b.disabled = true; try { await api('setChessMode', T.pw, b.dataset.m); toast('Шахматы: ' + b.textContent.toLowerCase()); renderPayAdmin(); } catch (e){ toast(e.message); b.disabled = false; } });
   document.getElementById('pcSave').onclick = async () => {
     const v = id => document.getElementById(id).value;
     const cfg = {card: v('pc-card'), holder: v('pc-holder'), bank: v('pc-bank'), contact: v('pc-contact'), note: v('pc-note'), prices: {}};
@@ -4724,9 +5309,12 @@ async function renderCoinsAdmin(){
 }
 
 function renderRating(v, boardAll){
+  const tab = `<div class="rseg rk2"><button data-k="st" class="${S.rk === 'ch' ? '' : 'on'}">Учёба</button><button data-k="ch" class="${S.rk === 'ch' ? 'on' : ''}">Шахматы</button></div>`;
+  const tabs = () => v.querySelectorAll('.rk2 button').forEach(b => b.onclick = () => { S.rk = b.dataset.k; sfx('tap'); renderRating(v, boardAll); });
+  if (S.rk === 'ch'){ v.innerHTML = tab + '<div class="chs" id="xR"></div>'; tabs(); return CHX.ratingInto(document.getElementById('xR')); }
   const wk = S.boardMode !== 'all' && boardAll.week;
   const board = wk ? boardAll.week : boardAll;
-  v.innerHTML = `<div class="sec" style="margin-top:0">${board.top.length ? `<div class="podium">${ISL.podium(Math.min(3, board.top.length))}${board.top.slice(0, 3).map((x, i) => `<span class="pn" style="left:${[50, 20.500, 79.500][i]}%; top:${[56, 71, 77][i]}%">${i + 1}. ${esc(x.name)}</span>`).join('')}</div>` : ''}
+  v.innerHTML = tab + `<div class="sec" style="margin-top:0">${board.top.length ? `<div class="podium">${ISL.podium(Math.min(3, board.top.length))}${board.top.slice(0, 3).map((x, i) => `<span class="pn" style="left:${[50, 20.500, 79.500][i]}%; top:${[56, 71, 77][i]}%">${i + 1}. ${esc(x.name)}</span>`).join('')}</div>` : ''}
     ${boardAll.week ? `<div class="rseg"><button data-m="week" class="${wk ? 'on' : ''}">Эта неделя</button><button data-m="all" class="${wk ? '' : 'on'}">Всё время</button></div>` : ''}
     <p class="small muted" style="margin:-4px 0 12px">${wk ? 'Опыт за эту неделю (с понедельника). Каждую неделю рейтинг начинается заново — у всех есть шанс!' : 'Опыт = сумма ваших лучших процентов по всем заданиям. Улучшайте результаты, чтобы подняться выше.'}</p>
     ${board.top.length ? `<div class="list">${board.top.map((r, i) => { const L = levelOf(r.xp); return `<div class="rank ${r.me ? 'me' : ''}" style="animation-delay:${i * 40}ms">
@@ -4736,7 +5324,7 @@ function renderRating(v, boardAll){
       <b style="font-variant-numeric:tabular-nums">${r.xp}</b></div>`; }).join('')}</div>
       ${board.myRank > board.top.length ? `<p class="small muted" style="margin-top:12px">Ваше место: ${board.myRank} из ${board.total}</p>` : ''}`
     : `<div class="empty panel">${wk ? 'На этой неделе в классе ещё никто не занимался. Стань первым!' : 'В вашем классе пока никто не прошёл задания. Будьте первым!'}</div>`}</div>`;
-  v.querySelectorAll('.rseg button').forEach(b => b.onclick = () => { S.boardMode = b.dataset.m; sfx('tap'); renderRating(v, boardAll); });
+  tabs(); v.querySelectorAll('.rseg:not(.rk2) button').forEach(b => b.onclick = () => { S.boardMode = b.dataset.m; sfx('tap'); renderRating(v, boardAll); });
 }
 
 function renderHelp(v){
@@ -5183,7 +5771,8 @@ async function teacherReloadResults(){
 if (window.MODE === 'teacher'){ T.pw ? teacherLoad(false, true) : teacherLogin(); }
 else urlStudent(p => {
   const u = String(p.u || '').trim().replace(/\s+/g, ' ').slice(0, 60), c = String(p.c || '').trim().toUpperCase().replace(/\s+/g, '').slice(0, 10);
-  if (u.split(' ').length >= 2 && c){ S.student = {name: u, cls: c}; store('chem_student', S.student); }
+  const o = S.student, same = o && o.tok && lc(o.name) === lc(u) && lc(o.cls) === lc(c); // это тот же ученик: вход по почте не теряем
+  if (u.split(' ').length >= 2 && c && !same){ S.student = {name: u, cls: c}; store('chem_student', S.student); }
   if (S.student) setUrlStudent(S.student);
   studentHome();
 });
