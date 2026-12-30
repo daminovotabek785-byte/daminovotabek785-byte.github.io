@@ -1044,7 +1044,7 @@ html.isl .who1{padding:0 11px}
 }
 @media (max-width:420px){html.isl #tcount{white-space:normal}
 }
-html.isl.mirw{--bg:var(--w2);--sh:0 4px 0 rgba(0,0,0,.34);--wv:var(--wa);--sd:#000;background:var(--w2)}
+html.isl.mirw{--bg:var(--w2);--sh:0 4px 0 rgba(0,0,0,.34);--wv:var(--wa);--sd:#000;background:var(--w2);overflow-x:hidden}
 html.isl.mirw body,html.isl.mirw body.sky{background:none}
 html.isl #world{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(var(--w1),var(--w2) 42%,var(--w3));pointer-events:none}
 html.isl #world .ms{position:absolute;left:0;bottom:0;width:100%;height:56%;min-height:300px}
@@ -3424,7 +3424,7 @@ const SUB_F = '₀₁₂₃₄₅₆₇₈₉';
 function subFind(txt){
   txt = String(txt || ''); let best = null;
   const plain = txt.replace(/[₀-₉]/g, c => SUB_F.indexOf(c)).replace(/[*•∙]\s?(?=\d*H2O)/g, '·');
-  const atom = /атом|(^|[^а-яё])ион|электрон|нейтрон|протон|изотоп|гибридиз|степен|\batom|\bion|electron|neutron|proton|isotope/i.test(txt), el = id => atom && (SUB[id][0] === 'm' || /^(Cl2|Br2|I2|O2|O3|N2|H2|S\.|P\.|C\.|C\*)$/.test(id));
+  const atom = /атом|(^|[^а-яё])ион|электрон|нейтрон|протон|изотоп|гибридиз|степен|валентн|элемент|массов\S* дол|\batom|\bion|electron|neutron|proton|isotope/i.test(txt), el = id => atom && (SUB[id][0] === 'm' || /^(Cl2|Br2|I2|O2|O3|N2|H2|S\.|P\.|C\.|C\*)$/.test(id));
   /* ионы, изотопы и Ar(X) — это не вещества */
   (plain.replace(/(?:[⁰¹²³⁴-⁹ᵣ]|A_?r)\(?[A-Z][a-z]?\d*\)?/g, ' ').replace(/[A-Z][A-Za-z0-9()]*\^?[⁰¹²³⁴-⁹⁺⁻]+/g, ' ').replace(/[A-Z][A-Za-z0-9()]*\^\S+/g, ' ').match(/[A-Z(\[][A-Za-z0-9()\[\]·]*/g) || []).forEach(t => {
     for (const f of [t, t.replace(/^[(\[]/, ''), t.replace(/[)\]]$/, ''), t.replace(/^[(\[]|[)\]]$/g, '')]) if (SUB[f] && !el(f)){ const w = [1, 3, 5].every(i => parseInt(SUB[f][1].substr(i, 2), 16) > 200) ? 0 : 1; if (!best || w > best.w) best = {id: f, cap: fmt(f), w}; break; }
