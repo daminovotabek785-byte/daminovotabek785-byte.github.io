@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <title>Ramossitto</title>
-<meta name="theme-color" content="#A9E8F2">
+<meta name="theme-color" content="#0B1234">
 <meta name="description" content="Тесты и игры по химии">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="ship-192.png">
@@ -1351,7 +1351,22 @@ html.isl .ihead.na:has(+.pth) p,html.isl .ihead.na:has(+.pthg) p,html.isl .ihead
 @media (max-width:380px){.chat .who button{font-size:13px;gap:5px;padding-right:4px}}
 @media (max-height:700px){.chat .mini-hi{width:92px;height:104px}}
 .msg sub,.msg sup{font-size:.74em;line-height:0}
+/* Ночное море вместо бирюзового фона */
+html.isl,html.isl body,html.isl body.sky{background:#16265E}html.isl .loading{color:#fff}
+html.isl .k-sea .bits i{top:var(--y);background:#fff;animation-name:twink}
+html.isl #world .stx{position:absolute;inset:0;width:100%;height:62%}html.isl #world .ms.sm{height:34%;min-height:230px}
+html.isl body:has(.ihead.na) #world.k-sea .moon{transform:translate(58px,-6px)}html.isl body:has(.ptwrap,.labtabs) #world.k-sea .moon{display:none}
+html.isl[data-mir=sea]{--wv:transparent;--vs:#FFD447}
+html.isl.mirw .ibrand,html.isl.mirw #view>.muted,html.isl.mirw #view>.sec>.muted,html.isl.mirw #view .sec>.row>.muted,html.isl.mirw .wrap>.muted,html.isl.mirw .wrap>.row>.muted,html.isl.mirw .bar .muted,html.isl.mirw #premBox>h3,html.isl.mirw #premBox>.muted,html.isl.mirw #view h2>.muted,html.isl.mirw .ptg,html.isl.mirw .ptlab,html.isl.mirw .ptlegend,html.isl .chat .pv{color:#fff}html.isl .btopic.novid{opacity:1;background:#CBD5EC}html.isl .chat .pv .btn{color:#062F3C}html.isl.mirw #labBody>h3,html.isl.mirw #labBody>.muted,html.isl.mirw .lshelf-h{color:#fff}html.isl[data-mir=sea] .labtabs{background:#0B1234}.rnav .btn{white-space:nowrap;padding-inline:10px;font-size:15px}
+html.isl[data-mir=sea] .author{background:#D9A33A;color:#2A1408}html.isl[data-mir=sea] .rseg,html.isl[data-mir=sea] .authtabs{background:#0B1234;box-shadow:0 0 0 1.5px rgba(255,255,255,.2)}
+html.isl .chat header .x{color:#062F3C}html.isl .chat .msg.u{background:#0B1234}
+html.isl .chat .sheet{background:linear-gradient(#111C4A,#1B3270 55%,#2B4C8C)}html.isl .chat header{background:#0B1234;color:#fff}html.isl .chat header h2 small{color:#CFDAF5}
+html.isl .chat .quick button.qback,html.isl .chat form{background:#0B1234}
+.reader td,.reader th{white-space:normal;letter-spacing:0;text-transform:none;padding:6px 7px;overflow-wrap:normal}
+.reader .tw.wide{box-shadow:inset -14px 0 12px -12px rgba(6,47,60,.45)}.reader .tw.wide::after{content:"Таблицу можно листать вбок →";display:block;position:sticky;left:0;font-size:13px;color:var(--muted);padding-top:6px}
+html.isl .iback{min-width:min-content}
 </style>
+<script>if (!/page=teacher/.test(location.search)) document.documentElement.classList.add('isl');</script>
 </head>
 <body>
 <div id="app"><div class="loading">Загрузка…</div></div>
@@ -3032,6 +3047,16 @@ function imgZoom(src){
   o.querySelector('.izx').onclick = close; document.addEventListener('keydown', kd);
   document.body.appendChild(o);
 }
+/* Широкая таблица: сначала чуть уменьшаем шрифт, если и так не влезла — её можно листать, и об этом есть подпись */
+function fitTables(rd){
+  rd.querySelectorAll('.tw').forEach(w => {
+    const t = w.querySelector('table'); if (!t) return;
+    let k = .86; t.style.fontSize = ''; w.classList.remove('wide');
+    while (w.scrollWidth > w.clientWidth + 1 && k > .68){ k -= .03; t.style.fontSize = k.toFixed(2) + 'em'; }
+    if (w.scrollWidth > w.clientWidth + 1){ t.style.fontSize = '.8em'; w.classList.add('wide'); }
+  });
+}
+window.addEventListener('resize', () => { const rd = document.getElementById('rd'); if (rd) fitTables(rd); });
 async function renderBookTopic(k, id, j){
   NAV.game = () => renderShelf(k, id);
   const idx = await libIndex().catch(() => ({}));
@@ -3054,7 +3079,8 @@ async function renderBookTopic(k, id, j){
   if (hs.length > 1) document.getElementById('rtoc').innerHTML = hs.map((h, i) => `<button data-h="${i}">${esc(h.textContent.trim().slice(0, 60))}</button>`).join('');
   rd.querySelectorAll('[data-h]').forEach(b => b.onclick = () => hs[+b.dataset.h].scrollIntoView({behavior: 'smooth', block: 'start'}));
   rd.querySelectorAll('.rbody img').forEach(im => { im.style.cursor = 'zoom-in'; im.onclick = () => imgZoom(im.src); });
-  const setFs = v => { fs = Math.max(14, Math.min(24, v)); rd.style.setProperty('--rfs', fs + 'px'); try { localStorage.setItem('chem_rfs', fs); } catch(e){} };
+  const fit = () => fitTables(rd); fit(); setTimeout(fit, 600);
+  const setFs = v => { fs = Math.max(14, Math.min(24, v)); rd.style.setProperty('--rfs', fs + 'px'); fit(); try { localStorage.setItem('chem_rfs', fs); } catch(e){} };
   document.getElementById('fsm').onclick = () => setFs(fs - 1);
   document.getElementById('fsp').onclick = () => setFs(fs + 1);
   const go = n => { sfx('tap'); NAV.game = () => renderShelf(k, id); renderBookTopic(k, id, n); window.scrollTo(0, 0); };
@@ -3596,12 +3622,17 @@ const MIR = {
   'общая химия': ['chem', '#2B0E26', '#6B1B33', '#A8322B', '#FFB02E', 'flask'], 'неорганическая химия': ['chem', '#2B1309', '#6A2F0F', '#9C4A15', '#FFD05C', 'chest'], 'органическая химия': ['chem', '#1D0B38', '#4B1A73', '#8A2A86', '#FF8FD8', 'coral'],
   'ботаника': ['bio', '#062A20', '#0D4A34', '#1A6B46', '#E9FF8A', 'leaf'], 'зоология': ['bio', '#16260A', '#37501A', '#566A1C', '#FFE27A', 'turtle'], 'анатомия человека': ['bio', '#2A0A1E', '#651538', '#A02A50', '#FFC0A8', 'heart'], 'общая биология': ['bio', '#04252B', '#0A4A52', '#0F7076', '#9CFFE6', 'dna'],
   chem: ['chem', '#2B0E26', '#6B1B33', '#A8322B', '#FFB02E', 'flask'], bio: ['bio', '#062A20', '#0D4A34', '#1A6B46', '#E9FF8A', 'cell'], al_chem: ['al', '#0D0F36', '#262169', '#4A3BAA', '#FFE9A8', 'crystal'], al_bio: ['al', '#081D38', '#123F70', '#1D6696', '#BFF3FF', 'cell'],
-  cove: ['cove', '#2A0F16', '#18768A', '#0A3F56', '#FFC65C', '', '#F98A5B'], night: ['night', '#0A0F24', '#173A6C', '#081A38', '#FFE27A', '', '#0B1030']
+  cove: ['cove', '#2A0F16', '#18768A', '#0A3F56', '#FFC65C', '', '#F98A5B'], night: ['night', '#0A0F24', '#173A6C', '#081A38', '#FFE27A', '', '#0B1030'],
+  sea: ['sea', '#0B1234', '#16265E', '#2B4C8C', '#FFE9A8', '', '#0B1234'] /* ночное море: все экраны, у которых нет своего мира */
 };
 const CALM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), LITE = CALM || (navigator.deviceMemory || 4) <= 2;
 const mirOf = sec => MIR[lc(sec)] || MIR[subjOfSection(sec)];
 function mirOfGame(g){ const t = S.data && (S.data.topics || []).find(x => lc(x.title) === lc(g.topic)); return t ? mirOf(t.section) : S.section ? mirOf(S.section) : MIR[S.subject] || MIR.chem; }
 const MIR_ART = {
+  sea: () => { const wv = (y, c) => `<path d="M-20 ${y}q49-17 98 0${'t98 0'.repeat(12)}V310H-20z" fill="${c}"/>`, pl = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})" fill="#0B1436"><path d="M-4 0q-6-30 2-58l6 1q-6 28 2 57z"/><path d="M2-58q-34-14-42 12 22-12 42-12zM2-58q34-16 44 10-24-10-44-10zM2-58q-18-30-40-18 24 2 40 18zM2-58q14-30 38-20-22 4-38 20z"/></g>`;
+    return `<svg class="stx" viewBox="0 0 390 520" preserveAspectRatio="xMidYMin slice" fill="none"><path d="M12 88h.01M36 150h.01M118 64h.01M9 210h.01M204 72h.01M380 168h.01M382 250h.01M8 300h.01M372 78h.01M98 362h.01M180 352h.01M262 358h.01M330 372h.01M20 404h.01M140 430h.01M226 462h.01M368 448h.01M60 30h.01M180 26h.01M276 48h.01" stroke="#fff" stroke-width="2.400" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".7"/></svg><div class="moon"></div>
+    <svg class="ms sm" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M390 104q46-40 92-24 30-36 76-14 44-12 74 40zM40 106q60-50 130-26 50-20 90 28zM930 108q50-56 120-30 50-22 110 32z" fill="#101B45"/>${pl(470, 82, .7)}${pl(498, 76, .5)}${pl(120, 80, .7)}${pl(1060, 78, .8)}
+    ${wv(112, '#1C4E86')}<g transform="translate(716 104)"><g class="sway"><path d="M-44-4h84l-12 24h-60z" fill="#0B1233"/><path d="M-6-8v-58l38 50zM-12-16v-36l-26 36z" fill="#F4E6C4"/><path d="M-20 6h.01M-5 6h.01M10 6h.01" stroke="#FFC861" stroke-width="7"/></g></g>${wv(152, '#153C6E')}<path class="glow" d="M716 142q14-5 28 0M702 166q20-6 40 0M722 190q14-5 28 0" stroke="#FFE9A8" stroke-width="4"/>${wv(208, '#0E2A54')}</svg>`; },
   cove: () => `<svg class="cld" viewBox="0 0 1440 290" preserveAspectRatio="xMidYMid slice" fill="none"><g fill="#FFE3B8" opacity=".75"><path d="M150 96a90 16 0 0 0 180 0 90 16 0 0 0-60-15 36 20 0 0 0-66-6 40 18 0 0 0-54 21zM900 66a100 18 0 0 0 200 0 100 18 0 0 0-62-17 40 24 0 0 0-74-8 44 20 0 0 0-64 25zM560 150a70 12 0 0 0 140 0 70 12 0 0 0-140 0z"/></g><path d="M288 122q8-9 14 0 6-9 14 0M346 164q8-9 14 0 6-9 14 0M250 186q8-9 14 0 6-9 14 0" stroke="#5E2C30" stroke-width="3" stroke-linecap="round"/></svg><div class="sun"></div><div class="shp2">${PIR.galleon()}</div><div class="sea">${PIR.glint('#FFF1BE', 12)}</div>${PIR.cliff('')}${PIR.cliff('r')}`,
   night: () => `<div class="lun"></div><svg class="hil" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 100L115 42l100 38L345 0l172 100zM1440 100L1340 34l-115 40-100-38-130 64z" fill="#141A44"/></svg><div class="shp2">${PIR.galleon()}</div><div class="sea">${PIR.glint('#FFE9A8', 12)}</div>${PIR.octo()}`,
   chem: () => `<svg class="ms" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 400l130-120 90 70 120-150 140 170 60-40v190H0zM1200 380l-150-140-90 90-110-120-150 170v140h400z" fill="#000" opacity=".2"/>
@@ -3619,14 +3650,14 @@ const MIR_ART = {
 const W = {want: null, cur: null};
 function mirBits(k){
   if (LITE) return '';
-  const R = (a, b) => (a + Math.random() * (b - a)).toFixed(1), n = {chem: 12, bio: 12, al: 26, night: 34}[k] || 0;
-  return Array.from({length: n}, () => `<i style="left:${R(1, 98)}%;--s:${k === 'al' || k === 'night' ? R(1.5, 4) : k === 'bio' ? R(5, 9) : R(4, 9)}px;--t:${R(5, 13)}s;--d:-${R(0, 13)}s;--x:${R(-60, 60)}px;--y:${R(4, k === 'al' ? 62 : k === 'night' ? 80 : 86)}%"></i>`).join('');
+  const R = (a, b) => (a + Math.random() * (b - a)).toFixed(1), n = {chem: 12, bio: 12, al: 26, night: 34, sea: 14}[k] || 0;
+  return Array.from({length: n}, () => `<i style="left:${R(1, 98)}%;--s:${k === 'al' || k === 'night' || k === 'sea' ? R(1.5, 4) : k === 'bio' ? R(5, 9) : R(4, 9)}px;--t:${R(5, 13)}s;--d:-${R(0, 13)}s;--x:${R(-60, 60)}px;--y:${R(4, k === 'sea' ? 22 : k === 'al' ? 62 : k === 'night' ? 80 : 86)}%"></i>`).join('');
 }
-/* Экран просит мир через world(); если новый экран ничего не попросил — снова море */
+/* Экран просит мир через world(); если новый экран ничего не попросил — ночное море */
 function world(m){ W.want = m; }
 function worldApply(){
   if (!document.getElementById('timer')) TIDE.stop();
-  const m = W.want; W.want = null; const key = m ? m.slice(0, 5).join() : null, el = document.documentElement;
+  const m = W.want || MIR.sea; W.want = null; const key = m ? m.slice(0, 5).join() : null, el = document.documentElement;
   if (key === W.cur) return; W.cur = key;
   let w = document.getElementById('world'); el.classList.toggle('mirw', !!m);
   const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = m ? m[6] || m[1] : '#A9E8F2';
@@ -3755,7 +3786,7 @@ const ISL = (() => {
   const icon = k => PIR.icon(k);
   const scene = (k, h, dry) => svg(h || 176, wave(22, 120) + wave(326, 96) + `<g transform="translate(195 ${(h || 176) - 40}) scale(${(h || 176) / 330})"><ellipse cy="52" rx="140" ry="24" style="fill:var(--sd,#0B7E9C)" opacity=".4"/>${PIR.isle[k]()}</g>` + (dry ? '' : boat(58, (h || 176) - 40, .72)));
   const treasure = () => svg(166, wave(18, 110) + wave(328, 104) + isle(195, 106, .92, 'sand', palm(-68, 4, 1) + palm(68, 6, .85) + chest(0, -14, 1.15)));
-  const ships = () => svg(150, wave(171, 138) + `<g transform="translate(88 132) scale(.42)">${PIR.gal()}</g><g transform="translate(302 132) scale(-.42 .42)">${PIR.gal()}</g><path d="M180 52l30 30M210 52l-30 30" stroke="#0B4A5E" stroke-width="9"/>`);
+  const ships = () => svg(150, wave(171, 138) + `<g transform="translate(88 132) scale(.42)">${PIR.gal()}</g><g transform="translate(302 132) scale(-.42 .42)">${PIR.gal()}</g><path d="M180 52l30 30M210 52l-30 30" style="stroke:var(--vs,#0B4A5E)" stroke-width="9"/>`);
   const topic = () => svg(132, wave(20, 88) + wave(330, 66) + isle(150, 76, .72, 'grass', palm(-42, 4, 1) + chest(34, 2, .8)) + boat(300, 92, .88));
   const bottle = () => svg(116, '<g transform="translate(196 50) rotate(-9) scale(.86)"><ellipse cy="56" rx="112" ry="14" style="fill:var(--sd,#0B7E9C)" opacity=".35"/><path d="M-96-34H44q14 0 22 14l34 6v28l-34 6q-8 14-22 14H-96q-16 0-16-18v-32q0-18 16-18z" fill="#D7F5EE" stroke="#fff" stroke-width="5"/><path d="M-78-18h104q12 18 0 36H-78q-12-18 0-36z" fill="#FFF1C9"/><path d="M-62-6h72M-62 6h50" stroke="#B98A4A" stroke-width="5"/><rect x="98" y="-12" width="24" height="24" rx="5" fill="#A5602B"/></g>' + wave(20, 84) + wave(326, 92));
   const login = () => svg(188, `<g transform="translate(276 140) scale(.52)">${PIR.isle.bio()}</g><g transform="translate(98 150) scale(.42)">${PIR.gal()}</g>` + wave(20, 170) + wave(180, 80));
@@ -3797,7 +3828,7 @@ const topicCount = k => S.data ? (S.data.topics || []).filter(t => { const s = s
 const MAIL_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
 function topBar(back){
   const nm = S.student.name.split(' ')[1] || S.student.name;
-  const tools = `<span class="inst-slot"></span>${S.data && S.data.coins ? `<button class="coin" id="coinChip" aria-label="Мои монеты">${COIN}${coinBal()}</button>` : ''}
+  const tools = `${back ? '' : '<span class="inst-slot"></span>'}${S.data && S.data.coins ? `<button class="coin" id="coinChip" aria-label="Мои монеты">${COIN}${coinBal()}</button>` : ''}
     ${S.data ? `<button class="iconbtn mailbtn" id="mailBtn" aria-label="Написать разработчику" title="Написать разработчику">${MAIL_IC}${S.data.mail && S.data.mail.unread ? `<span class="navbadge">${S.data.mail.unread}</span>` : ''}</button>` : ''}
     <button class="iconbtn" id="snd" aria-label="${SOUND ? 'Выключить звук' : 'Включить звук'}">${soundIcon()}</button>`;
   return back
