@@ -3047,13 +3047,20 @@ function imgZoom(src){
   o.querySelector('.izx').onclick = close; document.addEventListener('keydown', kd);
   document.body.appendChild(o);
 }
-/* Широкая таблица: сначала чуть уменьшаем шрифт, если и так не влезла — её можно листать, и об этом есть подпись */
+/* Широкая таблица: чуть уменьшаем шрифт, потом переносим по слогам самые длинные слова; если и так не влезла — её можно листать, и об этом есть подпись */
+const SYL = (() => { const G = '[аеёиоуыэюя]', C = '[бвгджзклмнпрстфхцчшщ]', A = '[а-яё]', rx = [`([йьъ])(${A}${A})`, `(${G})(${G}${A})`, `(${G}${C})(${C}${G})`, `(${C}${G})(${C}${G})`, `(${G}${C})(${C}${C}${G})`, `(${G}${C}${C})(${C}${C}${G})`].map(r => new RegExp(r, 'gi'));
+  return (s, k) => s.replace(/\u00AD/g, '').replace(new RegExp(A + '{' + k + ',}', 'gi'), w => { rx.forEach(r => { w = w.replace(r, '$1\u00AD$2').replace(r, '$1\u00AD$2'); }); return w; }); })();
 function fitTables(rd){
   rd.querySelectorAll('.tw').forEach(w => {
     const t = w.querySelector('table'); if (!t) return;
-    let k = .86; t.style.fontSize = ''; w.classList.remove('wide');
-    while (w.scrollWidth > w.clientWidth + 1 && k > .68){ k -= .03; t.style.fontSize = k.toFixed(2) + 'em'; }
-    if (w.scrollWidth > w.clientWidth + 1){ t.style.fontSize = '.8em'; w.classList.add('wide'); }
+    const over = () => w.scrollWidth > w.clientWidth + 1, size = a => { for (const f of a){ t.style.fontSize = f; if (!over()) return; } };
+    w.classList.remove('wide'); size(['', '.83em', '.8em']);
+    for (const k of [12, 10, 8]){
+      if (!over()) return; if (+t.dataset.syl <= k) continue; t.dataset.syl = k;
+      const tw = document.createTreeWalker(t, NodeFilter.SHOW_TEXT); let n; while (n = tw.nextNode()) n.data = SYL(n.data, k);
+      size(['', '.83em', '.8em']);
+    }
+    size(['.8em', '.76em', '.73em']); if (over()){ t.style.fontSize = '.8em'; w.classList.add('wide'); }
   });
 }
 window.addEventListener('resize', () => { const rd = document.getElementById('rd'); if (rd) fitTables(rd); });
