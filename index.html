@@ -1365,6 +1365,8 @@ html.isl .chat .quick button.qback,html.isl .chat form{background:#0B1234}
 .reader td,.reader th{white-space:normal;letter-spacing:0;text-transform:none;padding:6px 7px;overflow-wrap:normal}
 .reader .tw.wide{box-shadow:inset -14px 0 12px -12px rgba(6,47,60,.45)}.reader .tw.wide::after{content:"Таблицу можно листать вбок →";display:block;position:sticky;left:0;font-size:13px;color:var(--muted);padding-top:6px}
 html.isl .iback{min-width:min-content}
+body.protect .msg.m{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}body.protect .msg.m button,body.protect .msg.m.wait{-webkit-user-select:none;user-select:none}
+.mcopy{display:flex;align-items:center;gap:6px;margin:10px 0 0 -4px;padding:7px 11px;min-height:36px;border:0;border-radius:10px;background:#E8EEF9;color:#1B3270;font:700 14px/1 var(--f-body);cursor:pointer}.mcopy:active{transform:translateY(1px)}
 </style>
 <script>if (!/page=teacher/.test(location.search)) document.documentElement.classList.add('isl');</script>
 </head>
@@ -2809,6 +2811,19 @@ function mdLite(t){
   return esc(TEX(String(t))).replace(/\u0001/g, '<sub>').replace(/\u0002/g, '</sub>').replace(/\u0003/g, '<sup>').replace(/\u0004/g, '</sup>')
     .replace(/^#{1,5}\s+(.+)$/gm, '<b>$1</b>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^\s*[\*\-]\s+/gm, '• ').replace(/\n/g, '<br>');
 }
+/* Ответ помощника обычным текстом: без звёздочек, индексы и степени — символами (CₙH₂ₙ₊₂, 10²³) */
+function mdPlain(t){
+  const SB = {n: 'ₙ', A: 'ₐ', M: 'ₘ', m: 'ₘ', k: 'ₖ', x: 'ₓ', a: 'ₐ', e: 'ₑ', o: 'ₒ', p: 'ₚ', s: 'ₛ', t: 'ₜ', i: 'ᵢ', r: 'ᵣ', '+': '₊', '-': '₋', '−': '₋', '(': '₍', ')': '₎'}, SP = {n: 'ⁿ', x: 'ˣ', a: 'ᵃ', b: 'ᵇ', '+': '⁺', '-': '⁻', '−': '⁻', '(': '⁽', ')': '⁾'};
+  const conv = (s, M, D, c) => { const r = [...s].map(x => /\d/.test(x) ? D[+x] : M[x]); return r.every(Boolean) ? r.join('') : c + '(' + s + ')'; };
+  return TEX(String(t)).replace(/\u0001([^\u0002]*)\u0002/g, (q, s) => conv(s, SB, '₀₁₂₃₄₅₆₇₈₉', '')).replace(/\u0003([^\u0004]*)\u0004/g, (q, s) => conv(s, SP, '⁰¹²³⁴⁵⁶⁷⁸⁹', '^'))
+    .replace(/^#{1,5}\s+/gm, '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/^\s*[\*\-]\s+/gm, '• ').trim();
+}
+async function copyText(t){
+  try { await navigator.clipboard.writeText(t); return true; } catch(e){}
+  const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;left:-99px;top:0;opacity:0'; document.body.appendChild(a); a.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch(e){} a.remove(); return ok;
+}
+const CPI = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.500"/><path d="M5 15H4V6a2 2 0 0 1 2-2h9v1"/></svg>';
 function openHelper(prefill){
   if (!isPrem()){ toast('Помощники доступны в Premium'); if (!prefill){ navPush(); renderPremium(); } return; }
   helperLoad();
@@ -2861,8 +2876,9 @@ function helperRender(){
   document.querySelectorAll('.chat .who button').forEach(b => b.classList.toggle('on', b.dataset.who === H.who));
   const hello = `<div class="mini-hi">${P.full()}</div><div class="msg m">${esc(P.hello(S.student.name.split(' ')[1] || S.student.name))}</div>`;
   const lastQ = [...H.msgs].reverse().find(x => x.role === 'user');
-  m.innerHTML = hello + H.msgs.map((x, i) => `<div class="msg ${x.role === 'user' ? 'u' : 'm'}">${x.img ? `<img src="${x.img}" alt="">` : ''}${mdLite(x.text)}${x.err && i === H.msgs.length - 1 && lastQ ? `<div class="retry"><button class="btn sm" data-retry="1">Повторить</button><button class="btn sm" data-ask="${other}">Спросить ${esc(HELPERS_UI[other].name)}</button></div>` : ''}</div>`).join('')
+  m.innerHTML = hello + H.msgs.map((x, i) => `<div class="msg ${x.role === 'user' ? 'u' : 'm'}">${x.img ? `<img src="${x.img}" alt="">` : ''}${mdLite(x.text)}${x.role !== 'user' && !x.err ? `<button class="mcopy" data-cp="${i}">${CPI}<span>Копировать</span></button>` : ''}${x.err && i === H.msgs.length - 1 && lastQ ? `<div class="retry"><button class="btn sm" data-retry="1">Повторить</button><button class="btn sm" data-ask="${other}">Спросить ${esc(HELPERS_UI[other].name)}</button></div>` : ''}</div>`).join('')
     + (H.busy ? `<div class="msg m wait" aria-label="${esc(P.name)} думает"><span class="th">${P.think()}</span><span class="dots"><i></i><i></i><i></i></span></div>` : '');
+  m.querySelectorAll('[data-cp]').forEach(b => b.onclick = () => copyText(mdPlain(H.msgs[+b.dataset.cp].text)).then(ok => { const t = b.querySelector('span'); t.textContent = ok ? 'Скопировано ✓' : 'Не вышло, выделите текст'; clearTimeout(b.tm); b.tm = setTimeout(() => { t.textContent = 'Копировать'; }, 2000); }));
   const rt = m.querySelector('[data-retry]');
   if (rt) rt.onclick = () => { H.msgs.pop(); const q = H.msgs.pop(); const ta = document.getElementById('ht'); ta.value = q.text; H.img = q.img || null; helperSend(); };
   const ak = m.querySelector('[data-ask]');
@@ -3278,11 +3294,12 @@ function saveDataCache(d, catChanged){
 function protectInit(){
   if (window.MODE === 'teacher' || protectInit.done) return; protectInit.done = true;
   document.body.classList.add('protect');
-  const okField = t => t && t.closest && t.closest('input, textarea');
+  const okField = t => { const e = t && (t.nodeType === 3 ? t.parentElement : t); return e && e.closest && e.closest('input, textarea, .msg.m'); };
+  const okSel = () => { const g = window.getSelection(); return g && !g.isCollapsed && okField(g.anchorNode) && okField(g.focusNode); };
   ['copy', 'cut', 'dragstart', 'selectstart', 'contextmenu'].forEach(ev => document.addEventListener(ev, e => { if (!okField(e.target)) e.preventDefault(); }, true));
   document.addEventListener('keydown', e => {
     const k = (e.key || '').toLowerCase(), mod = e.ctrlKey || e.metaKey;
-    if (k === 'printscreen' || k === 'f12' || (mod && ['s', 'p', 'u'].includes(k)) || (mod && e.shiftKey && ['i', 'j', 'c', 's'].includes(k)) || (mod && ['c', 'x', 'a'].includes(k) && !okField(e.target))){
+    if (k === 'printscreen' || k === 'f12' || (mod && ['s', 'p', 'u'].includes(k)) || (mod && e.shiftKey && ['i', 'j', 'c', 's'].includes(k)) || (mod && ['c', 'x', 'a'].includes(k) && !okField(e.target) && !(k === 'c' && okSel()))){
       e.preventDefault(); if (k === 'printscreen'){ shield(1500); try { navigator.clipboard.writeText(''); } catch(_){} toast('Снимки экрана запрещены'); }
     }
   }, true);
